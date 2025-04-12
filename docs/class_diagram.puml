@@ -1,0 +1,98 @@
+@startuml
+'https://plantuml.com/class-diagrams
+skinparam ClassAttributeIconSize 0
+skinparam groupInheritance 1
+
+legend bottom left
+<size:9>Version 2025-02-12</size>
+end legend
+
+class Film {
+    + title : String
+    + language : Language
+    + genre : Genre
+    + ageRestriction : AgeRestriction
+    + description : String
+    + duration : int
+}
+
+class CinemaHall {
+   + numberOfSeats : int
+   + seats : List<Seat>
+   + screenings : List<Screening>
+}
+
+class Screening {
+   + cinemaHall : CinemaHall
+   + film : Film
+   + screeningTime : DateTime
+   + endTime : DateTime
+   ----
+   - selectSeats(selectedSeats : List<Seat>)
+'this is to select the seats and validate if they are still free'
+   - bookSeats(selectedSeats : List<Seat>)
+'this method contains the selectSeats method and then sets the seats in a cinema hall from FREE to BOOKED'
+}
+
+class Cinema {
+   + cinemaName : String
+   + cinemaHalls : List<CinemaHall>
+   + location : Location
+}
+
+enum Seat <<enumeration>> {
+    BOOKED
+    FREE
+}
+
+enum Location <<enumeration>> {
+    ZURICH
+    BERNE
+    WINTERTHUR
+    BUELACH
+    WETZIKON
+}
+
+enum Genre <<enumeration>> {
+    COMEDY
+    HORROR
+    ACTION
+    DRAMA
+    THRILLER
+    ROMCOM
+    SCIFI
+    FANTASY
+}
+
+enum AgeRestriction <<enumeration>> {
+    0
+    6
+    12
+    16
+    18
+}
+
+enum Language <<enumeration>> {
+    EN
+    DE
+    FR
+    IT
+}
+
+
+Screening -> Film
+Screening -> CinemaHall
+Cinema -> CinemaHall
+CinemaHall -> Seat
+Film -> Genre
+Film -> AgeRestriction
+Film -> Language
+Cinema -> Location
+
+Film .[hidden]down. CinemaHall
+Cinema .[hidden]left. Location
+
+Genre .[hidden]up. Film
+Language .[hidden]up. Film
+AgeRestriction .[hidden]up. Film
+@enduml
