@@ -5,25 +5,32 @@ skinparam linetype ortho
 skinparam wrapWidth 380
 
 class Film {
-    + title : String
-    + language : Language
-    + genre : Genre
-    + ageRestriction : AgeRestriction
-    + description : String
-    + duration : int
+    - title : String
+    - language : Language
+    - genre : Genre
+    - ageRestriction : AgeRestriction
+    - description : String
+    - duration : int
+    ---
+    + Film(title : String, language : Language, genre : Genre, ageRestriction : AgeRestriction, description : String, duration : int)
 }
 
 class CinemaHall {
-   + numberOfSeats : int
-   + seats : List<Seat>
-   + screenings : List<Screening>
+   - numberOfSeats : int
+   - seats : List<Seat>
+   - screenings : List<Screening>
+   ---
+    + CinemaHall(numberOfSeats : int, seats : List<Seat>, screenings : List<Screening>)
 }
 
 class Screening {
-   + cinemaHall : CinemaHall
-   + film : Film
-   + screeningTime : DateTime
+   - cinemaHall : CinemaHall
+   - film : Film
+   - screeningTime : DateTime
+   - endTime : DateTime
    ---
+   ' end time does not need to be set in the constructor, it can be calculated from the screening time and the film duration
+   + Screening(cinemaHall : CinemaHall, film : Film, screeningTime : DateTime)
    ~ selectSeats(selectedSeats : List<Seat>)
    ~ bookSeats(selectedSeats : List<Seat>)
    ~ getEndTime() : DateTime
@@ -38,12 +45,19 @@ class Seat {
     - row : String
     ' save status of the seat in the seat class instead of just having it be an enum
     - status : SeatStatus
+    ---
+    + Seat(seatNumber : String, row : String, status : SeatStatus)
 }
 
 class Cinema {
-   + cinemaName : String
-   + cinemaHalls : List<CinemaHall>
-   + location : Location
+   - cinemaName : String
+   - cinemaHalls : List<CinemaHall>
+   - location : Location
+   ---
+    + Cinema(cinemaName : String, cinemaHalls : List<CinemaHall>, location : Location)
+    + getCinemaHalls() : List<CinemaHall>
+    + getLocation() : Location
+    + getCinemaName() : String
 }
 
 ' GUI classes
@@ -62,6 +76,12 @@ class FilmDetailsGUI {
 }
 
 class BookingViewGUI {
+    - selectedSeats : List<Seat>
+    - screening : Screening
+    ---
+    + showBookingView()
+    + selectSeats(selectedSeats : List<Seat>)
+    + bookSeats(selectedSeats : List<Seat>)
 }
 
 ' Enums
