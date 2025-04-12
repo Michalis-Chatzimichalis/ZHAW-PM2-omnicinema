@@ -1,11 +1,8 @@
 @startuml
-'https://plantuml.com/class-diagrams
 skinparam ClassAttributeIconSize 0
 skinparam groupInheritance 1
-
-legend bottom left
-<size:9>Version 2025-02-12</size>
-end legend
+skinparam linetype ortho
+skinparam wrapWidth 380
 
 class Film {
     + title : String
@@ -26,12 +23,21 @@ class Screening {
    + cinemaHall : CinemaHall
    + film : Film
    + screeningTime : DateTime
-   + endTime : DateTime
-   ----
-   - selectSeats(selectedSeats : List<Seat>)
-'this is to select the seats and validate if they are still free'
-   - bookSeats(selectedSeats : List<Seat>)
-'this method contains the selectSeats method and then sets the seats in a cinema hall from FREE to BOOKED'
+   ---
+   ~ selectSeats(selectedSeats : List<Seat>)
+   ~ bookSeats(selectedSeats : List<Seat>)
+   ~ getEndTime() : DateTime
+}
+
+class Seat {
+' save seat number and row in the seat to make it easier to find the seat in the cinema hall for users
+' and to simplify the displaying of the seats in the GUI
+' seat number and row are saved as strings to make it easier to scale to different cinemas
+' not just switzerland but europe-wide or different areas with different systems
+    - seatNumber : String
+    - row : String
+    ' save status of the seat in the seat class instead of just having it be an enum
+    - status : SeatStatus
 }
 
 class Cinema {
@@ -40,9 +46,28 @@ class Cinema {
    + location : Location
 }
 
-enum Seat <<enumeration>> {
-    BOOKED
+' GUI classes
+class LandingPageGUI {
+    - filteredScreenings : List<Screening>
+    ---
+    ' we can have only one filter method but make the parameters optional
+    ' add cinemas to the filter as well, so the user can choose to exclude cinemas in a certain area as well?
+    + filterScreenings(location : Location, genre : Genre, date : DateTime, location : Location, ageRestriction : AgeRestriction, language : Language)
+}
+
+class FilmDetailsGUI {
+    - film : Film
+    ---
+    + showFilmDetails()
+}
+
+class BookingViewGUI {
+}
+
+' Enums
+enum SeatStatus <<enumeration>> {
     FREE
+    BOOKED
 }
 
 enum Location <<enumeration>> {
@@ -64,6 +89,13 @@ enum Genre <<enumeration>> {
     FANTASY
 }
 
+enum Language <<enumeration>> {
+    EN
+    DE
+    FR
+    IT
+}
+
 enum AgeRestriction <<enumeration>> {
     0
     6
@@ -72,27 +104,20 @@ enum AgeRestriction <<enumeration>> {
     18
 }
 
-enum Language <<enumeration>> {
-    EN
-    DE
-    FR
-    IT
-}
-
-
-Screening -> Film
+LandingPageGUI -> Screening
+FilmDetailsGUI -l> Film
+Screening --> Film
 Screening -> CinemaHall
-Cinema -> CinemaHall
+Cinema --> CinemaHall
+Cinema --> Location
 CinemaHall -> Seat
-Film -> Genre
-Film -> AgeRestriction
-Film -> Language
-Cinema -> Location
+Film --> Genre
+Film --> AgeRestriction
+Film --> Language
+BookingViewGUI --> Screening
+Seat --> SeatStatus
 
-Film .[hidden]down. CinemaHall
-Cinema .[hidden]left. Location
+Cinema .[hidden]up. CinemaHall
+LandingPageGUI .[hidden]right. CinemaHall
 
-Genre .[hidden]up. Film
-Language .[hidden]up. Film
-AgeRestriction .[hidden]up. Film
 @enduml
