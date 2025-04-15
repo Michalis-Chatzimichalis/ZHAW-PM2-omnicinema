@@ -49,8 +49,6 @@ class Screening {
     ~ isSeatAvailable(seat: Seat): boolean
     ' Validation: Checks if screening is in future '
     ~ isScreeningInFuture(): boolean
-    ' Validation: Checks if user age is appropriate for the film '
-    ~ isAgeAppropriate(userAge : int): boolean
     ' Validation: Final validation before booking '
     ~ isBookingAllowed(seats: List<Seat>): boolean
 }
