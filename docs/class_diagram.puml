@@ -16,75 +16,98 @@ class Film {
 }
 
 class CinemaHall {
-   - numberOfSeats : int
-   - seats : List<Seat>
-   - screenings : List<Screening>
-   ---
+    - numberOfSeats : int
+    - seats : List<Seat>
+    - screenings : List<Screening>
+    ---
     + CinemaHall(numberOfSeats : int, seats : List<Seat>, screenings : List<Screening>)
+    ~ addScreening(screening : Screening) : void
+    ~ getSeat(row : String, seatNumber : String) : Seat
+    ' Validation: Checks if seat is valid for screening '
+    ~ isValidSeat(seat: Seat, screening: Screening): boolean
+    /' Validation: Checks if seats are next to each other, can be used for GUI
+    to show if seats are next to each other, or to check validity of seat selection but also
+    to enforce that the user can only select seats that are next to each other '/
+    ~ areSeatsContiguous(seats: List<Seat>): boolean
 }
 
 class Screening {
-   - cinemaHall : CinemaHall
-   - film : Film
-   - screeningTime : DateTime
-   - endTime : DateTime
-   ---
-   ' end time does not need to be set in the constructor, it can be calculated from the screening time and the film duration
-   + Screening(cinemaHall : CinemaHall, film : Film, screeningTime : DateTime)
-   ~ selectSeats(selectedSeats : List<Seat>)
-   ~ bookSeats(selectedSeats : List<Seat>)
-   ~ getEndTime() : DateTime
+    - cinemaHall : CinemaHall
+    - film : Film
+    - screeningTime : DateTime
+    - endTime : DateTime
+    ---
+    + Screening(cinemaHall : CinemaHall, film : Film, screeningTime : DateTime)
+    ~ selectSeats(selectedSeats : List<Seat>) : boolean
+    ' booking process is only simulated and not actually implemented '
+    ~ bookSeats(selectedSeats : List<Seat>) : boolean
+    ~ getEndTime() : DateTime
+    /' getAvailableSeats() is used to load the GUI more efficiently, so we don't have to iterate through the list of
+      seats everytime we get to the booking view '/
+    ~ getAvailableSeats() : List<Seat>
+    ' Validation: Checks if seat is free '
+    ~ isSeatAvailable(seat: Seat): boolean
+    ' Validation: Checks if screening is in future '
+    ~ isScreeningInFuture(): boolean
+    ' Validation: Checks if user age is appropriate for the film '
+    ~ isAgeAppropriate(userAge : int): boolean
+    ' Validation: Final validation before booking '
+    ~ isBookingAllowed(seats: List<Seat>): boolean
 }
 
 class Seat {
-' save seat number and row in the seat to make it easier to find the seat in the cinema hall for users
-' and to simplify the displaying of the seats in the GUI
-' seat number and row are saved as strings to make it easier to scale to different cinemas
-' not just switzerland but europe-wide or different areas with different systems
     - seatNumber : String
     - row : String
-    ' save status of the seat in the seat class instead of just having it be an enum
     - status : SeatStatus
     ---
     + Seat(seatNumber : String, row : String, status : SeatStatus)
+    ~ setStatus(status : SeatStatus) : void
+    ~ isAvailable() : boolean
 }
 
 class Cinema {
-   - cinemaName : String
-   - cinemaHalls : List<CinemaHall>
-   - location : Location
-   ---
+    - cinemaName : String
+    - cinemaHalls : List<CinemaHall>
+    - location : Location
+    ---
     + Cinema(cinemaName : String, cinemaHalls : List<CinemaHall>, location : Location)
-    + getCinemaHalls() : List<CinemaHall>
-    + getLocation() : Location
-    + getCinemaName() : String
+    ~ findScreeningsByFilm(film : Film) : List<Screening>
+    ~ findScreeningsByDate(date : DateTime) : List<Screening>
 }
 
-' GUI classes
 class LandingPageGUI {
     - filteredScreenings : List<Screening>
     ---
-    ' we can have only one filter method but make the parameters optional
-    ' add cinemas to the filter as well, so the user can choose to exclude cinemas in a certain area as well?
-    + filterScreenings(location : Location, genre : Genre, date : DateTime, location : Location, ageRestriction : AgeRestriction, language : Language)
+    + showLandingPage() : void
+    + filterScreenings(location : Location, genre : Genre, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
+    ' Validation: Checks if date is valid format '
+    + isValidDate(date: DateTime): boolean
+    ' Validation: Checks if location is valid '
+    + isValidLocation(location: Location): boolean
+    ' Validation: Checks if genre is valid '
+    + isValidGenre(genre: Genre): boolean
 }
 
 class FilmDetailsGUI {
     - film : Film
     ---
-    + showFilmDetails()
+    + showFilmDetails() : void
+    + setFilm(film : Film) : void
 }
 
 class BookingViewGUI {
     - selectedSeats : List<Seat>
     - screening : Screening
     ---
-    + showBookingView()
-    + selectSeats(selectedSeats : List<Seat>)
-    + bookSeats(selectedSeats : List<Seat>)
+    + showBookingView() : void
+    + selectSeats(selectedSeats : List<Seat>) : void
+    + bookSeats(selectedSeats : List<Seat>) : boolean
+    + setScreening(screening : Screening) : void
+    + displayAvailableSeats() : void
+    ' Validation: Checks seat limit '
+    + isSeatSelectionWithinAllowedLimit(seats: List<Seat>, maxSeatsPerBooking: int): boolean
 }
 
-' Enums
 enum SeatStatus <<enumeration>> {
     FREE
     BOOKED
