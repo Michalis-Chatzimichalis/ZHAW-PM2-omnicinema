@@ -4,7 +4,7 @@ skinparam groupInheritance 1
 skinparam linetype ortho
 skinparam wrapWidth 380
 
-class Film {
+class Film <<Model>> {
     - title : String
     - language : Language
     - genre : Genre
@@ -15,7 +15,7 @@ class Film {
     + Film(title : String, language : Language, genre : Genre, ageRestriction : AgeRestriction, description : String, duration : int)
 }
 
-class CinemaHall {
+class CinemaHall <<Model>> {
     - numberOfSeats : int
     - seats : List<Seat>
     - screenings : List<Screening>
@@ -31,7 +31,7 @@ class CinemaHall {
     ~ areSeatsContiguous(seats: List<Seat>): boolean
 }
 
-class Screening {
+class Screening <<Model>> {
     - cinemaHall : CinemaHall
     - film : Film
     - screeningTime : DateTime
@@ -53,7 +53,7 @@ class Screening {
     ~ isBookingAllowed(seats: List<Seat>): boolean
 }
 
-class Seat {
+class Seat <<Model>> {
     - seatNumber : String
     - row : String
     - status : SeatStatus
@@ -63,7 +63,22 @@ class Seat {
     ~ isAvailable() : boolean
 }
 
-class Cinema {
+interface SeatObserver <<Observer>> {
+    - seat : Seat
+    - status : SeatStatus
+    ---
+    + SeatObserver(seat : Seat)
+    ~ update() : void
+}
+
+interface ScreeningObserver <<Observer>> {
+    - screening : Screening
+    - availableSeats : List<Seat>
+    ---
+    + ScreeningObserver(screening : Screening)
+    ~ update() : void
+}
+class Cinema <<Model>> {
     - cinemaName : String
     - cinemaHalls : List<CinemaHall>
     - location : Location
@@ -73,7 +88,7 @@ class Cinema {
     ~ findScreeningsByDate(date : DateTime) : List<Screening>
 }
 
-class LandingPageGUI {
+class LandingPageGUI <<View>> implements ScreeningObserver {
     - filteredScreenings : List<Screening>
     ---
     + showLandingPage() : void
@@ -86,14 +101,14 @@ class LandingPageGUI {
     + isValidGenre(genre: Genre): boolean
 }
 
-class FilmDetailsGUI {
+class FilmDetailsGUI <<View>> {
     - film : Film
     ---
     + showFilmDetails() : void
     + setFilm(film : Film) : void
 }
 
-class BookingViewGUI {
+class BookingViewGUI <<View>> {
     - selectedSeats : List<Seat>
     - screening : Screening
     ---
@@ -104,6 +119,23 @@ class BookingViewGUI {
     + displayAvailableSeats() : void
     ' Validation: Checks seat limit '
     + isSeatSelectionWithinAllowedLimit(seats: List<Seat>, maxSeatsPerBooking: int): boolean
+}
+
+class LandingPageController <<Controller>> implements ScreeningObserver {
+    - cinema : Cinema
+    - view : LandingPageGUI
+    ---
+    + filterScreenings(location : Location, genre : Genre, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
+}
+
+class BookingController <<Controller>> implements ScreeningObserver, SeatObserver {
+    - view : BookingViewGUI
+    - screening : Screening
+    ---
+    + selectSeats(selectedSeats : List<Seat>) : void
+    + bookSeats(selectedSeats : List<Seat>) : boolean
+    + update(screening : Screening) : void
+    + update(seat : Seat) : void
 }
 
 enum SeatStatus <<enumeration>> {
@@ -157,8 +189,13 @@ Film --> AgeRestriction
 Film --> Language
 BookingViewGUI --> Screening
 Seat --> SeatStatus
+SeatObserver --> Seat : observes
+
+
+ScreeningObserver --> Screening
 
 Cinema .[hidden]up. CinemaHall
 LandingPageGUI .[hidden]right. CinemaHall
+
 
 @enduml
