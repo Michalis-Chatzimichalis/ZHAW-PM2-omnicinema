@@ -11,7 +11,9 @@
 <!-- TOC -->
 
 ## Klassendiagramm
-- 
+
+Provisorisches Klassendiagramm
+![Klassendiagramm](./docs/class_diagram.png)
 
 ## Testkonzept
 
