@@ -36,7 +36,7 @@ Ebenfalls soll die LandingPage aktualisiert werden, wenn ein Sitz gebucht wurde.
 
 ## Testkonzept
 
-Das Testkonzept ist in aufgeführt:
+Das Testkonzept ist in aufgeführt: [Testkonzept](./docs/Testkonzept.md)
 
 ## Technische Details
 
