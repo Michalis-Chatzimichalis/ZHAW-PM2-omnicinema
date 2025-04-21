@@ -5,10 +5,11 @@
 <!-- TOC -->
 
 * [Klassendiagramm](#klassendiagramm)
+  *  [Klassendiagramm Entscheide](#klassendiagramm-entscheide)
 * [Testkonzept](#testkonzept)
 * [Technische Details](#technische-details)
-    * [Branching Policy](#branching-policy)
-    * [PR Policy](#pr-policy)
+  *  [Branching Policy](#branching-policy)
+  * [PR Policy](#pr-policy)
 * [Kontakt](#kontakt)
 
 <!-- TOC -->
@@ -21,17 +22,16 @@ Provisorisches Klassendiagramm
 ### Klassendiagramm Entscheide
 
 Die Klassen sind in Modelle, Controller und Views unterteilt. Models sind die Datenstrukturen, die Controller sind die
-Logik und Views sind die Darstellung der Daten. Um die Übersichtlichkeit zu erhöhen, sind die Klassen in dementsprechende Pakete unterteilt.
+Logik und Views sind die Darstellung der Daten. Um die Übersichtlichkeit zu erhöhen, sind die Klassen in dementsprechende Pakete unterteilt.<br>
+
 Wir haben uns entschieden, die Klassen so zu unterteilen, damit die Erstellung eines Prototyps leichter fällt, aber die Weiterentwicklung der Applikation
-nicht erschwert. Wir haben Datenstrukturklassen ("Model""), welche die wichtigsten Daten der Applikation beinhalten. Ebenfalls haben wir Controller-Klassen, welche die Logik der Applikation beinhalten.
-Zum Schluss haben wir GUI-Klassen ("Views""), welche die Darstellung der Daten beinhalten. Diese Klassen sind in Pakete unterteilt, um die Übersichtlichkeit zu erhöhen.
-. So können wir die Funktionalität des
-Buchungssystems so realitätsgetreu wie möglich simulieren zu können. 
-Ebenfalls benutzen wir das Observer-Pattern, um die GUI-Klassen über Änderungen in den Datenstrukturklassen zu informieren. 
-So können wir sicherstellen, dass die GUI immer die aktuellsten Daten anzeigt. Beispielsweise soll in der Buchung aktualisiert werden, wenn Sitze während dem 
-laufenden Buchungsprozess schon gebucht wurden. -> SeatObserver
-Ebenfalls soll die LandingPage aktualisiert werden, wenn ein Sitz gebucht wurde. Hierfür brauchen wir den ScreeningObserver, da dieser die Anzahl freier Sitze 
-aktulaisieren muss.
+nicht erschwert. Wir haben **Datenstrukturklassen** ("Model"), welche die wichtigsten Daten der Applikation beinhalten. Ebenfalls haben wir **Controller-Klassen**, welche die Logik der Applikation beinhalten.
+Zum Schluss haben wir **GUI-Klassen** ("Views"), welche die Darstellung der Daten beinhalten. Da diese Klassen in separate Pakete unterteilt sind, können wir die Funktionalität des
+Buchungssystems so realitätsgetreu wie möglich simulieren. <br>
+
+Ebenfalls benutzen wir das **Observer-Pattern**, um die GUI-Klassen über Änderungen in den Datenstrukturklassen zu informieren.So können wir sicherstellen, dass die GUI immer die aktuellsten Daten anzeigt. 
+Beispielsweise soll in der Buchung aktualisiert werden, wenn Sitze während dem laufenden Buchungsprozess schon gebucht wurden (`SeatObserver`).
+Ebenfalls soll die LandingPage aktualisiert werden, wenn ein Sitz gebucht wurde. Hierfür brauchen wir den `ScreeningObserver`, da dieser die Anzahl freier Sitze aktualisieren muss.
 
 
 ## Testkonzept
