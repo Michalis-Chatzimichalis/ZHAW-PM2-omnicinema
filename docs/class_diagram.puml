@@ -177,6 +177,7 @@ enum AgeRestriction <<enumeration>> {
     18
 }
 
+BookingController --> BookingViewGUI
 LandingPageGUI -> Screening
 FilmDetailsGUI -l> Film
 Screening --> Film
@@ -192,7 +193,7 @@ Seat --> SeatStatus
 SeatObserver --> Seat : observes
 
 
-ScreeningObserver --> Screening
+ScreeningObserver --> Screening : observes
 
 Cinema .[hidden]up. CinemaHall
 LandingPageGUI .[hidden]right. CinemaHall
