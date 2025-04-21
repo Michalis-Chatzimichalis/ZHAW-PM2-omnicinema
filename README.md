@@ -5,7 +5,7 @@
 <!-- TOC -->
 
 * [Klassendiagramm](#klassendiagramm)
-  *  [Klassendiagramm Entscheide](#klassendiagramm-entscheide)
+  * [Erläuterung des MVC-Patterns](#erläuterung-des-mvc-patterns)
 * [Testkonzept](#testkonzept)
 * [Technische Details](#technische-details)
   *  [Branching Policy](#branching-policy)
@@ -19,7 +19,7 @@
 Provisorisches Klassendiagramm
 ![Klassendiagramm](./docs/class_diagram.png)
 
-### Klassendiagramm Entscheide
+### Erläuterung des MVC-Patterns
 
 Die Klassen sind in Modelle, Controller und Views unterteilt. Models sind die Datenstrukturen, die Controller sind die
 Logik und Views sind die Darstellung der Daten. Um die Übersichtlichkeit zu erhöhen, sind die Klassen in dementsprechende Pakete unterteilt.<br>
