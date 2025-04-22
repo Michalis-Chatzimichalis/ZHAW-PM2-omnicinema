@@ -20,6 +20,7 @@ In diesem Testkonzept werden die untenstehenden Testfälle anhand der angegebene
 * Da Film eine **Record-Klasse** ist, die keinerlei Logik erhält und nur die Filme abspeichert, sind keine Testfälle nötig.
 * Die **GUI Klassen** werden nicht über automatisierte Tests getestet, da sie nur die Darstellung der Daten beinhalten und keine Logik.
 * Die Tests werden mit Mockito und JUnit5 durchgeführt.
+* Fürs Testing werden wir bei Bedarf parameterized Tests verwenden [siehe Beschreibung für mehr.](https://www.baeldung.com/parameterized-tests-junit-5)
 
 ### Äquivalenzklassen für die Klasse Seat
 
