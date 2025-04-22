@@ -12,7 +12,7 @@ class Film <<Model>>, <<Record>> {
     - description : String
     - duration : int
     ---
-    + Film(title : String, language : Language, genre : Genre, ageRestriction : AgeRestriction, description : String, duration : int)
+    + Film(title : String, language : Language, genres : List<Genre>, ageRestriction : AgeRestriction, description : String, duration : int)
 }
 
 class CinemaHall <<Model>> {
@@ -93,13 +93,13 @@ class LandingPageGUI <<View>> implements ScreeningObserver {
     - filteredScreenings : List<Screening>
     ---
     + showLandingPage() : void
-    + filterScreenings(location : Location, genre : Genre, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
+    + filterScreenings(location : Location, genres : List<Genre>, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
     ' Validation: Checks if date is valid format '
     + isValidDate(date: DateTime): boolean
     ' Validation: Checks if location is valid '
     + isValidLocation(location: Location): boolean
-    ' Validation: Checks if genre is valid '
-    + isValidGenre(genre: Genre): boolean
+    ' Validation: Checks if genres are valid '
+    + isValidGenre(genres: List<Genre>): boolean
     + displayNrOfAvailableSeats(screening: Screening): void
 }
 
@@ -127,7 +127,7 @@ class LandingPageController <<Controller>> implements ScreeningObserver {
     - cinema : Cinema
     - view : LandingPageGUI
     ---
-    + filterScreenings(location : Location, genre : Genre, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
+    + filterScreenings(location : Location, genres : List<Genre>, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
 }
 
 class BookingController <<Controller>> implements ScreeningObserver, SeatObserver {
