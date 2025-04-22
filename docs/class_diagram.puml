@@ -1,0 +1,204 @@
+@startuml
+skinparam ClassAttributeIconSize 0
+skinparam groupInheritance 1
+skinparam linetype ortho
+skinparam wrapWidth 380
+
+class Film <<Model>>, <<Record>> {
+    - title : String
+    - language : Language
+    - genres : List<Genre>
+    - ageRestriction : AgeRestriction
+    - description : String
+    - duration : int
+    ---
+    + Film(title : String, language : Language, genres : List<Genre>, ageRestriction : AgeRestriction, description : String, duration : int)
+}
+
+class CinemaHall <<Model>> {
+    - numberOfSeats : int
+    - seats : List<Seat>
+    - screenings : List<Screening>
+    ---
+    + CinemaHall(numberOfSeats : int, seats : List<Seat>, screenings : List<Screening>)
+    ~ addScreening(screening : Screening) : void
+    ~ getSeat(row : String, seatNumber : String) : Seat
+    ' Validation: Checks if seat is valid for screening '
+    ~ isValidSeat(seat: Seat, screening: Screening): boolean
+    /' Validation: Checks if seats are next to each other, can be used for GUI
+    to show if seats are next to each other, or to check validity of seat selection but also
+    to enforce that the user can only select seats that are next to each other '/
+    ~ areSeatsContiguous(seats: List<Seat>): boolean
+}
+
+class Screening <<Model>> {
+    - cinemaHall : CinemaHall
+    - film : Film
+    - screeningTime : DateTime
+    - endTime : DateTime
+    ---
+    + Screening(cinemaHall : CinemaHall, film : Film, screeningTime : DateTime)
+    ~ selectSeats(selectedSeats : List<Seat>) : boolean
+    ' booking process is only simulated and not actually implemented '
+    ~ bookSeats(selectedSeats : List<Seat>) : boolean
+    ~ getEndTime() : DateTime
+    /' getAvailableSeats() is used to load the GUI more efficiently, so we don't have to iterate through the list of
+      seats everytime we get to the booking view '/
+    ~ getAvailableSeats() : List<Seat>
+    ~ getNrOfAvailableSeats() : int
+    ' Validation: Checks if seat is free '
+    ~ isSeatAvailable(seat: Seat): boolean
+    ' Validation: Checks if screening is in future '
+    ~ isScreeningInFuture(): boolean
+    ' Validation: Final validation before booking '
+    ~ isBookingAllowed(seats: List<Seat>): boolean
+}
+
+class Seat <<Model>> {
+    - seatNumber : String
+    - row : String
+    - status : SeatStatus
+    ---
+    + Seat(seatNumber : String, row : String, status : SeatStatus)
+    ~ setStatus(status : SeatStatus) : void
+    ~ isAvailable() : boolean
+}
+
+interface SeatObserver <<Observer>> {
+    - seat : Seat
+    - status : SeatStatus
+    ---
+    + SeatObserver(seat : Seat)
+    ~ update() : void
+}
+
+interface ScreeningObserver <<Observer>> {
+    - screening : Screening
+    - availableSeats : List<Seat>
+    ---
+    + ScreeningObserver(screening : Screening)
+    ~ update() : void
+}
+class Cinema <<Model>> {
+    - cinemaName : String
+    - cinemaHalls : List<CinemaHall>
+    - location : Location
+    ---
+    + Cinema(cinemaName : String, cinemaHalls : List<CinemaHall>, location : Location)
+    ~ findScreeningsByFilm(film : Film) : List<Screening>
+    ~ findScreeningsByDate(date : DateTime) : List<Screening>
+}
+
+class LandingPageGUI <<View>> implements ScreeningObserver {
+    - filteredScreenings : List<Screening>
+    ---
+    + showLandingPage() : void
+    + filterScreenings(location : Location, genres : List<Genre>, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
+    ' Validation: Checks if date is valid format '
+    + isValidDate(date: DateTime): boolean
+    ' Validation: Checks if location is valid '
+    + isValidLocation(location: Location): boolean
+    ' Validation: Checks if genres are valid '
+    + isValidGenre(genres: List<Genre>): boolean
+    + displayNrOfAvailableSeats(screening: Screening): void
+}
+
+class FilmDetailsGUI <<View>> {
+    - film : Film
+    ---
+    + showFilmDetails() : void
+    + setFilm(film : Film) : void
+}
+
+class BookingViewGUI <<View>> {
+    - selectedSeats : List<Seat>
+    - screening : Screening
+    ---
+    + showBookingView() : void
+    + selectSeats(selectedSeats : List<Seat>) : void
+    + bookSeats(selectedSeats : List<Seat>) : boolean
+    + setScreening(screening : Screening) : void
+    + displayAvailableSeats() : void
+    ' Validation: Checks seat limit '
+    + isSeatSelectionWithinAllowedLimit(seats: List<Seat>, maxSeatsPerBooking: int): boolean
+}
+
+class LandingPageController <<Controller>> implements ScreeningObserver {
+    - cinema : Cinema
+    - view : LandingPageGUI
+    ---
+    + filterScreenings(location : Location, genres : List<Genre>, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
+}
+
+class BookingController <<Controller>> implements ScreeningObserver, SeatObserver {
+    - view : BookingViewGUI
+    - screening : Screening
+    ---
+    + selectSeats(selectedSeats : List<Seat>) : void
+    + bookSeats(selectedSeats : List<Seat>) : boolean
+    + update(screening : Screening) : void
+    + update(seat : Seat) : void
+}
+
+enum SeatStatus <<enumeration>> {
+    FREE
+    BOOKED
+}
+
+enum Location <<enumeration>> {
+    ZURICH
+    BERNE
+    WINTERTHUR
+    BUELACH
+    WETZIKON
+}
+
+enum Genre <<enumeration>> {
+    COMEDY
+    HORROR
+    ACTION
+    DRAMA
+    THRILLER
+    ROMCOM
+    SCIFI
+    FANTASY
+}
+
+enum Language <<enumeration>> {
+    EN
+    DE
+    FR
+    IT
+}
+
+enum AgeRestriction <<enumeration>> {
+    0
+    6
+    12
+    16
+    18
+}
+
+BookingController --> BookingViewGUI
+LandingPageGUI -> Screening
+FilmDetailsGUI -l> Film
+Screening --> Film
+Screening -> CinemaHall
+Cinema --> CinemaHall
+Cinema --> Location
+CinemaHall -> Seat
+Film --> Genre
+Film --> AgeRestriction
+Film --> Language
+BookingViewGUI --> Screening
+Seat --> SeatStatus
+SeatObserver --> Seat : observes
+
+
+ScreeningObserver --> Screening : observes
+
+Cinema .[hidden]up. CinemaHall
+LandingPageGUI .[hidden]right. CinemaHall
+
+
+@enduml
