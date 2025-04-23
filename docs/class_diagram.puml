@@ -59,7 +59,7 @@ class Seat <<Model>> {
     - row : String
     - status : SeatStatus
     ---
-    + Seat(seatNumber : String, row : String, status : SeatStatus)
+    + Seat(seatNumber : int, row : char, status : SeatStatus)
     ~ setStatus(status : SeatStatus) : void
     ~ isAvailable() : boolean
 }
