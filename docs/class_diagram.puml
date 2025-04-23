@@ -22,7 +22,7 @@ class CinemaHall <<Model>> {
     ---
     + CinemaHall(numberOfSeats : int, seats : List<Seat>, screenings : List<Screening>)
     ~ addScreening(screening : Screening) : void
-    ~ getSeat(row : String, seatNumber : String) : Seat
+    ~ getSeat(row : char, seatNumber : int) : Seat
     ' Validation: Checks if seat is valid for screening '
     ~ isValidSeat(seat: Seat, screening: Screening): boolean
     /' Validation: Checks if seats are next to each other, can be used for GUI
@@ -55,11 +55,11 @@ class Screening <<Model>> {
 }
 
 class Seat <<Model>> {
-    - seatNumber : int
     - row : char
+    - seatNumber : int
     - status : SeatStatus
     ---
-    + Seat(seatNumber : int, row : char, status : SeatStatus)
+    + Seat(row : char, seatNumber : int, status : SeatStatus)
     ~ setStatus(status : SeatStatus) : void
     ~ isAvailable() : boolean
 }
