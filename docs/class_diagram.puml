@@ -55,8 +55,8 @@ class Screening <<Model>> {
 }
 
 class Seat <<Model>> {
-    - seatNumber : String
-    - row : String
+    - seatNumber : int
+    - row : char
     - status : SeatStatus
     ---
     + Seat(seatNumber : int, row : char, status : SeatStatus)
