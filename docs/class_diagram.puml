@@ -16,6 +16,7 @@ class Film <<Model>>, <<Record>> {
 }
 
 class CinemaHall <<Model>> {
+    - hallId : int
     - numberOfSeats : int
     - seats : List<Seat>
     - screenings : List<Screening>
