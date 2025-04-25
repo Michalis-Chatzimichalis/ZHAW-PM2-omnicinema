@@ -1,0 +1,34 @@
+package ch.zhaw.it.pm2.omnicinema.model;
+
+public class Seat {
+
+    private final char row;
+    private final int seatNumber;
+    private SeatStatus seatStatus;
+
+    public Seat(char row, int column, SeatStatus seatStatus) {
+        this.row = row;
+        this.seatNumber = column;
+        this.seatStatus = seatStatus;
+    }
+
+    public Seat getSeat() {
+        return this;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    public int getSeatNumber() {
+        return seatNumber;
+    }
+
+    public SeatStatus getSeatStatus() {
+        return seatStatus;
+    }
+
+    public void setSeatStatus(SeatStatus seatStatus) {
+        this.seatStatus = seatStatus;
+    }
+}
