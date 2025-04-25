@@ -6,9 +6,9 @@ public class Seat {
     private final int seatNumber;
     private SeatStatus seatStatus;
 
-    public Seat(char row, int column, SeatStatus seatStatus) {
+    public Seat(char row, int seatNumber, SeatStatus seatStatus) {
         this.row = row;
-        this.seatNumber = column;
+        this.seatNumber = seatNumber;
         this.seatStatus = seatStatus;
     }
 
