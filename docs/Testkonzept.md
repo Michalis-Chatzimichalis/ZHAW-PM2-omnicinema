@@ -77,39 +77,69 @@ In diesem Testkonzept werden die untenstehenden Testfälle anhand der angegebene
 
 ### Äquivalenzklassen für die Klasse Screening
 
-| Methode       | Testfall-ID | Testfall                  | Method parameter | Initial object state | Expected result                         |
-|---------------|-------------|---------------------------|------------------|----------------------|-----------------------------------------|
-| `Constructor` | TF_SCRN_01  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| `Constructor` | TF_SCRN_02  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_SCRN_03  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| ``            | TF_SCRN_04  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_SCRN_05  | 3: Out of range parameter |                  |                      |                                         |
-| ``            | TF_SCRN_06  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| ``            | TF_SCRN_07  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_SCRN_08  | 3: Out of range parameter |                  |                      |                                         |
+| Methode                                           | Testfall-ID | Testfall                      | Method parameter                   | Initial object state       | Expected result                                 |
+|---------------------------------------------------|-------------|-------------------------------|------------------------------------|----------------------------|-------------------------------------------------|
+| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_01  | 1: Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
+| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_02  | 1: Invalid DateTime parameter | 24.10.2012                         | -                          | IllegalArgumentException, Screening not created |
+| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_03  | 2: Valid parameter            | valid CinemaHall, Film, Start, End | any                        | Screening created                               |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_04  | 1: Invalid parameter          | List with one BOOKED seat          | One seat in list is BOOKED | false, Selection not allowed                    |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_05  | 1: Invalid parameter          | []                                 | -                          | false, no seats selected                        |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_06  | 1: Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_07  | 2: Valid parameter            | List of FREE seats                 | All FREE                   | true, seats selected successfully               |
+| `bookSeats(List<Seat>)`                           | TF_SCRN_08  | 1: Invalid parameter          | List with one BOOKED seat          | Already booked seat        | Booking fails, return false                     |
+| `bookSeats(List<Seat>)`                           | TF_SCRN_09  | 2: Valid parameter            | List of FREE seats                 | All FREE                   | Status changed to BOOKED                        |
+| `getEndTime()`                                    | TF_SCRN_10  | 3: Standard getter            | -                                  | valid Film                 | Return endTime                                  |  
+| `getAvailableSeats()`                             | TF_SCRN_11  | 3: Standard getter            | -                                  | All seats have status FREE | Return full list of seats                       |
+| `getAvailableSeats()`                             | TF_SCRN_12  | 3: Standard getter            | -                                  | Mixed seat statuses        | Return list with only FREE seats                |
+| `getAvailableSeats()`                             | TF_SCRN_13  | 3: Standard getter            | -                                  | All seats are BOOKED       | Return empty list                               |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_14  | 2: Valid parameter            | -                                  | A seat with status FREE    | true                                            |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_15  | 2: Valid parameter            | -                                  | A seat with status BOOKED  | false                                           |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_16  | 1: Invalid parameter          | -                                  | Invalid seat (null)        | NullPointerException, state not changed         |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_17  | 1: Invalid parameter          | [ZZ]                               | Seat does not exists       | false                                           |
+| `isScreeningInFuture()`                           | TF_SCRN_18  | 2: Valid parameter            | -                                  | Start time > now           | true                                            |
+| `isScreeningInFuture()`                           | TF_SCRN_19  | 1: Invalid parameter          | -                                  | Start time < now           | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_20  | 2: Valid parameter            | List of FREE seats                 | All seats available        | true                                            |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_21  | 1: Invalid parameter          | List includes a BOOKED seat        | Some seats unavailable     | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_22  | 1: Invalid parameter          | []                                 | -                          | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_23  | 1: Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
 
 ### Äquivalenzklassen für die Klasse BookingController
 
-| Methode       | Testfall-ID | Testfall                  | Method parameter | Initial object state | Expected result                         |
-|---------------|-------------|---------------------------|------------------|----------------------|-----------------------------------------|
-| `Constructor` | TF_BKCR_01  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| `Constructor` | TF_BKCR_02  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_BKCR_03  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| ``            | TF_BKCR_04  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_BKCR_05  | 3: Out of range parameter |                  |                      |                                         |
-| ``            | TF_BKCR_06  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| ``            | TF_BKCR_07  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_BKCR_08  | 3: Out of range parameter |                  |                      |                                         |
+| Methode                                        | Testfall-ID | Testfall             | Method parameter                     | Initial object state     | Expected result                                         |
+|------------------------------------------------|-------------|----------------------|--------------------------------------|--------------------------|---------------------------------------------------------|
+| `BookingController(BookingViewGUI, Screening)` | TF_BKCR_01  | 1: Invalid parameter | invalid: null                        | null                     | NullPointerException, state not changed                 |
+| `BookingController(BookingViewGUI, Screening)` | TF_BKCR_02  | 1: Invalid parameter | invalid BookingViewGUI and Screening | -                        | IllegalArgumentException, BookingController not created |
+| `BookingController(BookingViewGUI, Screening)` | TF_BKCR_03  | 2: Valid parameter   | -                                    | -                        | BookingController created                               |
+| `selectSeats(List<Seat>)`                      | TF_BKCR_04  | 1: Invalid parameter | invalid: null                        | -                        | NullPointerException, state not changed                 |
+| `selectSeats(List<Seat>)`                      | TF_BKCR_05  | 1: Invalid parameter | List with BOOKED seats               | Already booked seat      | false                                                   |
+| `selectSeats(List<Seat>)`                      | TF_BKCR_06  | 1: Invalid parameter | [ZZ], [AA]                           | Invalid seats            | IllegalArgumentException, BookingController not created |
+| `selectSeats(List<Seat>)`                      | TF_BKCR_07  | 2: Valid parameter   | List of FREE seats                   | All FREE                 | true                                                    |
+| `selectSeats(List<Seat>)`                      | TF_BKCR_08  | 1: Invalid parameter | invalid: null                        | any                      | NullPointerException, state not changed                 |
+| `bookSeats(List<Seat>)`                        | TF_BKCR_09  | 2: Valid parameter   | List of FREE seats                   | All FREE                 | true, Status changed to BOOKED                          |
+| `bookSeats(List<Seat>)`                        | TF_BKCR_10  | 1: Invalid parameter | List with BOOKED seat                | Already booked seat      | Booking fails, false                                    |
+| `bookSeats(List<Seat>)`                        | TF_BKCR_11  | 1: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
+| `update(Screening)`                            | TF_BKCR_12  | 2: Valid parameter   | Screening object                     | Screening status updated | GUI gets updated                                        |   
+| `update(Screening)`                            | TF_BKCR_13  | 1: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
+| `update(Seat)`                                 | TF_BKCR_14  | 2: Valid parameter   | Seat object                          | Seat status updated      | GUI gets updated                                        |   
+| `update(Seat)`                                 | TF_BKCR_15  | 1: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
 
 ### Äquivalenzklassen für die Klasse LandingpageController
 
-| Methode       | Testfall-ID | Testfall                  | Method parameter | Initial object state | Expected result                         |
-|---------------|-------------|---------------------------|------------------|----------------------|-----------------------------------------|
-| `Constructor` | TF_LPCR_01  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| `Constructor` | TF_LPCR_02  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_LPCR_03  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| ``            | TF_LPCR_04  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_LPCR_05  | 3: Out of range parameter |                  |                      |                                         |
-| ``            | TF_LPCR_06  | 1: Invalid parameter      | invalid: null    | any                  | NullPointerException, state not changed |
-| ``            | TF_LPCR_07  | 2: Valid parameter        |                  |                      |                                         |
-| ``            | TF_LPCR_08  | 3: Out of range parameter |                  |                      |                                         |
+| Methode                                                                 | Testfall-ID | Testfall             | Method parameter                   | Initial object state    | Expected result                                             |
+|-------------------------------------------------------------------------|-------------|----------------------|------------------------------------|-------------------------|-------------------------------------------------------------|
+| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_01  | 1: Invalid parameter | invalid: null                      | any                     | NullPointerException, state not changed                     |
+| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_02  | 1: Invalid parameter | Invalid Cinema and LandingpageGUI  | -                       | IllegalArgumentException, LandingpageController not created |
+| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_03  | 2: Valid parameter   | valid Cinema and LandingpageGUI    | -                       | LandingpageController created                               |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_04  | 2: Valid parameter   | Location set, others null          | Screenings initialized  | Return filtered by location                                 |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_05  | 2: Valid parameter   | Genre set, others null             | Screenings initialized  | Return filtered by genre                                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_06  | 2: Valid parameter   | DateTime set, others null          | Screenings initialized  | Return filtered by DateTime                                 |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_07  | 2: Valid parameter   | Agerestriction set, others null    | Screenings initialized  | Return filtered by agerestriction                           |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_08  | 2: Valid parameter   | Language set, others null          | Screenings initialized  | Return filtered by language                                 |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_09  | 2: Valid parameter   | ZURICH, ACTION, 26.06.2025, 16, DE | Screenings initialized  | Return filtered screenings                                  |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_10  | 2: Valid parameter   | BERNE, DE, others null             | Screenings initialized  | Return filtered by location and language                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_11  | 2: Valid parameter   | null                               | Screenings initialized  | Return all screenings                                       |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_12  | 1: Invalid parameter | Location set, others null          | Screenings initialized  | IllegalArgumentException                                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_13  | 1: Invalid parameter | Genre set, others null             | Screenings initialized  | IllegalArgumentException                                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_14  | 1: Invalid parameter | DateTime set, others null          | Screenings initialized  | IllegalArgumentException                                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_15  | 1: Invalid parameter | Agerestriction set, others null    | Screenings initialized  | IllegalArgumentException                                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_16  | 1: Invalid parameter | 20.20.2020, others null            | Screenings initialized  | IllegalArgumentException                                    |
