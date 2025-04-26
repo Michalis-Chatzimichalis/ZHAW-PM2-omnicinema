@@ -19,7 +19,7 @@
 Provisorisches Klassendiagramm
 ![Klassendiagramm](./docs/class_diagram.png)
 
-### Erläuterung des MVC-Patterns
+### Architekturbeschreibung
 
 Die Klassen sind in Modelle, Controller und Views unterteilt. Models sind die Datenstrukturen, die Controller sind die
 Logik und Views sind die Darstellung der Daten. Um die Übersichtlichkeit zu erhöhen, sind die Klassen in dementsprechende Pakete unterteilt.<br>
@@ -41,7 +41,7 @@ Bei der `AgeRestriction` macht dies Sinn, da die Altersfreigabe nicht geändert 
 
 ## Testkonzept
 
-Das Testkonzept ist in aufgeführt:
+Das Testkonzept ist in aufgeführt: [Testkonzept](./docs/Testkonzept.md)
 
 ## Technische Details
 
