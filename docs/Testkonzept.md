@@ -100,6 +100,8 @@ Bei diesen Testfällen wird bei allen zu testenden Methoden Mocking verwendet, u
 
 ### Äquivalenzklassen für die Klasse Screening
 
+Bei diesen Testfällen wird um das testen zu vereinfachen die Klasse `CinemaHall` simuliert, um die Komplexität zu verringern. 
+
 | Methode                                           | Testfall-ID | Testfall                      | Method parameter                   | Initial object state       | Expected result                                 |
 |---------------------------------------------------|-------------|-------------------------------|------------------------------------|----------------------------|-------------------------------------------------|
 | `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_01  | 1: Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
@@ -127,6 +129,8 @@ Bei diesen Testfällen wird bei allen zu testenden Methoden Mocking verwendet, u
 
 ### Äquivalenzklassen für die Klasse BookingController
 
+Bei den folgenden Tests wird bei der Klasse `Screening` Mocking verwendet.
+
 | Methode                                        | Testfall-ID | Testfall             | Method parameter                     | Initial object state     | Expected result                                         |
 |------------------------------------------------|-------------|----------------------|--------------------------------------|--------------------------|---------------------------------------------------------|
 | `BookingController(BookingViewGUI, Screening)` | TF_BKCR_01  | 1: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
@@ -146,6 +150,8 @@ Bei diesen Testfällen wird bei allen zu testenden Methoden Mocking verwendet, u
 | `update(Seat)`                                 | TF_BKCR_15  | 2: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
 
 ### Äquivalenzklassen für die Klasse LandingpageController
+
+Bei folgenden Tests wird eine Liste von Screenings als Vereinfachung simuliert. 
 
 | Methode                                                                 | Testfall-ID | Testfall             | Method parameter                   | Initial object state    | Expected result                                             |
 |-------------------------------------------------------------------------|-------------|----------------------|------------------------------------|-------------------------|-------------------------------------------------------------|
