@@ -1,6 +1,24 @@
 # Testkonzept
 
-In diesem Testkonzept werden die untenstehenden Testfälle anhand der angegebenen Äquivalenzklassen getestet.
+# Was wird getestet?
+Getestet werden alle relevanten Code-Artefakte. Ausgenommen davon sind einfache sowie einfache Getter-/Setter-Methoden und GUI-Klasse, da diese keine Logik beinhalten.g
+Getter-/Setter welche mit einer Logik verbunden werden, sind im Testkonzept mit den entsprechenden Äquivalenzklassen erwähnt. 
+Dadurch wissen wir, welche einzelnen Programmteile bereits funktionieren oder sich nicht wie erwartet verhalten.
+# Wie wird getestet?
+Die Unit Tests werden wir mit JUnit entwickeln. Diese Tests werden automatisiert
+durchgeführt werden können. Sollten wir zu einem späteren Zeitpunkt unser Spiel erweitern,
+werden die automatisierten Tests bestätigen, ob bis dahin noch alles funktioniert wie
+erwartet.
+# Wer wird die Tests entwickeln und ausführen?
+Tests für eine spezifische Klasse oder Funktionalität sollen, wenn möglich, stets von jemand
+anderem geschrieben werden. Dies soll zu einer Art Black-Box Testing führen, bei dem nur
+die erwarteten Inputs, Outputs und Zustände überprüft werden, ohne die interne Struktur zu
+kennen. 
+Durchgeführt werden die Tests dann von einem beliebigen Teammitglied. 
+# Wann werden die Tests entwickelt und ausgeführt?
+Die Ausführung der Tests erfolgt am Ende des Entwicklungsprozesses, nachdem die Software vollständig implementiert und integriert wurde.
+Durch die Durchführung der Tests am Ende wird sichergestellt, dass die gesamte Software gründlich geprüft wird 
+und alle Funktionen wie erwartet arbeiten. Dies minimiert das Risiko von Fehlern und Problemen nach der Freigabe.
 
 <!-- TOC -->
 * [Testfälle](#testfälle)
@@ -33,8 +51,6 @@ Bei diesen Testfällen wird kein Mocking verwendet, da die Klasse nur einfache D
 | `Seat(char, int, SEATSTATUS)`  | TF_SEAT_03  | 3: Valid parameter            | "A",2,FREE       | -                    | Seat A2 created with status FREE                 |
 | `Seat(char, int, SEATSTATUS)`  | TF_SEAT_04  | 4: Valid parameter            | "B",4,BOOKED     | -                    | Seat B4 created with status BOOKED               |
 | `Seat(char, int, SEATSTATUS)`  | TF_SEAT_05  | 5: Out of range int parameter | "B",-1,FREE      | -                    | CheckedException, Seat Number cannot be negative |
-| `setStatus`                    | TF_SEAT_06  | 1: Invalid parameter          | null             | -                    | NullPointerException, state not changed          |
-| `setStatus`                    | TF_SEAT_07  | 2: Valid parameter            | FREE, BOOKED     | -                    | Status changed to FREE / BOOKED                  |
 
 ### Äquivalenzklassen für die Klasse Cinema
 
