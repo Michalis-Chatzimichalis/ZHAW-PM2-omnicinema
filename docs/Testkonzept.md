@@ -1,5 +1,21 @@
 # Testkonzept
 
+<!-- TOC -->
+* [Was wird getestet?](#was-wird-getestet)
+* [Wie wird getestet?](#wie-wird-getestet)
+* [Wer wird die Tests entwickeln und ausführen?](#wer-wird-die-tests-entwickeln-und-ausführen)
+* [Wann werden die Tests entwickelt und ausgeführt?](#wann-werden-die-tests-entwickelt-und-ausgeführt)
+* [Testfälle](#testfälle)
+  * [Bemerkung](#bemerkung)
+  * [Äquivalenzklassen für die Klasse Seat](#äquivalenzklassen-für-die-klasse-seat)
+  * [Äquivalenzklassen für die Klasse Cinema](#äquivalenzklassen-für-die-klasse-cinema)
+  * [Äquivalenzklassen für die Klasse CinemaHall](#äquivalenzklassen-für-die-klasse-cinemahall)
+  * [Äquivalenzklassen für die Klasse Screening](#äquivalenzklassen-für-die-klasse-screening)
+  * [Äquivalenzklassen für die Klasse BookingController](#äquivalenzklassen-für-die-klasse-bookingcontroller)
+  * [Äquivalenzklassen für die Klasse LandingpageController](#äquivalenzklassen-für-die-klasse-landingpagecontroller)
+<!-- TOC -->
+
+
 ## Was wird getestet?
 Getestet werden alle relevanten Code-Artefakte. Ausgenommen davon sind einfache sowie einfache Getter-/Setter-Methoden und GUI-Klasse, da diese keine Logik beinhalten.g
 Getter-/Setter welche mit einer Logik verbunden werden, sind im Testkonzept mit den entsprechenden Äquivalenzklassen erwähnt. 
@@ -19,18 +35,6 @@ Durchgeführt werden die Tests dann von einem beliebigen Teammitglied.
 Die Ausführung der Tests erfolgt am Ende des Entwicklungsprozesses, nachdem die Software vollständig implementiert und integriert wurde.
 Durch die Durchführung der Tests am Ende wird sichergestellt, dass die gesamte Software gründlich geprüft wird 
 und alle Funktionen wie erwartet arbeiten. Dies minimiert das Risiko von Fehlern und Problemen nach der Freigabe.
-
-<!-- TOC -->
-* [Testfälle](#testfälle)
-  * [Bemerkung](#bemerkung)
-  * [Äquivalenzklassen für die Klasse Seat](#äquivalenzklassen-für-die-klasse-seat)
-  * [Äquivalenzklassen für die Klasse Cinema](#äquivalenzklassen-für-die-klasse-cinema)
-  * [Äquivalenzklassen für die Klasse CinemaHall](#äquivalenzklassen-für-die-klasse-cinemahall)
-  * [Äquivalenzklassen für die Klasse Screening](#äquivalenzklassen-für-die-klasse-screening)
-  * [Äquivalenzklassen für die Klasse BookingController](#äquivalenzklassen-für-die-klasse-bookingcontroller)
-  * [Äquivalenzklassen für die Klasse LandingpageController](#äquivalenzklassen-für-die-klasse-landingpagecontroller)
-<!-- TOC -->
-
 
 ## Testfälle
 
