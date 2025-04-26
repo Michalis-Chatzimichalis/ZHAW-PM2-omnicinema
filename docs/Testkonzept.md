@@ -1,21 +1,21 @@
 # Testkonzept
 
-# Was wird getestet?
+## Was wird getestet?
 Getestet werden alle relevanten Code-Artefakte. Ausgenommen davon sind einfache sowie einfache Getter-/Setter-Methoden und GUI-Klasse, da diese keine Logik beinhalten.g
 Getter-/Setter welche mit einer Logik verbunden werden, sind im Testkonzept mit den entsprechenden Äquivalenzklassen erwähnt. 
 Dadurch wissen wir, welche einzelnen Programmteile bereits funktionieren oder sich nicht wie erwartet verhalten.
-# Wie wird getestet?
+## Wie wird getestet?
 Die Unit Tests werden wir mit JUnit entwickeln. Diese Tests werden automatisiert
 durchgeführt werden können. Sollten wir zu einem späteren Zeitpunkt unser Spiel erweitern,
 werden die automatisierten Tests bestätigen, ob bis dahin noch alles funktioniert wie
 erwartet.
-# Wer wird die Tests entwickeln und ausführen?
+## Wer wird die Tests entwickeln und ausführen?
 Tests für eine spezifische Klasse oder Funktionalität sollen, wenn möglich, stets von jemand
 anderem geschrieben werden. Dies soll zu einer Art Black-Box Testing führen, bei dem nur
 die erwarteten Inputs, Outputs und Zustände überprüft werden, ohne die interne Struktur zu
 kennen. 
 Durchgeführt werden die Tests dann von einem beliebigen Teammitglied. 
-# Wann werden die Tests entwickelt und ausgeführt?
+## Wann werden die Tests entwickelt und ausgeführt?
 Die Ausführung der Tests erfolgt am Ende des Entwicklungsprozesses, nachdem die Software vollständig implementiert und integriert wurde.
 Durch die Durchführung der Tests am Ende wird sichergestellt, dass die gesamte Software gründlich geprüft wird 
 und alle Funktionen wie erwartet arbeiten. Dies minimiert das Risiko von Fehlern und Problemen nach der Freigabe.
