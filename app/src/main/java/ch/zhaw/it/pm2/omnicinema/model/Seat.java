@@ -12,11 +12,15 @@ public class Seat {
         this.seatStatus = seatStatus;
     }
 
+    public boolean isAvailable() {
+        return seatStatus == SeatStatus.FREE;
+    }
+
     public Seat getSeat() {
         return this;
     }
 
-    public int getRow() {
+    public char getRow() {
         return row;
     }
 
