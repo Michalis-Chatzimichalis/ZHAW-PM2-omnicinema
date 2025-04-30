@@ -29,12 +29,41 @@ public class Cinema {
     }
 
     /**
+     * Gets all films.
+     * @return a list of all films in the cinema
+     */
+    public List<Film> getAllFilms() {
+        List<Film> allFilms = new ArrayList<>();
+        for (CinemaHall hall : cinemaHalls) {
+            for (Screening screening : hall.getScreenings()) {
+                Film film = screening.getFilm();
+                if (!allFilms.contains(film)) {
+                    allFilms.add(film);
+                }
+            }
+        }
+        return allFilms;
+    }
+
+    /**
      * Finds screenings by film.
      * @param film the film title
      * @return the screenings of the given film
      */
-    List<Screening> findScreeningsByFilm(Film film){
-        return null;
+    public List<Screening> findScreeningsByFilm(Film film){
+        if (film == null) {
+            throw new IllegalArgumentException("Film cannot be null.");
+        }
+
+        List<Screening> result = new ArrayList<>();
+        for (CinemaHall hall : cinemaHalls) {
+            for (Screening screening : hall.getScreenings()) {
+                if (screening.getFilm().equals(film)) {
+                    result.add(screening);
+                }
+            }
+        }
+        return result;
     }
 
     /**
