@@ -28,33 +28,31 @@ public class LandingPageController {
      */
     public void filterScreenings(Location location, List<Genre> genres, LocalDate date, AgeRestriction ageRestriction, Language language) {
         if (currentFilteredScreenings == null) {
-            // Initialize with all screenings if no filters have been applied yet
             currentFilteredScreenings = new ArrayList<>();
             currentFilteredScreenings.addAll(cinema.getAllScreenings());
         }
 
-        // Filter by location
         if (isValidLocation(location)) {
             currentFilteredScreenings.retainAll(cinema.findScreeningsByLocation(location));
         }
 
-        // Filter by genres
         if (isValidGenre(genres)) {
             currentFilteredScreenings.retainAll(cinema.findScreeningsByGenres(genres));
         }
 
-        // Filter by date
         if (isValidDate(date)) {
             currentFilteredScreenings.retainAll(cinema.findScreeningsByDate(date));
         }
 
-        // Filter by age restriction
         if (isValidAgeRestriction(ageRestriction)) {
             currentFilteredScreenings.retainAll(cinema.findScreeningsByAgeRestriction(ageRestriction));
         }
 
-        // Filter by language
         if (isValidLocation(location)) {
+            currentFilteredScreenings.retainAll(cinema.findScreeningsByLanguage(language));
+        }
+
+        if(isValidLanguage(language)) {
             currentFilteredScreenings.retainAll(cinema.findScreeningsByLanguage(language));
         }
 

@@ -78,7 +78,6 @@ public class CinemaHall {
         return true;
     }
 
-
     private int getHallId() {
         return hallId;
     }
