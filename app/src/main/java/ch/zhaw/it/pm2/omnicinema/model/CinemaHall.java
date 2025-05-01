@@ -78,7 +78,6 @@ public class CinemaHall {
         return true;
     }
 
-
     private int getHallId() {
         return hallId;
     }
@@ -103,7 +102,7 @@ public class CinemaHall {
         this.seats = seats;
     }
 
-    private List<Screening> getScreenings() {
+    List<Screening> getScreenings() {
         return screenings;
     }
 
