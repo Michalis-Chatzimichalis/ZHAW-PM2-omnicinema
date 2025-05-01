@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI">
+
+    <!-- Top Label for Screen -->
+    <top>
+        <Label text="Screen" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="10" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <!-- Center: Seat Grid -->
+    <center>
+        <GridPane fx:id="seatGrid" hgap="5" vgap="5" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="20" bottom="20" left="20" right="20"/>
+            </padding>
+        </GridPane>
+    </center>
+
+    <!-- Bottom: Legend and Book Button -->
+    <bottom>
+        <VBox alignment="CENTER" spacing="10" BorderPane.alignment="CENTER">
+            <HBox spacing="15" alignment="CENTER">
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <Region style="-fx-background-color: #8BC34A;" prefWidth="20" prefHeight="20"/>
+                    <Label text="Available"/>
+                </HBox>
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <Region style="-fx-background-color: #BDBDBD;" prefWidth="20" prefHeight="20"/>
+                    <Label text="Booked"/>
+                </HBox>
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <Region style="-fx-background-color: #2196F3;" prefWidth="20" prefHeight="20"/>
+                    <Label text="Selected"/>
+                </HBox>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Label fx:id="selectedCountLabel" text="Selected Seats: 0"/>
+                <Button text="Book Seats" onAction="#handleBookSeats"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

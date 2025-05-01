@@ -2,6 +2,7 @@ package ch.zhaw.it.pm2.omnicinema.controller;
 
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
+import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
 
 import java.util.List;
 
