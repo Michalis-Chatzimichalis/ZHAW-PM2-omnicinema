@@ -11,7 +11,8 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.stage.Stage;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
 
 import java.io.File;
 import java.util.List;
@@ -22,6 +23,13 @@ public class FilmDetailsGUI {
 
     public FilmDetailsGUI(Film film) {
         this.film = film;
+    }
+
+    private TextFlow createBoldLabel(String label, String value) {
+        Text boldText = new Text(label);
+        boldText.setStyle("-fx-font-weight: bold;");
+        Text normalText = new Text(value);
+        return new TextFlow(boldText, normalText);
     }
 
     public Scene viewFilmDetails() {
@@ -61,14 +69,12 @@ public class FilmDetailsGUI {
         Label titleLabel = new Label(title);
         titleLabel.setStyle("-fx-font-weight: bold;");
         titleLabel.setStyle("-fx-font-size: 24px; -fx-text-fill: #333;");
-        Label langLabel = new Label("Language: " + language);
-        Label genreLabel = new Label("Genres: " + String.join(", ", genres.stream().map(Enum::name).toList()));
-        Label ageLabel = new Label("Age Restriction: " + ageRestriction);
-        Label durationLabel = new Label("Duration: " + duration + " min");
-        Label descLabel = new Label("Description: " + description);
-        descLabel.setWrapText(true);
-
-        VBox detailsBox = new VBox(10, titleLabel, langLabel, genreLabel, ageLabel, durationLabel, descLabel);
+        TextFlow langFlow = createBoldLabel("Language: ", language.toString());
+        TextFlow genreFlow = createBoldLabel("Genres: ", String.join(", ", genres.stream().map(Enum::name).toList()));
+        TextFlow ageFlow = createBoldLabel("Age Restriction: ", ageRestriction.toString());
+        TextFlow durationFlow = createBoldLabel("Duration: ", duration + " min");
+        TextFlow descFlow = createBoldLabel("Description: ", description);
+        VBox detailsBox = new VBox(10, titleLabel, langFlow, genreFlow, ageFlow, durationFlow, descFlow);
         detailsBox.setPadding(new Insets(10));
 
         // Horizontal layout for poster and details
