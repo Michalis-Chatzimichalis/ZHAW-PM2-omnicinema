@@ -16,7 +16,7 @@ public class OmniCinemaApp extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(OmniCinemaApp.class.getResource("LandingPageGUI.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Thread.currentThread().getContextClassLoader().getResource("LandingPageGUI.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1100, 750);
         stage.setTitle("OmniCinema");
         stage.setScene(scene);
