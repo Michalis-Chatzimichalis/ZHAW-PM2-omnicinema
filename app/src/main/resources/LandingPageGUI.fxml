@@ -6,7 +6,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefHeight="100.0" prefWidth="1000.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm2.omnicinema.controller.LandingPageController">
+<VBox prefHeight="100.0" prefWidth="1000.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI">
 
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -36,7 +36,7 @@
         </ComboBox>
 
         <Label text="Language:" />
-        <ComboBox fx:id="languageFilter" promptText="Sprache">
+        <ComboBox fx:id="languageFilter" promptText="Language">
             <items>
                 <FXCollections fx:factory="observableArrayList">
                     <String fx:value="English" />

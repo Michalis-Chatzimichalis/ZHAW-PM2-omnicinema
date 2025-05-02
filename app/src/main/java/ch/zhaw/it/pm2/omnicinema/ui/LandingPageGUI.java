@@ -26,9 +26,12 @@ public class LandingPageGUI  {
         // Erstellen der Film-Box
         HBox filmBox = new HBox(15);
         filmBox.setAlignment(Pos.CENTER_LEFT);
+        filmBox.setStyle("-fx-cursor: hand;"); // Cursor zeigt, dass klickbar
+
         Region region = new Region();
         region.setPrefSize(80, 120);
         region.setStyle("-fx-background-color: lightgray;");
+
         VBox filmDetails = new VBox(5);
         filmDetails.setAlignment(Pos.CENTER_LEFT);
         Label titleLabel = new Label(film.title());
@@ -39,14 +42,22 @@ public class LandingPageGUI  {
         filmDetails.getChildren().addAll(titleLabel, durationLabel, languageLabel);
         filmBox.getChildren().addAll(region, filmDetails);
 
-        // Hinzufügen zur GridPane
+        filmBox.setOnMouseClicked(event -> {
+            System.out.println("Film geklickt: " + film.title());
+        });
+
         filmGrid.add(filmBox, col, row);
         filmCount++;
     }
 
     public void showNoResultsFound() {
+        filmGrid.getChildren().clear();
+        filmCount = 0;
 
+        Label noResults = new Label("No movies found.");
+        filmGrid.add(noResults, 0, 0);
     }
+
 
     public void displayScreenings(List<Screening> currentFilteredScreenings) {
     }
