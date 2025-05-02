@@ -61,7 +61,7 @@ public class BookingController {
         if (screening.selectSeats(selectedSeats)) {
             notifySeatUpdate();
         } else {
-            view.showError("Some selected seats are not available.");
+            view.showError("Some selected seats are not available ❌");
         }
     }
 
