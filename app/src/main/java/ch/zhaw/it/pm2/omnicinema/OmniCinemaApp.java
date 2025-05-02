@@ -30,11 +30,11 @@ public class OmniCinemaApp extends Application {
         CinemaHall cinemaHall1 = new CinemaHall(1,500, seats);
         cinemaHallList.add(cinemaHall1);
         Cinema cinema = new Cinema("Cinema1", cinemaHallList,Location.BERN);
-        Film actionFilm = new Film("Action Film", Language.DE, List.of(Genre.ACTION), AgeRestriction.SIX, "Ein spannender Actionfilm", 100);
-        Film comedyFilm = new Film("Comedy Film", Language.EN, List.of(Genre.COMEDY), AgeRestriction.NONE, "Ein spannender Comedyfilm", 120);
-        Film dramaFilm = new Film("Drama Film", Language.FR, List.of(Genre.DRAMA), AgeRestriction.EIGHTEEN, "Ein spannender Dramafilm", 140);
-        Film dramaAndActionFilm = new Film("Drama & Action Film", Language.DE, List.of(Genre.ACTION, Genre.DRAMA), AgeRestriction.TWELVE, "Ein spannender Actionfilm", 120);
-        Film horrorFilm = new Film("Horror Film", Language.DE, List.of(Genre.HORROR), AgeRestriction.EIGHTEEN, "Ein spannender Actionfilm", 120);
+        Film actionFilm = new Film("Action Film", Language.DE, List.of(Genre.ACTION), AgeRestriction.SIX, "Ein spannender Actionfilm", 100, "movie.jpg");
+        Film comedyFilm = new Film("Comedy Film", Language.EN, List.of(Genre.COMEDY), AgeRestriction.NONE, "Ein spannender Comedyfilm", 120, "movie.jpg");
+        Film dramaFilm = new Film("Drama Film", Language.FR, List.of(Genre.DRAMA), AgeRestriction.EIGHTEEN, "Ein spannender Dramafilm", 140, "blade_runner.jpg");
+        Film dramaAndActionFilm = new Film("Drama & Action Film", Language.DE, List.of(Genre.ACTION, Genre.DRAMA), AgeRestriction.TWELVE, "Ein spannender Actionfilm", 120, "pulp_fiction.jpg");
+        Film horrorFilm = new Film("Horror Film", Language.DE, List.of(Genre.HORROR), AgeRestriction.EIGHTEEN, "Ein spannender Actionfilm", 120, "us.jpg");
 
         Screening screening1 = new Screening(cinemaHall1,actionFilm, LocalTime.of(18,0),LocalTime.of(20,0));
         Screening screening2 = new Screening(cinemaHall1,dramaFilm, LocalTime.of(18,0),LocalTime.of(20,0));
