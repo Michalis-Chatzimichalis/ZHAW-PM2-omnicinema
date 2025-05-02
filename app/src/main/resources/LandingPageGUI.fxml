@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import ch.zhaw.it.pm2.omnicinema.model.Language?>
+<?import ch.zhaw.it.pm2.omnicinema.model.Location?>
+<?import ch.zhaw.it.pm2.omnicinema.model.Genre?>
+<?import ch.zhaw.it.pm2.omnicinema.model.AgeRestriction?>
+<VBox prefHeight="100.0" prefWidth="1000.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Kino-Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="🎬 OmniCinema" />
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <!-- Filterleiste -->
+    <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="760.0" spacing="10">
+        <Label text="Genre:" />
+        <ComboBox fx:id="genreFilter">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <Genre fx:constant="COMEDY" />
+                    <Genre fx:constant="ACTION" />
+                    <Genre fx:constant="DRAMA" />
+                    <Genre fx:constant="THRILLER" />
+                    <Genre fx:constant="ROMCOM" />
+                    <Genre fx:constant="SCIFI" />
+                    <Genre fx:constant="FANTASY" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Language:" />
+        <ComboBox fx:id="languageFilter">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <Language fx:constant="EN" />
+                    <Language fx:constant="DE" />
+                    <Language fx:constant="FR" />
+                    <Language fx:constant="IT" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Location" />
+        <ComboBox fx:id="locationFilter">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <Location fx:constant="BERN" />
+                    <Location fx:constant="BUELACH" />
+                    <Location fx:constant="WETZIKON" />
+                    <Location fx:constant="WINTERTHUR" />
+                    <Location fx:constant="ZURICH" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Age restriction" />
+        <ComboBox fx:id="ageRestrictionFilter">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <AgeRestriction fx:constant="NONE" />
+                    <AgeRestriction fx:constant="SIX" />
+                    <AgeRestriction fx:constant="TWELVE" />
+                    <AgeRestriction fx:constant="SIXTEEN" />
+                    <AgeRestriction fx:constant="EIGHTEEN" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Date" />
+        <DatePicker fx:id="dateFilter" promptText="Choose Date" />
+        <Button fx:id="applyFiltersButton" mnemonicParsing="false" text="Set Filters" />
+        <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
+    </HBox>
+
+    <!-- Filmauflistung -->
+    <GridPane fx:id="filmGrid" alignment="TOP_LEFT" hgap="20" vgap="20">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50" />
+            <ColumnConstraints percentWidth="50" />
+        </columnConstraints>
+
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+    </GridPane>
+</VBox>
