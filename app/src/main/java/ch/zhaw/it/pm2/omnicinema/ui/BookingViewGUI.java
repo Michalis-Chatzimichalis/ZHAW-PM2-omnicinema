@@ -4,6 +4,7 @@ import ch.zhaw.it.pm2.omnicinema.controller.BookingController;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import ch.zhaw.it.pm2.omnicinema.observer.Observer;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -75,11 +76,20 @@ public class BookingViewGUI {
     }
 
     public void showError(String message) {
-        System.err.println("ERROR: " + message);
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Booking Error");
+        alert.setHeaderText("Could not complete booking");
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
+
     public void showSuccess(String message) {
-        System.out.println("SUCCESS: " + message);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Booking Successful");
+        alert.setHeaderText("Seats Booked");
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     public void updateAvailableSeats(List<Seat> newSeats) {

@@ -68,10 +68,10 @@ public class BookingController {
     public boolean bookSeats(List<Seat> selectedSeats) {
         if (screening.bookSeats(selectedSeats)) {
             notifySeatUpdate();
-            view.showSuccess("Seats booked successfully.");
+            view.showSuccess("Seats booked successfully ✅");
             return true;
         } else {
-            view.showError("Booking failed. Please try again.");
+            view.showError("Booking failed. Please try again ❌");
             return false;
         }
     }
