@@ -14,6 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -77,9 +78,10 @@ public class LandingPageGUI  {
         filmGrid.add(noResults, 0, 0);
     }
 
-
+    /*
     public void displayScreenings(List<Screening> currentFilteredScreenings) {
     }
+
 
     @FXML
     public void initialize(Cinema cinema) {
@@ -87,5 +89,46 @@ public class LandingPageGUI  {
         //applyFiltersButton.setOnAction(event -> controller.applyFilters());
         resetButton.setOnAction(event -> controller.resetFilters());
     }
+     */
+    @FXML
+    public void initialize(Cinema cinema) {
+        this.controller = new LandingPageController(cinema, this);
 
+        applyFiltersButton.setOnAction(event -> {
+            Genre selectedGenre = genreFilter.getValue();
+            Language selectedLanguage = languageFilter.getValue();
+            Location selectedLocation = locationFilter.getValue();
+            AgeRestriction selectedAgeRestriction = ageRestrictionFilter.getValue();
+            LocalDate selectedDate = dateFilter.getValue();
+
+            List<Genre> genres = selectedGenre != null ? List.of(selectedGenre) : List.of();
+
+            controller.filterScreenings(
+                    null, // Film wird nicht direkt gefiltert
+                    selectedLocation,
+                    genres,
+                    selectedDate,
+                    selectedAgeRestriction,
+                    selectedLanguage
+            );
+        });
+
+        resetButton.setOnAction(event -> controller.resetFilters());
+    }
+
+
+    public void displayScreenings(List<Screening> screenings) {
+        filmGrid.getChildren().clear();
+        filmCount = 0;
+
+        List<Film> displayed = new ArrayList<>();
+
+        for (Screening screening : screenings) {
+            Film film = screening.getFilm();
+            if (!displayed.contains(film)) {
+                addFilm(film);
+                displayed.add(film);
+            }
+        }
+    }
 }
