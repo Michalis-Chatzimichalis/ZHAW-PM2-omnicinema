@@ -19,7 +19,7 @@ public class CinemaHall {
         this.screenings = new ArrayList<Screening>();
     }
 
-    private void addScreening(Screening screening) {
+    public void addScreening(Screening screening) {
         screenings.add(screening);
     }
 
@@ -103,7 +103,7 @@ public class CinemaHall {
         this.seats = seats;
     }
 
-    private List<Screening> getScreenings() {
+    List<Screening> getScreenings() {
         return screenings;
     }
 
