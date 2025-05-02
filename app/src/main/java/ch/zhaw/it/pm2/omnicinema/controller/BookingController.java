@@ -3,6 +3,7 @@ package ch.zhaw.it.pm2.omnicinema.controller;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import ch.zhaw.it.pm2.omnicinema.observer.SeatObservable;
+import ch.zhaw.it.pm2.omnicinema.observer.SeatObserver;
 import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -35,7 +36,7 @@ public class BookingController {
             Parent root = loader.load();
             view = loader.getController();
             view.setController(this);
-            seatObservable.addObserver(view);
+            seatObservable.addObserver(new SeatObserver(view));
             initializeSeats();
             return new Scene(root);
         } catch (IOException e) {
