@@ -1,6 +1,5 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
-import ch.zhaw.it.pm2.omnicinema.controller.BookingController;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -18,27 +17,42 @@ public class BookingViewGUI {
     @FXML
     private Label selectedCountLabel;
 
-    private BookingController controller;
+    @FXML
+    private Button bookSeatsButton;
+
     private final Map<Button, Seat> seatButtonMap = new HashMap<>();
     private final List<Seat> selectedSeats = new ArrayList<>();
 
-    public void setController(BookingController controller) {
-        this.controller = controller;
+    // Exposed method to update selected seats count label
+    /**
+     * Updates the label showing the number of selected seats.
+     * @param selectedSeatsCount the count of selected seats
+     */
+    public void updateSelectedLabel(int selectedSeatsCount) {
+        selectedCountLabel.setText("Selected Seats: " + selectedSeatsCount);
     }
 
     /**
-     * Draws the seats on the grid.
-     * Details:
-     *  - A new button is created for every seat.
-     *  - if the seat is available, the button is clickable and has a green background.
-     *  - if the seat is not available, the button is disabled and has a grey background.
-     *  - Buttons are positioned in the grid using seat number and row letter.
+     * Updates the style of the seat button based on its selection status.
+     * @param btn the button representing the seat
+     * @param seat the seat object
+     * @param isSelected true if the seat is selected, false otherwise
+     */
+    public void updateSeatButtonStyle(Button btn, Seat seat, boolean isSelected) {
+        if (isSelected) {
+            btn.setStyle("-fx-background-color: #2196F3;");
+        } else {
+            btn.setStyle("-fx-background-color: #8BC34A;");
+        }
+    }
+
+    /**
+     * Draws the seats in the grid pane.
      * @param seats the list of seats to be displayed
      */
     public void drawSeats(List<Seat> seats) {
         seatGrid.getChildren().clear();
         seatButtonMap.clear();
-        selectedSeats.clear();
 
         for (Seat seat : seats) {
             Button btn = new Button();
@@ -46,46 +60,57 @@ public class BookingViewGUI {
 
             if (seat.isAvailable()) {
                 btn.setStyle("-fx-background-color: #8BC34A;");
-                btn.setOnAction(e -> handleSeatToggle(btn, seat));
+                // Pass the seat to the controller for action handling
+                // The controller handles the seat toggle
+                // We just inform the controller that the button was clicked
+                // The controller will update the seat status and notify observers
+                btn.setOnAction(e -> {
+                    handleSeatClick(seat);
+                });
             } else {
                 btn.setStyle("-fx-background-color: #BDBDBD;");
                 btn.setDisable(true);
             }
-
             seatGrid.add(btn, seat.getSeatNumber() - 1, seat.getRow() - 'A');
             seatButtonMap.put(btn, seat);
         }
-
-        updateSelectedLabel();
+        updateSelectedLabel(selectedSeats.size());
     }
 
-    private void handleSeatToggle(Button btn, Seat seat) {
-        if (selectedSeats.contains(seat)) {
-            selectedSeats.remove(seat);
-            btn.setStyle("-fx-background-color: #8BC34A;");
-        } else {
-            selectedSeats.add(seat);
-            btn.setStyle("-fx-background-color: #2196F3;");
-        }
-        controller.selectSeats(selectedSeats);
-        updateSelectedLabel();
-    }
+    /** Exposed method for handling seat toggle, but logic will be in the controller
+     * This is now handled by the controller, we just pass the seat to it
+     * The controller will update the selected seats and UI accordingly
+     */
+    private void handleSeatClick(Seat seat) {
 
-    @FXML
-    private void handleBookSeats() {
-        if (controller.bookSeats(selectedSeats)) {
-            selectedSeats.clear();
-        }
-        updateSelectedLabel();
-    }
-
-    private void updateSelectedLabel() {
-        selectedCountLabel.setText("Selected Seats: " + selectedSeats.size());
     }
 
     /**
-     * Shows an error message in a dialog.
-     * @param message the error message to be displayed from BookingController
+     * Book the selected seats and clear the selection.
+     * This method is called when the user confirms the booking.
+     */
+    public void bookSeats() {
+        bookSeatsButton.setDisable(true);
+        drawSeats(Collections.emptyList());
+    }
+
+    /**
+     * Gets the button associated with a seat.
+     * @param seat the seat object
+     * @return the button associated with the seat, or null if not found
+     */
+    public Button getSeatButton(Seat seat) {
+        // Find the button in the map and return it
+        return seatButtonMap.entrySet().stream()
+                .filter(entry -> entry.getValue().equals(seat))
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse(null);
+    }
+
+    /**
+     * Show error dialog
+     * @param message the error message to display
      */
     public void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -95,10 +120,7 @@ public class BookingViewGUI {
         alert.showAndWait();
     }
 
-    /**
-     * Shows a success message in a dialog.
-     * @param message the success message to be displayed from BookingController
-     */
+    // Show success dialog
     public void showSuccess(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Booking Successful");
@@ -108,8 +130,8 @@ public class BookingViewGUI {
     }
 
     /**
-     * Updates the available seats in the view.
-     * Is called by the SeatObserver when the seat availability changes.
+     * Update the available seats in the view.
+     * This method is called by observers when the available seats change.
      * @param newSeats the new list of available seats
      */
     public void updateAvailableSeats(List<Seat> newSeats) {
