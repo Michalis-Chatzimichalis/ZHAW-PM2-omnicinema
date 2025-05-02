@@ -32,10 +32,6 @@ public class BookingViewGUI {
         seatButtonMap.clear();
         selectedSeats.clear();
 
-        // Determine maxRow and maxCol from the CinemaHall's seat list
-        char maxRow = seats.stream().map(Seat::getRow).max(Character::compareTo).orElse('A');
-        int maxCol = seats.stream().mapToInt(Seat::getSeatNumber).max().orElse(20);
-
         for (Seat seat : seats) {
             Button btn = new Button();
             btn.setPrefSize(30, 30);
@@ -48,6 +44,7 @@ public class BookingViewGUI {
                 btn.setDisable(true);
             }
 
+            // Add the button to the GridPane at the correct position
             seatGrid.add(btn, seat.getSeatNumber() - 1, seat.getRow() - 'A');
             seatButtonMap.put(btn, seat);
         }
