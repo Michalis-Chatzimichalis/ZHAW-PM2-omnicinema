@@ -2,7 +2,6 @@ package ch.zhaw.it.pm2.omnicinema.ui;
 
 import ch.zhaw.it.pm2.omnicinema.controller.BookingController;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
-import ch.zhaw.it.pm2.omnicinema.observer.Observer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -27,6 +26,15 @@ public class BookingViewGUI {
         this.controller = controller;
     }
 
+    /**
+     * Draws the seats on the grid.
+     * Details:
+     *  - A new button is created for every seat.
+     *  - if the seat is available, the button is clickable and has a green background.
+     *  - if the seat is not available, the button is disabled and has a grey background.
+     *  - Buttons are positioned in the grid using seat number and row letter.
+     * @param seats the list of seats to be displayed
+     */
     public void drawSeats(List<Seat> seats) {
         seatGrid.getChildren().clear();
         seatButtonMap.clear();
@@ -75,6 +83,10 @@ public class BookingViewGUI {
         selectedCountLabel.setText("Selected Seats: " + selectedSeats.size());
     }
 
+    /**
+     * Shows an error message in a dialog.
+     * @param message the error message to be displayed from BookingController
+     */
     public void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Booking Error");
@@ -83,7 +95,10 @@ public class BookingViewGUI {
         alert.showAndWait();
     }
 
-
+    /**
+     * Shows a success message in a dialog.
+     * @param message the success message to be displayed from BookingController
+     */
     public void showSuccess(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Booking Successful");
@@ -92,6 +107,11 @@ public class BookingViewGUI {
         alert.showAndWait();
     }
 
+    /**
+     * Updates the available seats in the view.
+     * Is called by the SeatObserver when the seat availability changes.
+     * @param newSeats the new list of available seats
+     */
     public void updateAvailableSeats(List<Seat> newSeats) {
         drawSeats(newSeats);
     }

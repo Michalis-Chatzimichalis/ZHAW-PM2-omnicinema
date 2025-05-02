@@ -27,8 +27,13 @@ public class BookingController {
     }
 
     /**
-     * wird dann im OmniCinemaApp aufgerufen
-     * @return
+     * Loads the booking view from the associated FXML file and initializes the GUI controller.
+     *
+     * <p>This method sets up the JavaFX scene, injects the controller instance into the view,
+     * adds the view as an observer to seat updates, and populates the seat grid with current availability.</p>
+     *
+     * @return a {@link Scene} object containing the loaded booking view layout
+     * @throws RuntimeException if the FXML file cannot be loaded
      */
     public Scene loadView() {
         try {
