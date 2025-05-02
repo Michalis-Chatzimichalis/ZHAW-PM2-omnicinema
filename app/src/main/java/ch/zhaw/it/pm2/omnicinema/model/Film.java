@@ -8,7 +8,8 @@ public record Film(
         List<Genre> genres,
         AgeRestriction ageRestriction,
         String description,
-        int duration
+        int duration,
+        String posterImage
 ) {
     public Film {
         if (title == null || title.isBlank()) {
@@ -28,6 +29,9 @@ public record Film(
         }
         if (duration <= 0) {
             throw new IllegalArgumentException("Duration must be greater than 0.");
+        }
+        if (posterImage == null || posterImage.isBlank()) {
+            throw new IllegalArgumentException("Poster image cannot be null or blank.");
         }
     }
 }
