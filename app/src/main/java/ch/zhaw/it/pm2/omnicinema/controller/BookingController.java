@@ -29,38 +29,41 @@ public class BookingController {
      * It updates the selected seats list and the UI accordingly.
      * @param seat the seat to be toggled
      */
-    public void handleSeatToggle(Seat seat) {
+    public boolean selectSeats(Seat seat) {
         if (selectedSeats.contains(seat)) {
             selectedSeats.remove(seat);
-
             Button seatButton = view.getSeatButton(seat);
             if (seatButton != null) {
                 view.updateSeatButtonStyle(seatButton, seat, false);
             }
-        } else {
+            view.updateSelectedLabel(selectedSeats.size());
+            return true;
+        } else if (seat.isAvailable()) {
             selectedSeats.add(seat);
             Button seatButton = view.getSeatButton(seat);
             if (seatButton != null) {
                 view.updateSeatButtonStyle(seatButton, seat, true);
             }
+            view.updateSelectedLabel(selectedSeats.size());
+            return true;
         }
-
-        seatObservable.notifyObservers(selectedSeats, screening.getAvailableSeats());
-        view.updateSelectedLabel(selectedSeats.size());
+        return false;
     }
 
     /**
      * This method attempts to book the selected seats.
      * If successful, it clears the selected seats and updates the UI.
      */
-    public void handleBookSeats() {
+    public boolean bookSeats() {
         if (screening.bookSeats(selectedSeats)) {
             view.bookSeats();
             selectedSeats.clear();
             view.updateSelectedLabel(0);
             view.showSuccess("Seats booked successfully ✅");
+            return true;
         } else {
             view.showError("Booking failed. Please try again ❌");
+            return false;
         }
     }
 
