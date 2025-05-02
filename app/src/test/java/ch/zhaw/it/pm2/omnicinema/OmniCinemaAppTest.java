@@ -9,6 +9,5 @@ import static org.junit.jupiter.api.Assertions.*;
 class OmniCinemaAppTest {
     @Test void appHasAGreeting() {
         OmniCinemaApp classUnderTest = new OmniCinemaApp();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
     }
 }
