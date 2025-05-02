@@ -4,9 +4,9 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI">
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI">
 
-    <!-- Top Label for Screen -->
     <top>
         <Label text="Screen" BorderPane.alignment="CENTER">
             <BorderPane.margin>
@@ -15,7 +15,6 @@
         </Label>
     </top>
 
-    <!-- Center: Seat Grid -->
     <center>
         <GridPane fx:id="seatGrid" hgap="5" vgap="5" BorderPane.alignment="CENTER">
             <padding>
@@ -24,7 +23,6 @@
         </GridPane>
     </center>
 
-    <!-- Bottom: Legend and Book Button -->
     <bottom>
         <VBox alignment="CENTER" spacing="10" BorderPane.alignment="CENTER">
             <HBox spacing="15" alignment="CENTER">

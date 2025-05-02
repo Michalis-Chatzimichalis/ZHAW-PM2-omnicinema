@@ -2,6 +2,7 @@ package ch.zhaw.it.pm2.omnicinema.ui;
 
 import ch.zhaw.it.pm2.omnicinema.controller.BookingController;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
+import ch.zhaw.it.pm2.omnicinema.observer.Observer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -9,7 +10,7 @@ import javafx.scene.layout.GridPane;
 
 import java.util.*;
 
-public class BookingViewGUI {
+public class BookingViewGUI implements Observer<List<Seat>> {
 
     @FXML
     private GridPane seatGrid;
@@ -18,8 +19,8 @@ public class BookingViewGUI {
     private Label selectedCountLabel;
 
     private BookingController controller;
-    private final List<Seat> selectedSeats = new ArrayList<>();
     private final Map<Button, Seat> seatButtonMap = new HashMap<>();
+    private final List<Seat> selectedSeats = new ArrayList<>();
 
     public void setController(BookingController controller) {
         this.controller = controller;
@@ -69,8 +70,8 @@ public class BookingViewGUI {
         updateSelectedLabel();
     }
 
-    public void updateAvailableSeats(List<Seat> newSeats) {
-        drawSeats(newSeats);
+    private void updateSelectedLabel() {
+        selectedCountLabel.setText("Selected Seats: " + selectedSeats.size());
     }
 
     public void showError(String message) {
@@ -81,7 +82,8 @@ public class BookingViewGUI {
         System.out.println("SUCCESS: " + message);
     }
 
-    private void updateSelectedLabel() {
-        selectedCountLabel.setText("Selected Seats: " + selectedSeats.size());
+    @Override
+    public void update(List<Seat> oldSeats, List<Seat> newSeats) {
+        drawSeats(newSeats);
     }
 }
