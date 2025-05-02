@@ -10,7 +10,7 @@ import javafx.scene.layout.GridPane;
 
 import java.util.*;
 
-public class BookingViewGUI implements Observer<List<Seat>> {
+public class BookingViewGUI {
 
     @FXML
     private GridPane seatGrid;
@@ -82,8 +82,7 @@ public class BookingViewGUI implements Observer<List<Seat>> {
         System.out.println("SUCCESS: " + message);
     }
 
-    @Override
-    public void update(List<Seat> oldSeats, List<Seat> newSeats) {
+    public void updateAvailableSeats(List<Seat> newSeats) {
         drawSeats(newSeats);
     }
 }
