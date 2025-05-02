@@ -13,8 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SuppressWarnings("LanguageDetectionInspection")
-
-
 public class LandingPageController {
 
     private Cinema cinema;
@@ -44,7 +42,6 @@ public class LandingPageController {
 
     /**
      * Filter screenings based on the given criteria.
-     *
      * @param location Filtered location
      * @param genres Filtered Genre/s
      * @param date Filtered date
@@ -98,7 +95,6 @@ public class LandingPageController {
      view.displayScreenings(currentFilteredScreenings);
      }
      */
-
 
     public void resetFilters() {
         genreFilter.setValue(null);
