@@ -1,7 +1,6 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
 import ch.zhaw.it.pm2.omnicinema.controller.BookingController;
-import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -19,15 +18,14 @@ public class BookingViewGUI {
     private Label selectedCountLabel;
 
     private BookingController controller;
-    private Map<Button, Seat> seatButtonMap = new HashMap<>();
-    private List<Seat> selectedSeats = new ArrayList<>();
+    private final List<Seat> selectedSeats = new ArrayList<>();
+    private final Map<Button, Seat> seatButtonMap = new HashMap<>();
 
-    public void initializeWith(Screening screening) {
-        this.controller = new BookingController(this, screening);
-        drawSeats(screening.getAvailableSeats());
+    public void setController(BookingController controller) {
+        this.controller = controller;
     }
 
-    private void drawSeats(List<Seat> seats) {
+    public void drawSeats(List<Seat> seats) {
         seatGrid.getChildren().clear();
         seatButtonMap.clear();
         selectedSeats.clear();
@@ -44,7 +42,6 @@ public class BookingViewGUI {
                 btn.setDisable(true);
             }
 
-            // Add the button to the GridPane at the correct position
             seatGrid.add(btn, seat.getSeatNumber() - 1, seat.getRow() - 'A');
             seatButtonMap.put(btn, seat);
         }
@@ -77,7 +74,6 @@ public class BookingViewGUI {
     }
 
     public void showError(String message) {
-        // Ideally use a dialog or label — keeping it simple here:
         System.err.println("ERROR: " + message);
     }
 
@@ -89,4 +85,3 @@ public class BookingViewGUI {
         selectedCountLabel.setText("Selected Seats: " + selectedSeats.size());
     }
 }
-
