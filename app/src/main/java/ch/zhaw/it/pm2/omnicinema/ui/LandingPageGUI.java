@@ -2,6 +2,8 @@ package ch.zhaw.it.pm2.omnicinema.ui;
 
 import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
 import ch.zhaw.it.pm2.omnicinema.model.*;
+import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
+import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -19,24 +21,51 @@ import java.util.List;
 
 
 public class LandingPageGUI  {
-    private LandingPageController controller;
-    @FXML
-    private GridPane filmGrid;
-    private int filmCount = 0;
+    private final ScreeningObservable observable = new ScreeningObservable();
 
-    @FXML
-    private Button applyFiltersButton;
-
-    @FXML
-    private Button resetButton;
-
+    @FXML private GridPane filmGrid;
+    @FXML private int filmCount = 0;
+    @FXML private Button applyFiltersButton;
+    @FXML private Button resetButton;
     @FXML private ComboBox<Genre> genreFilter;
     @FXML private ComboBox<Language> languageFilter;
     @FXML private ComboBox<Location> locationFilter;
     @FXML private ComboBox<AgeRestriction> ageRestrictionFilter;
     @FXML private DatePicker dateFilter;
 
+    public ScreeningObservable getObservable() {
+        return observable;
+    }
 
+    /**
+     * Initializes the GUI and sets up the observer pattern.
+     */
+    @FXML
+    public void initialize() {
+        observable.addObserver(new ScreeningObserver(this));
+    }
+
+    /**
+     * Displays the screenings in the grid.
+     * @param screenings the list of screenings to display
+     */
+    public void displayScreenings(List<Screening> screenings) {
+        filmGrid.getChildren().clear();
+        filmCount = 0;
+        List<Film> displayed = new ArrayList<>();
+        for (Screening screening : screenings) {
+            Film film = screening.getFilm();
+            if (!displayed.contains(film)) {
+                addFilm(film);
+                displayed.add(film);
+            }
+        }
+    }
+
+    /**
+     * Adds a film to the grid.
+     * @param film the film to add
+     */
     public void addFilm(Film film) {
         int row = filmCount / 2;
         int col = filmCount % 2;
@@ -73,62 +102,49 @@ public class LandingPageGUI  {
     public void showNoResultsFound() {
         filmGrid.getChildren().clear();
         filmCount = 0;
-
-        Label noResults = new Label("No movies found.");
-        filmGrid.add(noResults, 0, 0);
+        filmGrid.add(new Label("No movies found."), 0, 0);
     }
 
-    /*
-    public void displayScreenings(List<Screening> currentFilteredScreenings) {
-    }
-
-
-    @FXML
-    public void initialize(Cinema cinema) {
-        this.controller = new LandingPageController(cinema,this);
-        //applyFiltersButton.setOnAction(event -> controller.applyFilters());
-        resetButton.setOnAction(event -> controller.resetFilters());
-    }
+    /**
+     * Sets the filter handlers for the apply and reset buttons.
+     * @param onApply the action to perform when the apply button is clicked
+     * @param onReset the action to perform when the reset button is clicked
      */
-    @FXML
-    public void initialize(Cinema cinema) {
-        this.controller = new LandingPageController(cinema, this);
-
-        applyFiltersButton.setOnAction(event -> {
-            Genre selectedGenre = genreFilter.getValue();
-            Language selectedLanguage = languageFilter.getValue();
-            Location selectedLocation = locationFilter.getValue();
-            AgeRestriction selectedAgeRestriction = ageRestrictionFilter.getValue();
-            LocalDate selectedDate = dateFilter.getValue();
-
-            List<Genre> genres = selectedGenre != null ? List.of(selectedGenre) : List.of();
-
-            controller.filterScreenings(
-                    null, // Film wird nicht direkt gefiltert
-                    selectedLocation,
-                    genres,
-                    selectedDate,
-                    selectedAgeRestriction,
-                    selectedLanguage
-            );
+    public void setFilterHandlers(Runnable onApply, Runnable onReset) {
+        applyFiltersButton.setOnAction(e -> onApply.run());
+        resetButton.setOnAction(e -> {
+            resetFilterFields();
+            onReset.run();
         });
-
-        resetButton.setOnAction(event -> controller.resetFilters());
     }
 
+    /**
+     * Gets the selected filter values.
+     * @return the selected filter values
+     */
+    public Genre getSelectedGenre() { return genreFilter.getValue(); }
+    public Language getSelectedLanguage() { return languageFilter.getValue(); }
+    public Location getSelectedLocation() { return locationFilter.getValue(); }
+    public AgeRestriction getSelectedAgeRestriction() { return ageRestrictionFilter.getValue(); }
+    public LocalDate getSelectedDate() { return dateFilter.getValue(); }
 
-    public void displayScreenings(List<Screening> screenings) {
-        filmGrid.getChildren().clear();
-        filmCount = 0;
+    /**
+     * Resets all filter fields to their default state.
+     */
+    public void resetFilterFields() {
+        genreFilter.setValue(null);
+        languageFilter.setValue(null);
+        locationFilter.setValue(null);
+        ageRestrictionFilter.setValue(null);
+        dateFilter.setValue(null);
+    }
 
-        List<Film> displayed = new ArrayList<>();
-
-        for (Screening screening : screenings) {
-            Film film = screening.getFilm();
-            if (!displayed.contains(film)) {
-                addFilm(film);
-                displayed.add(film);
-            }
-        }
+    /**
+     * Notifies observers about a screening update.
+     * @param oldList the old list of screenings
+     * @param newList the new list of screenings
+     */
+    public void notifyScreeningUpdate(List<Screening> oldList, List<Screening> newList) {
+        observable.notifyObservers(oldList, newList);
     }
 }
