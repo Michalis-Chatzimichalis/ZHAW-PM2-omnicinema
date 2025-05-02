@@ -14,6 +14,7 @@ import java.util.List;
 
 @SuppressWarnings("LanguageDetectionInspection")
 
+
 public class LandingPageController {
 
     private Cinema cinema;
