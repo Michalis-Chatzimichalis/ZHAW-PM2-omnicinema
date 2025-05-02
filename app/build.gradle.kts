@@ -8,6 +8,7 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
 repositories {
@@ -18,8 +19,7 @@ repositories {
 dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation(libs.junit.jupiter)
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.0")
-
+    testImplementation("org.junit.jupiter:junit-jupiter-params:5.11.1")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     // This dependency is used by the application.
@@ -33,9 +33,13 @@ java {
     }
 }
 
+javafx {
+    version = "21.0.6"
+    modules("javafx.controls", "javafx.fxml")
+}
+
 application {
-    // Define the main class for the application.
-    mainClass = "ch.zhaw.it.pm2.omnicinema"
+    mainClass.set("ch.zhaw.it.pm2.omnicinema.OmniCinemaApp")
 }
 
 tasks.named<Test>("test") {
