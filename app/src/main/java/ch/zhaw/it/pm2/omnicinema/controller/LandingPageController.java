@@ -40,16 +40,6 @@ public class LandingPageController {
     @FXML
     private DatePicker dateFilter;
 
-    /*
-    @FXML
-    private Button resetButton;
-
-    @FXML
-    public void initialize() {
-        resetButton.setOnAction(event -> resetFilters());
-    }
-     */
-
     /**
      * Filter screenings based on the given criteria.
      * @param location Filtered location
@@ -58,18 +48,29 @@ public class LandingPageController {
      * @param ageRestriction Filtered age restriction
      * @param language Filtered language
      */
-    public void filterScreenings(Film film, Location location, List<Genre> genres, LocalDate date, AgeRestriction ageRestriction, Language language) {
+    public void filterScreenings(Film film, Location location, List<Genre> genres,
+                                 LocalDate date, AgeRestriction ageRestriction, Language language) {
 
-        if (currentFilteredScreenings == null) {
-            currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
+        currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
+
+        if (film != null) {
+            currentFilteredScreenings.retainAll(cinema.findScreeningsByFilm(film));
         }
-
-        currentFilteredScreenings.retainAll(cinema.findScreeningsByFilm(film));
-        currentFilteredScreenings.retainAll(cinema.findScreeningsByLocation(location));
-        currentFilteredScreenings.retainAll(cinema.findScreeningsByGenres(genres));
-        currentFilteredScreenings.retainAll(cinema.findScreeningsByDate(date));
-        currentFilteredScreenings.retainAll(cinema.findScreeningsByAgeRestriction(ageRestriction));
-        currentFilteredScreenings.retainAll(cinema.findScreeningsByLanguage(language));
+        if (location != null) {
+            currentFilteredScreenings.retainAll(cinema.findScreeningsByLocation(location));
+        }
+        if (genres != null && !genres.isEmpty()) {
+            currentFilteredScreenings.retainAll(cinema.findScreeningsByGenres(genres));
+        }
+        if (date != null) {
+            currentFilteredScreenings.retainAll(cinema.findScreeningsByDate(date));
+        }
+        if (ageRestriction != null) {
+            currentFilteredScreenings.retainAll(cinema.findScreeningsByAgeRestriction(ageRestriction));
+        }
+        if (language != null) {
+            currentFilteredScreenings.retainAll(cinema.findScreeningsByLanguage(language));
+        }
 
         if (currentFilteredScreenings.isEmpty()) {
             view.showNoResultsFound();
@@ -78,41 +79,29 @@ public class LandingPageController {
         }
     }
 
-    /*
-
-    public void applyFilters() {
-        // Retrieve the selected values from the filters
-        Genre selectedGenre = genreFilter.getValue();
-        Language selectedLanguage = languageFilter.getValue();
-        Location selectedLocation = locationFilter.getValue();
-        AgeRestriction selectedAgeRestriction = ageRestrictionFilter.getValue();
-        LocalDate selectedDate = dateFilter.getValue();
-
-
-        // Show results or no results
-        if (filteredScreenings.isEmpty()) {
-            view.showNoResultsFound();
-        } else {
-            view.displayScreenings(filteredScreenings);
-        }
-    }
-
-     */
-
-
 
 
     /**
      * Resets the filters and shows all screenings.
+
+     public void resetFilters() {
+     genreFilter.getSelectionModel().clearSelection();
+     languageFilter.getSelectionModel().clearSelection();
+     locationFilter.getSelectionModel().clearSelection();
+     ageRestrictionFilter.getSelectionModel().clearSelection();
+     dateFilter.setValue(null);
+
+     currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
+     view.displayScreenings(currentFilteredScreenings);
+     }
      */
 
     public void resetFilters() {
-        genreFilter.getSelectionModel().clearSelection();
-        languageFilter.getSelectionModel().clearSelection();
-        locationFilter.getSelectionModel().clearSelection();
-        ageRestrictionFilter.getSelectionModel().clearSelection();
+        genreFilter.setValue(null);
+        languageFilter.setValue(null);
+        locationFilter.setValue(null);
+        ageRestrictionFilter.setValue(null);
         dateFilter.setValue(null);
-        currentFilteredScreenings = null;
     }
 
     /*
