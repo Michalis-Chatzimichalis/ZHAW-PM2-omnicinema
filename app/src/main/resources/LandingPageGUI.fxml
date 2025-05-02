@@ -6,7 +6,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefHeight="100.0" prefWidth="1000.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI">
+<?import ch.zhaw.it.pm2.omnicinema.model.Language?>
+<?import ch.zhaw.it.pm2.omnicinema.model.Location?>
+<?import ch.zhaw.it.pm2.omnicinema.model.Genre?>
+<?import ch.zhaw.it.pm2.omnicinema.model.AgeRestriction?>
+<VBox prefHeight="100.0" prefWidth="1000.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm.omnicinema.ui.LandingPageGUI">
 
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -21,60 +25,61 @@
     <!-- Filterleiste -->
     <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="760.0" spacing="10">
         <Label text="Genre:" />
-        <ComboBox fx:id="genreFilter" promptText="Genre">
+        <ComboBox fx:id="genreFilter">
             <items>
                 <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Comedy" />
-                    <String fx:value="Action" />
-                    <String fx:value="Drama" />
-                    <String fx:value="Thriller" />
-                    <String fx:value="RomCom" />
-                    <String fx:value="SciFi" />
-                    <String fx:value="Fantasy" />
+                    <Genre fx:constant="COMEDY" />
+                    <Genre fx:constant="ACTION" />
+                    <Genre fx:constant="DRAMA" />
+                    <Genre fx:constant="THRILLER" />
+                    <Genre fx:constant="ROMCOM" />
+                    <Genre fx:constant="SCIFI" />
+                    <Genre fx:constant="FANTASY" />
                 </FXCollections>
             </items>
         </ComboBox>
 
         <Label text="Language:" />
-        <ComboBox fx:id="languageFilter" promptText="Language">
+        <ComboBox fx:id="languageFilter">
             <items>
                 <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="English" />
-                    <String fx:value="German" />
-                    <String fx:value="French" />
-                    <String fx:value="Italian" />
+                    <Language fx:constant="EN" />
+                    <Language fx:constant="DE" />
+                    <Language fx:constant="FR" />
+                    <Language fx:constant="IT" />
                 </FXCollections>
             </items>
         </ComboBox>
 
         <Label text="Location" />
-        <ComboBox fx:id="locationFilter" promptText="Standort">
+        <ComboBox fx:id="locationFilter">
             <items>
                 <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Zurich" />
-                    <String fx:value="Berne" />
-                    <String fx:value="Winterthur" />
-                    <String fx:value="Bülach" />
-                    <String fx:value="Wetzikon" />
+                    <Location fx:constant="BERN" />
+                    <Location fx:constant="BUELACH" />
+                    <Location fx:constant="WETZIKON" />
+                    <Location fx:constant="WINTERTHUR" />
+                    <Location fx:constant="ZURICH" />
                 </FXCollections>
             </items>
         </ComboBox>
 
         <Label text="Age restriction" />
-        <ComboBox fx:id="ageRestrictionFilter" promptText="FSK">
+        <ComboBox fx:id="ageRestrictionFilter">
             <items>
                 <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="0" />
-                    <String fx:value="6" />
-                    <String fx:value="12" />
-                    <String fx:value="16" />
-                    <String fx:value="18" />
+                    <AgeRestriction fx:constant="NONE" />
+                    <AgeRestriction fx:constant="SIX" />
+                    <AgeRestriction fx:constant="TWELVE" />
+                    <AgeRestriction fx:constant="SIXTEEN" />
+                    <AgeRestriction fx:constant="EIGHTEEN" />
                 </FXCollections>
             </items>
         </ComboBox>
 
         <Label text="Date" />
         <DatePicker fx:id="dateFilter" promptText="Choose Date" />
+        <Button fx:id="applyFiltersButton" mnemonicParsing="false" text="Set Filters" />
         <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
     </HBox>
 
