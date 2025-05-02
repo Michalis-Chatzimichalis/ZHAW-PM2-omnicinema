@@ -90,7 +90,7 @@ public class Screening {
         this.cinemaHall = cinemaHall;
     }
 
-    Film getFilm() {
+    public Film getFilm() {
         return film;
     }
 
@@ -98,7 +98,7 @@ public class Screening {
         this.film = film;
     }
 
-    LocalTime getScreeningTime() {
+    public LocalTime getScreeningTime() {
         return screeningTime;
     }
 
