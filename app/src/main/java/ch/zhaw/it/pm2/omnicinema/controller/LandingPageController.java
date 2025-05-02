@@ -122,5 +122,6 @@ public class LandingPageController {
 
         currentFilteredScreenings = null;
     }
+
      */
 }
