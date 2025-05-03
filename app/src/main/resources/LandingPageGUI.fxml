@@ -24,20 +24,8 @@
 
     <!-- Filterleiste -->
     <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="760.0" spacing="10">
-        <Label text="Genre:" />
-        <ComboBox fx:id="genreFilter">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <Genre fx:constant="COMEDY" />
-                    <Genre fx:constant="ACTION" />
-                    <Genre fx:constant="DRAMA" />
-                    <Genre fx:constant="THRILLER" />
-                    <Genre fx:constant="ROMCOM" />
-                    <Genre fx:constant="SCIFI" />
-                    <Genre fx:constant="FANTASY" />
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <Label text="Genres:" />
+        <MenuButton fx:id="genreMenuButton" popupSide="BOTTOM" />
 
         <Label text="Language:" />
         <ComboBox fx:id="languageFilter">

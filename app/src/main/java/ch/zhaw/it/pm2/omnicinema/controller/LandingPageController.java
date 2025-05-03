@@ -1,127 +1,94 @@
 package ch.zhaw.it.pm2.omnicinema.controller;
 
 import ch.zhaw.it.pm2.omnicinema.model.*;
+import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
 import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.layout.GridPane;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings("LanguageDetectionInspection")
 public class LandingPageController {
 
-    private Cinema cinema;
-    private LandingPageGUI view;
-    private List<Screening> currentFilteredScreenings;
+    private final List<Cinema> cinemas;
+    private final LandingPageGUI view;
+    private final ScreeningObservable observable;
+    private List<Screening> currentFilteredScreenings = new ArrayList<>();
 
-
-    public LandingPageController(Cinema cinema, LandingPageGUI view) {
-        this.cinema = cinema;
+    public LandingPageController(List<Cinema> cinemas, LandingPageGUI view) {
+        this.cinemas = cinemas;
         this.view = view;
+        this.observable = view.getObservable();
+
+        view.setFilterHandlers(this::handleApplyFilters, this::handleResetFilters);
+        currentFilteredScreenings = getAllScreeningsFromAllCinemas();
     }
 
-    @FXML
-    private ComboBox<Genre> genreFilter;
-
-    @FXML
-    private ComboBox<Language> languageFilter;
-
-    @FXML
-    private ComboBox<Location> locationFilter;
-
-    @FXML
-    private ComboBox<AgeRestriction> ageRestrictionFilter;
-
-    @FXML
-    private DatePicker dateFilter;
-
-    /**
-     * Filter screenings based on the given criteria.
-     * @param location Filtered location
-     * @param genres Filtered Genre/s
-     * @param date Filtered date
-     * @param ageRestriction Filtered age restriction
-     * @param language Filtered language
-     */
-    public void filterScreenings(Film film, Location location, List<Genre> genres,
-                                 LocalDate date, AgeRestriction ageRestriction, Language language) {
-
-        currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
-
-        if (film != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByFilm(film));
+    // helper method to get all screenings from all cinemas
+    private List<Screening> getAllScreeningsFromAllCinemas() {
+        List<Screening> all = new ArrayList<>();
+        for (Cinema cinema : cinemas) {
+            all.addAll(cinema.getAllScreenings());
         }
-        if (location != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByLocation(location));
+        return all;
+    }
+
+    private void handleApplyFilters() {
+        List<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
+        currentFilteredScreenings = getAllScreeningsFromAllCinemas();
+
+        List<Genre> genres = view.getSelectedGenre();
+        Language language = view.getSelectedLanguage();
+        Location location = view.getSelectedLocation();
+        AgeRestriction age = view.getSelectedAgeRestriction();
+        LocalDate date = view.getSelectedDate();
+
+        if (!genres.isEmpty()) {
+            List<Screening> genreFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                genreFiltered.addAll(cinema.findScreeningsByGenres(genres));
+            }
+            currentFilteredScreenings.retainAll(genreFiltered);
         }
-        if (genres != null && !genres.isEmpty()) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByGenres(genres));
-        }
-        if (date != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByDate(date));
-        }
-        if (ageRestriction != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByAgeRestriction(ageRestriction));
-        }
+
         if (language != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByLanguage(language));
+            List<Screening> langFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                langFiltered.addAll(cinema.findScreeningsByLanguage(language));
+            }
+            currentFilteredScreenings.retainAll(langFiltered);
         }
 
-        if (currentFilteredScreenings.isEmpty()) {
-            view.showNoResultsFound();
-        } else {
-            view.displayScreenings(currentFilteredScreenings);
+        if (location != null) {
+            List<Screening> locationFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                locationFiltered.addAll(cinema.findScreeningsByLocation(location));
+            }
+            currentFilteredScreenings.retainAll(locationFiltered);
         }
+
+        if (age != null) {
+            List<Screening> ageFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                ageFiltered.addAll(cinema.findScreeningsByAgeRestriction(age));
+            }
+            currentFilteredScreenings.retainAll(ageFiltered);
+        }
+
+        if (date != null) {
+            List<Screening> dateFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                dateFiltered.addAll(cinema.findScreeningsByDate(date));
+            }
+            currentFilteredScreenings.retainAll(dateFiltered);
+        }
+
+        observable.notifyObservers(oldState, currentFilteredScreenings);
     }
 
-
-
-    /**
-     * Resets the filters and shows all screenings.
-
-     public void resetFilters() {
-     genreFilter.getSelectionModel().clearSelection();
-     languageFilter.getSelectionModel().clearSelection();
-     locationFilter.getSelectionModel().clearSelection();
-     ageRestrictionFilter.getSelectionModel().clearSelection();
-     dateFilter.setValue(null);
-
-     currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
-     view.displayScreenings(currentFilteredScreenings);
-     }
-     */
-
-    public void resetFilters() {
-        genreFilter.setValue(null);
-        languageFilter.setValue(null);
-        locationFilter.setValue(null);
-        ageRestrictionFilter.setValue(null);
-        dateFilter.setValue(null);
+    private void handleResetFilters() {
+        List<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
+        currentFilteredScreenings = getAllScreeningsFromAllCinemas();
+        observable.notifyObservers(oldState, currentFilteredScreenings);
     }
-
-    /*
-    public void resetFilters() {
-        genreFilter.getSelectionModel().clearSelection();
-        genreFilter.setValue(null);
-
-        languageFilter.getSelectionModel().clearSelection();
-        languageFilter.setValue(null);
-
-        locationFilter.getSelectionModel().clearSelection();
-        locationFilter.setValue(null);
-
-        ageRestrictionFilter.getSelectionModel().clearSelection();
-        ageRestrictionFilter.setValue(null);
-
-        dateFilter.setValue(null);
-
-        currentFilteredScreenings = null;
-    }
-
-     */
 }

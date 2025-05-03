@@ -100,7 +100,7 @@ public class Cinema {
         List<Screening> result = new ArrayList<>();
         for (CinemaHall hall : cinemaHalls) {
             for (Screening screening : hall.getScreenings()) {
-                if (screening.getScreeningTime().equals(date)) {
+                if (screening.getScreeningDate().equals(date) && screening.isScreeningInFuture()) {
                     result.add(screening);
                 }
             }

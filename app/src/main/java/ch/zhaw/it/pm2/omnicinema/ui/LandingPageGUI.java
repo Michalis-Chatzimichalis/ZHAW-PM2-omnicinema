@@ -1,42 +1,122 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
-import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
 import ch.zhaw.it.pm2.omnicinema.model.*;
+import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
+import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
+import javafx.geometry.Bounds;
+import javafx.geometry.Side;
+import javafx.scene.Node;
+import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
+import javafx.stage.Popup;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 public class LandingPageGUI  {
-    private LandingPageController controller;
-    @FXML
-    private GridPane filmGrid;
-    private int filmCount = 0;
-
-    @FXML
-    private Button applyFiltersButton;
-
-    @FXML
-    private Button resetButton;
-
-    @FXML private ComboBox<Genre> genreFilter;
+    private final ScreeningObservable observable = new ScreeningObservable();
+    private final List<CheckMenuItem> genreCheckItems = new ArrayList<>();
+    @FXML private MenuButton genreMenuButton;
+    @FXML private GridPane filmGrid;
+    @FXML private int filmCount = 0;
+    @FXML private Button applyFiltersButton;
+    @FXML private Button resetButton;
+    @FXML private ComboBox<String> genreComboBox;
     @FXML private ComboBox<Language> languageFilter;
     @FXML private ComboBox<Location> locationFilter;
     @FXML private ComboBox<AgeRestriction> ageRestrictionFilter;
     @FXML private DatePicker dateFilter;
 
+    public ScreeningObservable getObservable() {
+        return observable;
+    }
 
+    /**
+     * Initializes the GUI and sets up the observer pattern.
+     */
+    @FXML
+    public void initialize() {
+        observable.addObserver(new ScreeningObserver(this));
+        initializeDatePicker();
+        initializeGenreMultiSelect();
+    }
+
+    //helper method to initialize the date picker and grey out past dates
+    private void initializeDatePicker() {
+        dateFilter.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                if (date.isBefore(LocalDate.now())) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #d3d3d3;");
+                }
+            }
+        });
+    }
+
+    /**
+     * Initializes the genre filter using a MenuButton with CheckMenuItems for each Genre enum value.
+     * Adds listeners to update the button's label dynamically based on the user's selection.
+     */
+    private void initializeGenreMultiSelect() {
+        for (Genre genre : Genre.values()) {
+            CheckMenuItem item = new CheckMenuItem(genre.name());
+            item.setUserData(genre);
+            genreCheckItems.add(item);
+            genreMenuButton.getItems().add(item);
+
+            item.selectedProperty().addListener((obs, oldVal, newVal) -> updateGenreMenuButtonText());
+        }
+        updateGenreMenuButtonText();
+    }
+
+    /**
+     * Updates the MenuButton text based on the selected genre values.
+     * If none are selected, it shows a default prompt. If one is selected, it shows its name.
+     * If multiple are selected, it shows a summary label.
+     */
+    private void updateGenreMenuButtonText() {
+        List<String> selected = genreCheckItems.stream()
+                .filter(CheckMenuItem::isSelected)
+                .map(MenuItem::getText)
+                .toList();
+
+        genreMenuButton.setText(
+                selected.isEmpty() ? " " :
+                        selected.size() == 1 ? selected.getFirst() : "Multiple Genres"
+        );
+    }
+
+    /**
+     * Displays the screenings in the grid.
+     * @param screenings the list of screenings to display
+     */
+    public void displayScreenings(List<Screening> screenings) {
+        filmGrid.getChildren().clear();
+        filmCount = 0;
+        List<Film> displayed = new ArrayList<>();
+        for (Screening screening : screenings) {
+            Film film = screening.getFilm();
+            if (!displayed.contains(film)) {
+                addFilm(film);
+                displayed.add(film);
+            }
+        }
+    }
+
+    /**
+     * Adds a film to the grid.
+     * @param film the film to add
+    */
     public void addFilm(Film film) {
         int row = filmCount / 2;
         int col = filmCount % 2;
@@ -73,62 +153,55 @@ public class LandingPageGUI  {
     public void showNoResultsFound() {
         filmGrid.getChildren().clear();
         filmCount = 0;
-
-        Label noResults = new Label("No movies found.");
-        filmGrid.add(noResults, 0, 0);
+        filmGrid.add(new Label("No movies found."), 0, 0);
     }
 
-    /*
-    public void displayScreenings(List<Screening> currentFilteredScreenings) {
-    }
-
-
-    @FXML
-    public void initialize(Cinema cinema) {
-        this.controller = new LandingPageController(cinema,this);
-        //applyFiltersButton.setOnAction(event -> controller.applyFilters());
-        resetButton.setOnAction(event -> controller.resetFilters());
-    }
+    /**
+     * Sets the filter handlers for the apply and reset buttons.
+     * @param onApply the action to perform when the apply button is clicked
+     * @param onReset the action to perform when the reset button is clicked
      */
-    @FXML
-    public void initialize(Cinema cinema) {
-        this.controller = new LandingPageController(cinema, this);
-
-        applyFiltersButton.setOnAction(event -> {
-            Genre selectedGenre = genreFilter.getValue();
-            Language selectedLanguage = languageFilter.getValue();
-            Location selectedLocation = locationFilter.getValue();
-            AgeRestriction selectedAgeRestriction = ageRestrictionFilter.getValue();
-            LocalDate selectedDate = dateFilter.getValue();
-
-            List<Genre> genres = selectedGenre != null ? List.of(selectedGenre) : List.of();
-
-            controller.filterScreenings(
-                    null, // Film wird nicht direkt gefiltert
-                    selectedLocation,
-                    genres,
-                    selectedDate,
-                    selectedAgeRestriction,
-                    selectedLanguage
-            );
+    public void setFilterHandlers(Runnable onApply, Runnable onReset) {
+        applyFiltersButton.setOnAction(e -> onApply.run());
+        resetButton.setOnAction(e -> {
+            resetFilterFields();
+            onReset.run();
         });
-
-        resetButton.setOnAction(event -> controller.resetFilters());
     }
 
+    /**
+     * Gets the selected filter values.
+     * @return the selected filter values
+     */
+    public List<Genre> getSelectedGenre() {
+        return genreCheckItems.stream()
+                .filter(CheckMenuItem::isSelected)
+                .map(item -> (Genre) item.getUserData())
+                .toList();
+    }
+    public Language getSelectedLanguage() { return languageFilter.getValue(); }
+    public Location getSelectedLocation() { return locationFilter.getValue(); }
+    public AgeRestriction getSelectedAgeRestriction() { return ageRestrictionFilter.getValue(); }
+    public LocalDate getSelectedDate() { return dateFilter.getValue(); }
 
-    public void displayScreenings(List<Screening> screenings) {
-        filmGrid.getChildren().clear();
-        filmCount = 0;
+    /**
+     * Resets all filter fields to their default state.
+     */
+    public void resetFilterFields() {
+        genreCheckItems.forEach(item -> item.setSelected(false));
+        updateGenreMenuButtonText();
+        languageFilter.setValue(null);
+        locationFilter.setValue(null);
+        ageRestrictionFilter.setValue(null);
+        dateFilter.setValue(null);
+    }
 
-        List<Film> displayed = new ArrayList<>();
-
-        for (Screening screening : screenings) {
-            Film film = screening.getFilm();
-            if (!displayed.contains(film)) {
-                addFilm(film);
-                displayed.add(film);
-            }
-        }
+    /**
+     * Notifies observers about a screening update.
+     * @param oldList the old list of screenings
+     * @param newList the new list of screenings
+     */
+    public void notifyScreeningUpdate(List<Screening> oldList, List<Screening> newList) {
+        observable.notifyObservers(oldList, newList);
     }
 }
