@@ -4,30 +4,38 @@ import ch.zhaw.it.pm2.omnicinema.model.*;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
 import javafx.fxml.FXML;
+import javafx.geometry.Bounds;
+import javafx.geometry.Side;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
+import javafx.stage.Popup;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 public class LandingPageGUI  {
     private final ScreeningObservable observable = new ScreeningObservable();
-
+    private final List<CheckBox> genreCheckBoxes = new ArrayList<>();
+    private Popup genrePopup;
     @FXML private GridPane filmGrid;
     @FXML private int filmCount = 0;
     @FXML private Button applyFiltersButton;
     @FXML private Button resetButton;
-    @FXML private ComboBox<Genre> genreFilter;
+    @FXML private ComboBox<String> genreComboBox;
     @FXML private ComboBox<Language> languageFilter;
     @FXML private ComboBox<Location> locationFilter;
     @FXML private ComboBox<AgeRestriction> ageRestrictionFilter;
     @FXML private DatePicker dateFilter;
+    @FXML private ListView<CheckBox> genreListView;
+
 
     public ScreeningObservable getObservable() {
         return observable;
@@ -35,11 +43,16 @@ public class LandingPageGUI  {
 
     /**
      * Initializes the GUI and sets up the observer pattern.
-     * Greys out past dates and makes them unclickable in the data picker
      */
     @FXML
     public void initialize() {
         observable.addObserver(new ScreeningObserver(this));
+        initializeDatePicker();
+        initializeGenreMultiSelect();
+    }
+
+    //helper method to initialize the date picker and grey out past dates
+    private void initializeDatePicker() {
         dateFilter.setDayCellFactory(picker -> new DateCell() {
             @Override
             public void updateItem(LocalDate date, boolean empty) {
@@ -50,6 +63,50 @@ public class LandingPageGUI  {
                 }
             }
         });
+    }
+
+    private void initializeGenreMultiSelect() {
+        VBox checkboxContainer = new VBox(5);
+        checkboxContainer.setStyle("-fx-padding: 10; -fx-background-color: white; -fx-border-color: gray;");
+
+        for (Genre genre : Genre.values()) {
+            CheckBox checkBox = new CheckBox(genre.name());
+            checkBox.setUserData(genre);
+            genreCheckBoxes.add(checkBox);
+            checkboxContainer.getChildren().add(checkBox);
+
+            checkBox.selectedProperty().addListener((obs, oldVal, newVal) -> updateGenreComboBoxText());
+        }
+
+        genrePopup = new Popup();
+        genrePopup.setAutoHide(true);
+        genrePopup.getContent().add(checkboxContainer);
+
+        genreComboBox.setEditable(false);
+        genreComboBox.setPromptText("Select genre(s)");
+        genreComboBox.setOnMouseClicked(event -> {
+            if (!genrePopup.isShowing()) {
+                Bounds bounds = genreComboBox.localToScreen(genreComboBox.getBoundsInLocal());
+                genrePopup.show(genreComboBox, bounds.getMinX(), bounds.getMaxY());
+            } else {
+                genrePopup.hide();
+            }
+            event.consume();
+        });
+
+        updateGenreComboBoxText();
+    }
+
+    private void updateGenreComboBoxText() {
+        List<String> selected = genreCheckBoxes.stream()
+                .filter(CheckBox::isSelected)
+                .map(CheckBox::getText)
+                .toList();
+
+        genreComboBox.setValue(
+                selected.isEmpty() ? "" :
+                        selected.size() == 1 ? selected.getFirst() : "Multiple genres"
+        );
     }
 
     /**
@@ -129,7 +186,13 @@ public class LandingPageGUI  {
      * Gets the selected filter values.
      * @return the selected filter values
      */
-    public Genre getSelectedGenre() { return genreFilter.getValue(); }
+    //public Genre getSelectedGenre() { return genreFilter.getValue(); }
+    public List<Genre> getSelectedGenre() {
+        return genreCheckBoxes.stream()
+                .filter(CheckBox::isSelected)
+                .map(cb -> Genre.valueOf(cb.getText()))
+                .toList();
+    }
     public Language getSelectedLanguage() { return languageFilter.getValue(); }
     public Location getSelectedLocation() { return locationFilter.getValue(); }
     public AgeRestriction getSelectedAgeRestriction() { return ageRestrictionFilter.getValue(); }
@@ -139,7 +202,8 @@ public class LandingPageGUI  {
      * Resets all filter fields to their default state.
      */
     public void resetFilterFields() {
-        genreFilter.setValue(null);
+        genreCheckBoxes.forEach(cb -> cb.setSelected(false));
+        updateGenreComboBoxText();
         languageFilter.setValue(null);
         locationFilter.setValue(null);
         ageRestrictionFilter.setValue(null);
