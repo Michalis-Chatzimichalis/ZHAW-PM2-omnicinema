@@ -10,23 +10,32 @@ import java.util.List;
 
 public class LandingPageController {
 
-    private final Cinema cinema;
+    private final List<Cinema> cinemas;
     private final LandingPageGUI view;
     private final ScreeningObservable observable;
     private List<Screening> currentFilteredScreenings = new ArrayList<>();
 
-    public LandingPageController(Cinema cinema, LandingPageGUI view) {
-        this.cinema = cinema;
+    public LandingPageController(List<Cinema> cinemas, LandingPageGUI view) {
+        this.cinemas = cinemas;
         this.view = view;
         this.observable = view.getObservable();
 
         view.setFilterHandlers(this::handleApplyFilters, this::handleResetFilters);
-        currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
+        currentFilteredScreenings = getAllScreeningsFromAllCinemas();
+    }
+
+    // helper method to get all screenings from all cinemas
+    private List<Screening> getAllScreeningsFromAllCinemas() {
+        List<Screening> all = new ArrayList<>();
+        for (Cinema cinema : cinemas) {
+            all.addAll(cinema.getAllScreenings());
+        }
+        return all;
     }
 
     private void handleApplyFilters() {
         List<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
-        currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
+        currentFilteredScreenings = getAllScreeningsFromAllCinemas();
 
         Genre genre = view.getSelectedGenre();
         Language language = view.getSelectedLanguage();
@@ -35,19 +44,43 @@ public class LandingPageController {
         LocalDate date = view.getSelectedDate();
 
         if (genre != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByGenres(List.of(genre)));
+            List<Screening> genreFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                genreFiltered.addAll(cinema.findScreeningsByGenres(List.of(genre)));
+            }
+            currentFilteredScreenings.retainAll(genreFiltered);
         }
+
         if (language != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByLanguage(language));
+            List<Screening> langFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                langFiltered.addAll(cinema.findScreeningsByLanguage(language));
+            }
+            currentFilteredScreenings.retainAll(langFiltered);
         }
+
         if (location != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByLocation(location));
+            List<Screening> locationFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                locationFiltered.addAll(cinema.findScreeningsByLocation(location));
+            }
+            currentFilteredScreenings.retainAll(locationFiltered);
         }
+
         if (age != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByAgeRestriction(age));
+            List<Screening> ageFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                ageFiltered.addAll(cinema.findScreeningsByAgeRestriction(age));
+            }
+            currentFilteredScreenings.retainAll(ageFiltered);
         }
+
         if (date != null) {
-            currentFilteredScreenings.retainAll(cinema.findScreeningsByDate(date));
+            List<Screening> dateFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                dateFiltered.addAll(cinema.findScreeningsByDate(date));
+            }
+            currentFilteredScreenings.retainAll(dateFiltered);
         }
 
         observable.notifyObservers(oldState, currentFilteredScreenings);
@@ -55,7 +88,7 @@ public class LandingPageController {
 
     private void handleResetFilters() {
         List<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
-        currentFilteredScreenings = new ArrayList<>(cinema.getAllScreenings());
+        currentFilteredScreenings = getAllScreeningsFromAllCinemas();
         observable.notifyObservers(oldState, currentFilteredScreenings);
     }
 }

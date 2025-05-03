@@ -23,7 +23,7 @@ public class OmniCinemaApp extends Application {
         Scene scene = new Scene(fxmlLoader.load(), 1100, 750);
         LandingPageGUI landingPageGUI = fxmlLoader.getController();
 
-        // Create model (Cinema + Screenings)
+        // Create model (CinemaHall (SeatingPlan), Cinemas, Films + Screenings)
         List<Seat> seatsCinemaHallBern1 = List.of(
                 new Seat('A', 1, SeatStatus.FREE),
                 new Seat('A', 2, SeatStatus.FREE),
@@ -41,7 +41,6 @@ public class OmniCinemaApp extends Application {
                 new Seat('B', 3, SeatStatus.FREE),
                 new Seat('B', 4, SeatStatus.BOOKED)
         );
-
 
         CinemaHall cinemaHallBern = new CinemaHall(1, 500, new ArrayList<>(seatsCinemaHallBern1));
         CinemaHall cinemaHallZurich = new CinemaHall(2, 500, new ArrayList<>(seatsCinemaHallZurich2));
@@ -72,12 +71,11 @@ public class OmniCinemaApp extends Application {
         screeningsBern.forEach(cinemaHallBern::addScreening);
         screeningsZurich.forEach(cinemaHallZurich::addScreening);
 
+        // Add all cinemas to a list
         List<Cinema> cinemas = List.of(cinemaBern, cinemaZurich);
 
         // Init controller and observer pattern
-        //new LandingPageController((Cinema) cinemas, landingPageGUI); // doesn't work for multiple cinemas
-        //new LandingPageController(cinemaZurich, landingPageGUI); // doesn't work for multiple cinemas
-        new LandingPageController(cinemaBern, landingPageGUI); // Bern has most Screenings
+        new LandingPageController(cinemas, landingPageGUI);
 
         // Add films to the GUI
         List<Film> allFilms = List.of(actionFilm, comedyFilm, dramaFilm, dramaAndActionFilm, horrorFilm, scifiFilm);
