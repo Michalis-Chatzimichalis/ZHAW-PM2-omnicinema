@@ -23,8 +23,8 @@ import java.util.stream.Collectors;
 
 public class LandingPageGUI  {
     private final ScreeningObservable observable = new ScreeningObservable();
-    private final List<CheckBox> genreCheckBoxes = new ArrayList<>();
-    private Popup genrePopup;
+    private final List<CheckMenuItem> genreCheckItems = new ArrayList<>();
+    @FXML private MenuButton genreMenuButton;
     @FXML private GridPane filmGrid;
     @FXML private int filmCount = 0;
     @FXML private Button applyFiltersButton;
@@ -34,8 +34,6 @@ public class LandingPageGUI  {
     @FXML private ComboBox<Location> locationFilter;
     @FXML private ComboBox<AgeRestriction> ageRestrictionFilter;
     @FXML private DatePicker dateFilter;
-    @FXML private ListView<CheckBox> genreListView;
-
 
     public ScreeningObservable getObservable() {
         return observable;
@@ -65,47 +63,36 @@ public class LandingPageGUI  {
         });
     }
 
+    /**
+     * Initializes the genre filter using a MenuButton with CheckMenuItems for each Genre enum value.
+     * Adds listeners to update the button's label dynamically based on the user's selection.
+     */
     private void initializeGenreMultiSelect() {
-        VBox checkboxContainer = new VBox(5);
-        checkboxContainer.setStyle("-fx-padding: 10; -fx-background-color: white; -fx-border-color: gray;");
-
         for (Genre genre : Genre.values()) {
-            CheckBox checkBox = new CheckBox(genre.name());
-            checkBox.setUserData(genre);
-            genreCheckBoxes.add(checkBox);
-            checkboxContainer.getChildren().add(checkBox);
+            CheckMenuItem item = new CheckMenuItem(genre.name());
+            item.setUserData(genre);
+            genreCheckItems.add(item);
+            genreMenuButton.getItems().add(item);
 
-            checkBox.selectedProperty().addListener((obs, oldVal, newVal) -> updateGenreComboBoxText());
+            item.selectedProperty().addListener((obs, oldVal, newVal) -> updateGenreMenuButtonText());
         }
-
-        genrePopup = new Popup();
-        genrePopup.setAutoHide(true);
-        genrePopup.getContent().add(checkboxContainer);
-
-        genreComboBox.setEditable(false);
-        genreComboBox.setPromptText("Select genre(s)");
-        genreComboBox.setOnMouseClicked(event -> {
-            if (!genrePopup.isShowing()) {
-                Bounds bounds = genreComboBox.localToScreen(genreComboBox.getBoundsInLocal());
-                genrePopup.show(genreComboBox, bounds.getMinX(), bounds.getMaxY());
-            } else {
-                genrePopup.hide();
-            }
-            event.consume();
-        });
-
-        updateGenreComboBoxText();
+        updateGenreMenuButtonText();
     }
 
-    private void updateGenreComboBoxText() {
-        List<String> selected = genreCheckBoxes.stream()
-                .filter(CheckBox::isSelected)
-                .map(CheckBox::getText)
+    /**
+     * Updates the MenuButton text based on the selected genre values.
+     * If none are selected, it shows a default prompt. If one is selected, it shows its name.
+     * If multiple are selected, it shows a summary label.
+     */
+    private void updateGenreMenuButtonText() {
+        List<String> selected = genreCheckItems.stream()
+                .filter(CheckMenuItem::isSelected)
+                .map(MenuItem::getText)
                 .toList();
 
-        genreComboBox.setValue(
-                selected.isEmpty() ? "" :
-                        selected.size() == 1 ? selected.getFirst() : "Multiple genres"
+        genreMenuButton.setText(
+                selected.isEmpty() ? " " :
+                        selected.size() == 1 ? selected.getFirst() : "Multiple Genres"
         );
     }
 
@@ -186,11 +173,10 @@ public class LandingPageGUI  {
      * Gets the selected filter values.
      * @return the selected filter values
      */
-    //public Genre getSelectedGenre() { return genreFilter.getValue(); }
     public List<Genre> getSelectedGenre() {
-        return genreCheckBoxes.stream()
-                .filter(CheckBox::isSelected)
-                .map(cb -> Genre.valueOf(cb.getText()))
+        return genreCheckItems.stream()
+                .filter(CheckMenuItem::isSelected)
+                .map(item -> (Genre) item.getUserData())
                 .toList();
     }
     public Language getSelectedLanguage() { return languageFilter.getValue(); }
@@ -202,8 +188,8 @@ public class LandingPageGUI  {
      * Resets all filter fields to their default state.
      */
     public void resetFilterFields() {
-        genreCheckBoxes.forEach(cb -> cb.setSelected(false));
-        updateGenreComboBoxText();
+        genreCheckItems.forEach(item -> item.setSelected(false));
+        updateGenreMenuButtonText();
         languageFilter.setValue(null);
         locationFilter.setValue(null);
         ageRestrictionFilter.setValue(null);

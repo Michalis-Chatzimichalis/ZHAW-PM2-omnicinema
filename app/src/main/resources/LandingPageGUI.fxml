@@ -25,7 +25,7 @@
     <!-- Filterleiste -->
     <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="760.0" spacing="10">
         <Label text="Genres:" />
-        <ComboBox fx:id="genreComboBox" editable="false" promptText="Select genres" />
+        <MenuButton fx:id="genreMenuButton" popupSide="BOTTOM" />
 
         <Label text="Language:" />
         <ComboBox fx:id="languageFilter">

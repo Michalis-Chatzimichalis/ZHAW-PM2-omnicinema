@@ -37,20 +37,11 @@ public class LandingPageController {
         List<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
         currentFilteredScreenings = getAllScreeningsFromAllCinemas();
 
-        //Genre genre = view.getSelectedGenre();
         List<Genre> genres = view.getSelectedGenre();
         Language language = view.getSelectedLanguage();
         Location location = view.getSelectedLocation();
         AgeRestriction age = view.getSelectedAgeRestriction();
         LocalDate date = view.getSelectedDate();
-
-        /*if (genre != null) {
-            List<Screening> genreFiltered = new ArrayList<>();
-            for (Cinema cinema : cinemas) {
-                genreFiltered.addAll(cinema.findScreeningsByGenres(List.of(genre)));
-            }
-            currentFilteredScreenings.retainAll(genreFiltered);
-        }*/
 
         if (!genres.isEmpty()) {
             List<Screening> genreFiltered = new ArrayList<>();
@@ -98,7 +89,6 @@ public class LandingPageController {
     private void handleResetFilters() {
         List<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
         currentFilteredScreenings = getAllScreeningsFromAllCinemas();
-        view.resetFilterFields(); // Ensure GUI is also reset
         observable.notifyObservers(oldState, currentFilteredScreenings);
     }
 }
