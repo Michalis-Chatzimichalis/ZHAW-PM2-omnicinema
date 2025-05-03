@@ -5,16 +5,16 @@ import ch.zhaw.it.pm2.omnicinema.model.*;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
 
+import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,10 +39,21 @@ public class LandingPageGUI  {
 
     /**
      * Initializes the GUI and sets up the observer pattern.
+     * Greys out past dates and makes them unclickable in the data picker
      */
     @FXML
     public void initialize() {
         observable.addObserver(new ScreeningObserver(this));
+        dateFilter.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                if (date.isBefore(LocalDate.now())) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #d3d3d3;");
+                }
+            }
+        });
     }
 
     /**
@@ -65,7 +76,7 @@ public class LandingPageGUI  {
     /**
      * Adds a film to the grid.
      * @param film the film to add
-     */
+    */
     public void addFilm(Film film) {
         int row = filmCount / 2;
         int col = filmCount % 2;

@@ -3,9 +3,6 @@ package ch.zhaw.it.pm2.omnicinema.controller;
 import ch.zhaw.it.pm2.omnicinema.model.*;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
 import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
-import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

@@ -1,5 +1,7 @@
 package ch.zhaw.it.pm2.omnicinema.model;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,12 +12,14 @@ import java.util.List;
 public class Screening {
     private CinemaHall cinemaHall;
     private Film film;
+    private LocalDate screeningDate;
     private LocalTime screeningTime;
     private LocalTime endTime;
 
-    public Screening(CinemaHall cinemaHall, Film film, LocalTime screeningTime, LocalTime endTime) {
+    public Screening(CinemaHall cinemaHall, Film film, LocalDate screeningDate, LocalTime screeningTime, LocalTime endTime) {
         this.cinemaHall = cinemaHall;
         this.film = film;
+        this.screeningDate = screeningDate;
         this.screeningTime = screeningTime;
         this.endTime = endTime;
     }
@@ -75,7 +79,8 @@ public class Screening {
     }
 
     public boolean isScreeningInFuture() {
-        return screeningTime.isAfter(LocalTime.now());
+        LocalDateTime screeningDateTime = LocalDateTime.of(screeningDate, screeningTime);
+        return screeningDateTime.isAfter(LocalDateTime.now());
     }
 
     private boolean isBookingAllowed(List<Seat> seats) {
@@ -98,6 +103,13 @@ public class Screening {
         this.film = film;
     }
 
+    public LocalDate getScreeningDate() {
+        return screeningDate;
+    }
+
+    private void setScreeningDate(LocalDate screeningDate) {
+        this.screeningDate = screeningDate;
+    }
     public LocalTime getScreeningTime() {
         return screeningTime;
     }
