@@ -48,11 +48,11 @@ public class OmniCinemaApp extends Application {
         Cinema cinemaZurich = new Cinema("Cinema_ZURICH", List.of(cinemaHallZurich), Location.ZURICH);
 
         Film actionFilm = new Film("Action Film", Language.DE, List.of(Genre.ACTION), AgeRestriction.SIX, "Ein spannender Actionfilm", 100, "inception.jpg");
-        Film comedyFilm = new Film("Comedy Film", Language.EN, List.of(Genre.COMEDY), AgeRestriction.NONE, "Ein spannender Comedyfilm", 120, "movie.jpg");
-        Film dramaFilm = new Film("Drama Film", Language.FR, List.of(Genre.DRAMA), AgeRestriction.EIGHTEEN, "Ein spannender Dramafilm", 140, "blade_runner.jpg");
-        Film dramaAndActionFilm = new Film("Drama & Action Film", Language.DE, List.of(Genre.ACTION, Genre.DRAMA), AgeRestriction.TWELVE, "Ein spannender Actionfilm", 120, "pulp_fiction.jpg");
-        Film horrorFilm = new Film("Horror Film", Language.DE, List.of(Genre.HORROR), AgeRestriction.EIGHTEEN, "Ein spannender Horrorfilm", 120, "us.jpg");
-        Film scifiFilm = new Film("SciFi Film", Language.IT, List.of(Genre.SCIFI), AgeRestriction.SIXTEEN, "Ein spannender Scifilm", 180, "us.jpg");
+        Film comedyFilm = new Film("Comedy Film", Language.EN, List.of(Genre.COMEDY), AgeRestriction.NONE, "Ein spannender Comedyfilm", 120, "us.jpg");
+        Film dramaFilm = new Film("Drama Film", Language.FR, List.of(Genre.DRAMA), AgeRestriction.EIGHTEEN, "Ein spannender Dramafilm", 140, "batman.jpg");
+        Film dramaAndActionFilm = new Film("Drama & Action Film", Language.DE, List.of(Genre.ACTION, Genre.DRAMA), AgeRestriction.TWELVE, "Ein spannender Actionfilm", 120, "avatar.jpg");
+        Film horrorFilm = new Film("Horror Film", Language.DE, List.of(Genre.HORROR), AgeRestriction.EIGHTEEN, "Ein spannender Horrorfilm", 120, "untildawn.jpg");
+        Film scifiFilm = new Film("SciFi Film", Language.IT, List.of(Genre.SCIFI), AgeRestriction.SIXTEEN, "Ein spannender Scifilm", 180, "alien.jpg");
 
         List<Screening> screeningsBern = List.of(
                 new Screening(cinemaHallBern, actionFilm, LocalDate.of(2025,5, 3), LocalTime.of(18, 0), LocalTime.of(20, 0)),

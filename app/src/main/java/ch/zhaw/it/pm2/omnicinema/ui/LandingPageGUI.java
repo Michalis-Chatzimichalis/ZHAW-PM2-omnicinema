@@ -8,6 +8,8 @@ import javafx.geometry.Bounds;
 import javafx.geometry.Side;
 import javafx.scene.Node;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
@@ -15,25 +17,37 @@ import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
 import javafx.stage.Popup;
 
+import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 
-public class LandingPageGUI  {
+public class LandingPageGUI {
     private final ScreeningObservable observable = new ScreeningObservable();
     private final List<CheckMenuItem> genreCheckItems = new ArrayList<>();
-    @FXML private MenuButton genreMenuButton;
-    @FXML private GridPane filmGrid;
-    @FXML private int filmCount = 0;
-    @FXML private Button applyFiltersButton;
-    @FXML private Button resetButton;
-    @FXML private ComboBox<String> genreComboBox;
-    @FXML private ComboBox<Language> languageFilter;
-    @FXML private ComboBox<Location> locationFilter;
-    @FXML private ComboBox<AgeRestriction> ageRestrictionFilter;
-    @FXML private DatePicker dateFilter;
+    @FXML
+    private MenuButton genreMenuButton;
+    @FXML
+    private GridPane filmGrid;
+    @FXML
+    private int filmCount = 0;
+    @FXML
+    private Button applyFiltersButton;
+    @FXML
+    private Button resetButton;
+    @FXML
+    private ComboBox<String> genreComboBox;
+    @FXML
+    private ComboBox<Language> languageFilter;
+    @FXML
+    private ComboBox<Location> locationFilter;
+    @FXML
+    private ComboBox<AgeRestriction> ageRestrictionFilter;
+    @FXML
+    private DatePicker dateFilter;
 
     public ScreeningObservable getObservable() {
         return observable;
@@ -98,6 +112,7 @@ public class LandingPageGUI  {
 
     /**
      * Displays the screenings in the grid.
+     *
      * @param screenings the list of screenings to display
      */
     public void displayScreenings(List<Screening> screenings) {
@@ -115,20 +130,40 @@ public class LandingPageGUI  {
 
     /**
      * Adds a film to the grid.
+     *
      * @param film the film to add
-    */
+     */
     public void addFilm(Film film) {
         int row = filmCount / 2;
         int col = filmCount % 2;
 
-        // Erstellen der Film-Box
+        // Create the container for the film
         HBox filmBox = new HBox(15);
         filmBox.setAlignment(Pos.CENTER_LEFT);
-        filmBox.setStyle("-fx-cursor: hand;"); // Cursor zeigt, dass klickbar
+        filmBox.setStyle("-fx-cursor: hand;");
 
-        Region region = new Region();
-        region.setPrefSize(80, 120);
-        region.setStyle("-fx-background-color: lightgray;");
+        String directoryPath = "app/src/main/java/resources/img/";
+        String imagePath = directoryPath + film.posterImage();
+        Image image;
+        try {
+            // Correctly form the resource path
+            String resourcePath = "img/" + film.posterImage();
+            image = new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(resourcePath)).toExternalForm());
+        } catch (Exception e) {
+            System.err.println("Exception while loading image: " + film.posterImage());
+            e.printStackTrace();
+
+            // Fallback to a placeholder image if the specific image is not found
+            String placeholderPath = "img/movie.jpg";
+            image = new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(placeholderPath)).toExternalForm());
+        }
+
+
+        ImageView imageView = new ImageView(image);
+        imageView.setFitHeight(120);
+        imageView.setPreserveRatio(true);
+        imageView.setFitHeight(120);
+        imageView.setPreserveRatio(true);
 
         VBox filmDetails = new VBox(5);
         filmDetails.setAlignment(Pos.CENTER_LEFT);
@@ -138,14 +173,14 @@ public class LandingPageGUI  {
         Label languageLabel = new Label(film.language().name());
 
         filmDetails.getChildren().addAll(titleLabel, durationLabel, languageLabel);
-        filmBox.getChildren().addAll(region, filmDetails);
+        filmBox.getChildren().addAll(imageView, filmDetails);
 
-        // Nur Klick-Ereignis
+        // Click Event for the film
         filmBox.setOnMouseClicked(event -> {
-            System.out.println("Film geklickt: " + film.title());
+            System.out.println("Film clicked: " + film.title());
         });
 
-        // Zur GridPane hinzufügen
+        // Add the container to the GridPane
         filmGrid.add(filmBox, col, row);
         filmCount++;
     }
@@ -158,6 +193,7 @@ public class LandingPageGUI  {
 
     /**
      * Sets the filter handlers for the apply and reset buttons.
+     *
      * @param onApply the action to perform when the apply button is clicked
      * @param onReset the action to perform when the reset button is clicked
      */
@@ -171,6 +207,7 @@ public class LandingPageGUI  {
 
     /**
      * Gets the selected filter values.
+     *
      * @return the selected filter values
      */
     public List<Genre> getSelectedGenre() {
@@ -179,10 +216,22 @@ public class LandingPageGUI  {
                 .map(item -> (Genre) item.getUserData())
                 .toList();
     }
-    public Language getSelectedLanguage() { return languageFilter.getValue(); }
-    public Location getSelectedLocation() { return locationFilter.getValue(); }
-    public AgeRestriction getSelectedAgeRestriction() { return ageRestrictionFilter.getValue(); }
-    public LocalDate getSelectedDate() { return dateFilter.getValue(); }
+
+    public Language getSelectedLanguage() {
+        return languageFilter.getValue();
+    }
+
+    public Location getSelectedLocation() {
+        return locationFilter.getValue();
+    }
+
+    public AgeRestriction getSelectedAgeRestriction() {
+        return ageRestrictionFilter.getValue();
+    }
+
+    public LocalDate getSelectedDate() {
+        return dateFilter.getValue();
+    }
 
     /**
      * Resets all filter fields to their default state.
@@ -198,6 +247,7 @@ public class LandingPageGUI  {
 
     /**
      * Notifies observers about a screening update.
+     *
      * @param oldList the old list of screenings
      * @param newList the new list of screenings
      */
