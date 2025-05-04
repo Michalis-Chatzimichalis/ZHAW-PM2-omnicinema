@@ -140,11 +140,10 @@ public class LandingPageGUI {
         // Create the container for the film
         HBox filmBox = new HBox(15);
         filmBox.setAlignment(Pos.CENTER_LEFT);
-        filmBox.setStyle("-fx-cursor: hand;"); // Cursor indicates clickable
+        filmBox.setStyle("-fx-cursor: hand;");
 
         String directoryPath = "app/src/main/java/resources/img/";
         String imagePath = directoryPath + film.posterImage();
-        // Load the image properly as a resource
         Image image;
         try {
             // Correctly form the resource path
@@ -154,8 +153,8 @@ public class LandingPageGUI {
             System.err.println("Exception while loading image: " + film.posterImage());
             e.printStackTrace();
 
-            // Optionally load a placeholder image in case of an error
-            String placeholderPath = "img/placeholder.jpg"; // Ensure this file exists
+            // Fallback to a placeholder image if the specific image is not found
+            String placeholderPath = "img/movie.jpg";
             image = new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(placeholderPath)).toExternalForm());
         }
 
