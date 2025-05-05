@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.TextFlow?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ch.zhaw.it.pm2.omnicinema.ui.FilmDetailsGUI">
+
+    <!-- Center: Poster and Film Details -->
+    <center>
+        <VBox fx:id="contentBox" spacing="20" padding="10">
+            <ImageView fitHeight="300" preserveRatio="true" />
+            <VBox spacing="10" padding="10">
+                <Label text="Film Title" style="-fx-font-size: 24px; -fx-text-fill: #333; -fx-font-weight: bold;" />
+                <TextFlow><!-- Language --></TextFlow>
+                <TextFlow><!-- Genres --></TextFlow>
+                <TextFlow><!-- Age Restriction --></TextFlow>
+                <TextFlow><!-- Duration --></TextFlow>
+                <TextFlow><!-- Description --></TextFlow>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- Right: Accordion for Locations and Screenings -->
+    <right>
+        <Accordion fx:id="accordion" style="-fx-padding: 10 0 0 20; -fx-min-width: 200px" />
+    </right>
+
+    <!-- Bottom: Home Button -->
+    <bottom>
+        <HBox fx:id="bottomBar" spacing="10" padding="10">
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Home" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

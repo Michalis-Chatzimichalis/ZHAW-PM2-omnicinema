@@ -173,4 +173,12 @@ public class Cinema {
         }
         return result;
     }
+
+    public String getName() {
+        return cinemaName;
+    }
+
+    public String getLocation() {
+        return location.toString();
+    }
 }
