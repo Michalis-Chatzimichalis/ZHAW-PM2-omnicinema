@@ -1,28 +1,24 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
+import ch.zhaw.it.pm2.omnicinema.NavigationManager;
 import ch.zhaw.it.pm2.omnicinema.model.*;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
 import javafx.fxml.FXML;
-import javafx.geometry.Bounds;
-import javafx.geometry.Side;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
-import javafx.stage.Popup;
 
-import java.io.File;
+import java.io.IOException;
+import java.net.URL;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 
 public class LandingPageGUI {
@@ -48,6 +44,8 @@ public class LandingPageGUI {
     private ComboBox<AgeRestriction> ageRestrictionFilter;
     @FXML
     private DatePicker dateFilter;
+
+    private NavigationManager navManager;
 
     public ScreeningObservable getObservable() {
         return observable;
@@ -142,13 +140,13 @@ public class LandingPageGUI {
         filmBox.setAlignment(Pos.CENTER_LEFT);
         filmBox.setStyle("-fx-cursor: hand;");
 
-        String directoryPath = "app/src/main/java/resources/img/";
-        String imagePath = directoryPath + film.posterImage();
-        Image image;
+        Image image = null;
         try {
             // Correctly form the resource path
             String resourcePath = "img/" + film.posterImage();
-            image = new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(resourcePath)).toExternalForm());
+            URL url = getClass().getClassLoader().getResource(resourcePath);
+            
+            if(url != null) image = new Image(url.toExternalForm());
         } catch (Exception e) {
             System.err.println("Exception while loading image: " + film.posterImage());
             e.printStackTrace();
@@ -157,8 +155,6 @@ public class LandingPageGUI {
             String placeholderPath = "img/movie.jpg";
             image = new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(placeholderPath)).toExternalForm());
         }
-
-
         ImageView imageView = new ImageView(image);
         imageView.setFitHeight(120);
         imageView.setPreserveRatio(true);
@@ -178,6 +174,11 @@ public class LandingPageGUI {
         // Click Event for the film
         filmBox.setOnMouseClicked(event -> {
             System.out.println("Film clicked: " + film.title());
+            try {
+                navManager.navigateToFilmDetails(film); // Modified to accept the clicked film
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         });
 
         // Add the container to the GridPane
@@ -253,5 +254,9 @@ public class LandingPageGUI {
      */
     public void notifyScreeningUpdate(List<Screening> oldList, List<Screening> newList) {
         observable.notifyObservers(oldList, newList);
+    }
+
+    public void setNavigationManager(NavigationManager navManager) {
+        this.navManager = navManager;
     }
 }

@@ -1,5 +1,6 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
+import ch.zhaw.it.pm2.omnicinema.NavigationManager;
 import ch.zhaw.it.pm2.omnicinema.model.*;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -12,6 +13,7 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
 import java.awt.event.MouseEvent;
+import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -29,6 +31,8 @@ public class FilmDetailsGUI {
     private Accordion accordion;
     @FXML
     private HBox bottomBar;
+
+    private NavigationManager navManager;
 
     public FilmDetailsGUI(Film film) {
         this.film = film;
@@ -79,6 +83,9 @@ public class FilmDetailsGUI {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         HBox bar = new HBox(10, spacer, homeButton);
         bar.setPadding(new Insets(10));
+        homeButton.setOnAction(e -> {
+            navManager.navigateToLandingPage();
+        });
         return bar;
     }
 
@@ -175,5 +182,9 @@ public class FilmDetailsGUI {
             String fallback = "img/movie.jpg";
             return new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(fallback)).toExternalForm());
         }
+    }
+
+    public void setNavigationManager(NavigationManager navManager) {
+        this.navManager = navManager;
     }
 }

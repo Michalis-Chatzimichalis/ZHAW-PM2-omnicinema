@@ -1,11 +1,14 @@
 package ch.zhaw.it.pm2.omnicinema;
 
+import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsController;
 import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
 import ch.zhaw.it.pm2.omnicinema.model.*;
+import ch.zhaw.it.pm2.omnicinema.ui.FilmDetailsGUI;
 import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -18,11 +21,6 @@ public class OmniCinemaApp extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        // Load GUI from FXML
-        FXMLLoader fxmlLoader = new FXMLLoader(Thread.currentThread().getContextClassLoader().getResource("LandingPageGUI.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1100, 750);
-        LandingPageGUI landingPageGUI = fxmlLoader.getController();
-
         // Create model (CinemaHall (SeatingPlan), Cinemas, Films + Screenings)
         List<Seat> seatsCinemaHallBern1 = List.of(
                 new Seat('A', 1, SeatStatus.FREE),
@@ -55,16 +53,16 @@ public class OmniCinemaApp extends Application {
         Film scifiFilm = new Film("SciFi Film", Language.IT, List.of(Genre.SCIFI), AgeRestriction.SIXTEEN, "Ein spannender Scifilm", 180, "alien.jpg");
 
         List<Screening> screeningsBern = List.of(
-                new Screening(cinemaHallBern, actionFilm, LocalDate.of(2025,5, 3), LocalTime.of(18, 0), LocalTime.of(20, 0)),
-                new Screening(cinemaHallBern, dramaFilm, LocalDate.of(2025,5, 2), LocalTime.of(18, 0), LocalTime.of(20, 0)),
-                new Screening(cinemaHallBern, comedyFilm, LocalDate.of(2025,5, 5), LocalTime.of(18, 0), LocalTime.of(20, 0)),
-                new Screening(cinemaHallBern, dramaAndActionFilm, LocalDate.of(2025,6, 3), LocalTime.of(18, 0), LocalTime.of(20, 0)),
-                new Screening(cinemaHallBern, horrorFilm, LocalDate.of(2025,5, 4), LocalTime.of(18, 0), LocalTime.of(20, 0))
+                new Screening(cinemaHallBern, actionFilm, LocalDate.of(2025, 5, 3), LocalTime.of(18, 0), LocalTime.of(20, 0)),
+                new Screening(cinemaHallBern, dramaFilm, LocalDate.of(2025, 5, 2), LocalTime.of(18, 0), LocalTime.of(20, 0)),
+                new Screening(cinemaHallBern, comedyFilm, LocalDate.of(2025, 5, 5), LocalTime.of(18, 0), LocalTime.of(20, 0)),
+                new Screening(cinemaHallBern, dramaAndActionFilm, LocalDate.of(2025, 6, 3), LocalTime.of(18, 0), LocalTime.of(20, 0)),
+                new Screening(cinemaHallBern, horrorFilm, LocalDate.of(2025, 5, 4), LocalTime.of(18, 0), LocalTime.of(20, 0))
         );
 
         List<Screening> screeningsZurich = List.of(
-                new Screening(cinemaHallZurich, scifiFilm, LocalDate.of(2025,6, 3), LocalTime.of(15, 0), LocalTime.of(18, 0)),
-                new Screening(cinemaHallZurich, dramaFilm, LocalDate.of(2025,5, 4), LocalTime.of(18, 0), LocalTime.of(20, 0))
+                new Screening(cinemaHallZurich, scifiFilm, LocalDate.of(2025, 6, 3), LocalTime.of(15, 0), LocalTime.of(18, 0)),
+                new Screening(cinemaHallZurich, dramaFilm, LocalDate.of(2025, 5, 4), LocalTime.of(18, 0), LocalTime.of(20, 0))
         );
 
         // Add screenings to the hall
@@ -74,16 +72,22 @@ public class OmniCinemaApp extends Application {
         // Add all cinemas to a list
         List<Cinema> cinemas = List.of(cinemaBern, cinemaZurich);
 
-        // Init controller and observer pattern
+        // Initialize NavigationManager
+
+        // Load Landing Page GUI
+        FXMLLoader landingPageLoader = new FXMLLoader(Thread.currentThread().getContextClassLoader().getResource("LandingPageGUI.fxml"));
+        Scene landingPageScene = new Scene(landingPageLoader.load(), 1100, 750);
+        LandingPageGUI landingPageGUI = landingPageLoader.getController();
+        NavigationManager nav = new NavigationManager(stage, cinemas, landingPageScene, landingPageGUI);
+        landingPageGUI.setNavigationManager(nav);
+        FilmDetailsGUI filmDetailsGUI = new FilmDetailsGUI(actionFilm);
+        FilmDetailsController filmDetailsController = new FilmDetailsController(actionFilm, nav);
+        Scene filmScene = filmDetailsController.showFilmDetails(cinemas);
+
         new LandingPageController(cinemas, landingPageGUI);
 
-        // Add films to the GUI
-        List<Film> allFilms = List.of(actionFilm, comedyFilm, dramaFilm, dramaAndActionFilm, horrorFilm, scifiFilm);
-        allFilms.forEach(landingPageGUI::addFilm);
-
-        // Setup Stage
+        stage.setScene(landingPageScene);
         stage.setTitle("OmniCinema");
-        stage.setScene(scene);
         stage.show();
     }
 
