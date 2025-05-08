@@ -12,6 +12,13 @@ public class SeatObserver implements Observer<List<Seat>> {
         this.view = view;
     }
 
+    /**
+     * This method is called when the observable notifies its observers of a change.
+     * It updates the view with the new list of available seats.
+     *
+     * @param oldSeats the previous list of seats
+     * @param newSeats the updated list of seats
+     */
     @Override
     public void update(List<Seat> oldSeats, List<Seat> newSeats) {
         view.updateAvailableSeats(newSeats);

@@ -81,6 +81,7 @@ public class NavigationManager {
         view.setNavigationManager(this);
         view.setScreening(screening);
         BookingController controller = new BookingController(view, screening);
+        controller.setupView();
         primaryStage.setScene(bookingScene);
         primaryStage.show();
     }
