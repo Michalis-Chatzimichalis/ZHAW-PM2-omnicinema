@@ -71,7 +71,7 @@ public class BookingViewGUI {
         }
     }
 
-    public void drawSeats(List<Seat> seats) {
+    /*public void drawSeats(List<Seat> seats) {
         seatGrid.getChildren().clear();
         seatButtonMap.clear();
 
@@ -91,6 +91,69 @@ public class BookingViewGUI {
         }
 
         updateSelectedLabel(0); // Always start at 0
+    }*/
+
+    /**
+     * Draws the seats in the grid pane.
+     * Seats are grouped by row and sorted by seat number within each row.
+     * The layout is centered based on the maximum number of seats in any row.
+     *
+     * @param seats List of Seat objects to be displayed
+     */
+    public void drawSeats(List<Seat> seats) {
+        seatGrid.getChildren().clear();
+        seatButtonMap.clear();
+
+        Map<Character, List<Seat>> seatsByRow = new TreeMap<>();
+        for (Seat seat : seats) {
+            seatsByRow.computeIfAbsent(seat.getRow(), k -> new ArrayList<>()).add(seat);
+        }
+
+        // Determine max seats in any row (for centering)
+        int maxSeatsInRow = seatsByRow.values().stream()
+                .mapToInt(List::size)
+                .max()
+                .orElse(0);
+
+        int rowIndex = 0;
+        for (Map.Entry<Character, List<Seat>> entry : seatsByRow.entrySet()) {
+            List<Seat> rowSeats = entry.getValue();
+            rowSeats.sort(Comparator.comparingInt(Seat::getSeatNumber));
+
+            // Add row label
+            seatGrid.add(createRowLabel(entry.getKey()), 0, rowIndex);
+
+            int offset = (maxSeatsInRow - rowSeats.size()) / 2;
+
+            for (int i = 0; i < rowSeats.size(); i++) {
+                Seat seat = rowSeats.get(i);
+                Button seatButton = createSeatButton(seat);
+                seatGrid.add(seatButton, i + offset + 1, rowIndex);
+                seatButtonMap.put(seatButton, seat);
+            }
+
+            rowIndex++;
+        }
+
+        updateSelectedLabel(0);
+    }
+
+    private Label createRowLabel(char rowChar) {
+        Label label = new Label(String.valueOf(rowChar));
+        label.setStyle("-fx-font-weight: bold;");
+        return label;
+    }
+
+    private Button createSeatButton(Seat seat) {
+        Button btn = new Button();
+        btn.setPrefSize(30, 30);
+        if (seat.isAvailable()) {
+            btn.setStyle("-fx-background-color: #8BC34A;");
+        } else {
+            btn.setStyle("-fx-background-color: #BDBDBD;");
+            btn.setDisable(true);
+        }
+        return btn;
     }
 
     public void bookSeats() {
@@ -117,16 +180,14 @@ public class BookingViewGUI {
     public void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Booking Error");
-        alert.setHeaderText("Could not complete booking");
-        alert.setContentText(message);
+        alert.setHeaderText(message);
         alert.showAndWait();
     }
 
     public void showSuccess(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Booking Successful");
-        alert.setHeaderText("Seats Booked");
-        alert.setContentText(message);
+        alert.setHeaderText(message);
         alert.showAndWait();
     }
 

@@ -133,6 +133,101 @@
               "endTime": "19:00"
             }
           ]
+        },
+        {
+          "id": 2,
+          "capacity": 20,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "18:00",
+              "endTime": "19:40"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:30",
+              "endTime": "20:50"
+            }
+          ]
         }
       ]
     },

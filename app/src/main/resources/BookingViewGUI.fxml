@@ -8,19 +8,27 @@
             fx:controller="ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI">
 
     <top>
-        <Label text="Screen" BorderPane.alignment="CENTER">
-            <BorderPane.margin>
-                <Insets top="10" bottom="10"/>
-            </BorderPane.margin>
-        </Label>
+        <VBox alignment="CENTER" spacing="5" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER">
+                <Region prefWidth="350" prefHeight="15"
+                        style="-fx-background-color: linear-gradient(to bottom, #ccc, #999);
+                           -fx-background-radius: 15 15 0 0;" />
+            </HBox>
+            <Label text="Screen" style="-fx-font-weight: bold;"/>
+        </VBox>
     </top>
 
     <center>
-        <GridPane fx:id="seatGrid" hgap="5" vgap="5" BorderPane.alignment="CENTER">
-            <padding>
-                <Insets top="20" bottom="20" left="20" right="20"/>
-            </padding>
-        </GridPane>
+        <!-- Center the grid pane itself -->
+        <StackPane BorderPane.alignment="CENTER">
+            <GridPane fx:id="seatGrid"
+                      alignment="CENTER"
+                      hgap="5" vgap="5">
+                <padding>
+                    <Insets top="20" bottom="20" left="20" right="20"/>
+                </padding>
+            </GridPane>
+        </StackPane>
     </center>
 
     <bottom>
@@ -48,7 +56,6 @@
                 <Button fx:id="backButton" text="Back"/>
                 <Button fx:id="homeButton" text="Home"/>
             </HBox>
-
         </VBox>
     </bottom>
 </BorderPane>

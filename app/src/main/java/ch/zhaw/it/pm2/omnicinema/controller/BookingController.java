@@ -6,7 +6,6 @@ import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
 import ch.zhaw.it.pm2.omnicinema.observer.SeatObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.SeatObserver;
 
-import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
 import java.util.ArrayList;
@@ -23,16 +22,18 @@ public class BookingController {
     public BookingController(BookingViewGUI view, Screening screening) {
         this.view = view;
         this.screening = screening;
+        seatObservable.addObserver(new SeatObserver(view));  // Registering SeatObserver to listen for seat changes
     }
 
     public void setupView() {
         view.drawSeats(screening.getCinemaHall().getSeats());
 
+        // Set up seat button listeners and the book seats button
         for (Map.Entry<Button, Seat> entry : view.getSeatButtonMap().entrySet()) {
             Button btn = entry.getKey();
             Seat seat = entry.getValue();
 
-            btn.setOnAction(e -> selectSeats(seat)); // Connect to controller logic
+            btn.setOnAction(e -> selectSeats(seat));
         }
 
         view.getBookSeatsButton().setOnAction(e -> bookSeats());
@@ -44,24 +45,24 @@ public class BookingController {
      * @param seat the seat to be toggled
      */
     public boolean selectSeats(Seat seat) {
+        boolean seatAdded = false;
+
         if (selectedSeats.contains(seat)) {
             selectedSeats.remove(seat);
-            Button seatButton = view.getSeatButton(seat);
-            if (seatButton != null) {
-                view.updateSeatButtonStyle(seatButton, seat, false);
-            }
-            view.updateSelectedLabel(selectedSeats.size());
-            return true;
+            seatAdded = false;
         } else if (seat.isAvailable()) {
             selectedSeats.add(seat);
-            Button seatButton = view.getSeatButton(seat);
-            if (seatButton != null) {
-                view.updateSeatButtonStyle(seatButton, seat, true);
-            }
-            view.updateSelectedLabel(selectedSeats.size());
-            return true;
+            seatAdded = true;
         }
-        return false;
+
+        updateSeatButtonStyle(seat, seatAdded);
+        view.updateSelectedLabel(selectedSeats.size());
+
+        // Enable or disable the bookSeatsButton based on selected seats
+        view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
+
+        System.out.println("Currently selected seats: " + formatSeatList(selectedSeats));
+        return seatAdded;
     }
 
     /**
@@ -70,7 +71,10 @@ public class BookingController {
      */
     public boolean bookSeats() {
         boolean success = false;
+        List<Seat> oldSeats = screening.getCinemaHall().getSeats();
+
         if (screening.bookSeats(selectedSeats)) {
+            System.out.println("Booked seats: " + formatSeatList(selectedSeats)); // <-- add this
             view.bookSeats();
             selectedSeats.clear();
             view.updateSelectedLabel(0);
@@ -79,20 +83,13 @@ public class BookingController {
         } else {
             view.showError("Booking failed. Please try again ❌");
         }
-        refreshSeatsView();
+
+        List<Seat> newSeats = screening.getCinemaHall().getSeats();
+        seatObservable.notifyObservers(oldSeats, newSeats);
+
+        setupView();
+
         return success;
-    }
-
-    /**
-     * Refreshes the seat view by re-fetching the available seats.
-     */
-    private void refreshSeatsView() {
-        view.drawSeats(screening.getCinemaHall().getSeats());
-    }
-
-    // Update the available seats in the view (this is called by observers)
-    public void updateAvailableSeats(List<Seat> newSeats) {
-        view.updateAvailableSeats(newSeats);
     }
 
     // Attach the SeatObserver to the SeatObservable to listen for seat updates
@@ -103,5 +100,24 @@ public class BookingController {
     // Detach the observer (in case of cleanup)
     public void detachSeatObserver(SeatObserver seatObserver) {
         seatObservable.removeObserver(seatObserver);
+    }
+
+    /**
+     * Updates the seat button style based on whether the seat is selected or not.
+     * @param seat the seat being updated
+     * @param isSelected whether the seat is selected
+     */
+    private void updateSeatButtonStyle(Seat seat, boolean isSelected) {
+        Button seatButton = view.getSeatButton(seat);
+        if (seatButton != null) {
+            view.updateSeatButtonStyle(seatButton, seat, isSelected);
+        }
+    }
+
+    private String formatSeatList(List<Seat> seats) {
+        return seats.stream()
+                .map(seat -> "" + seat.getRow() + seat.getSeatNumber())
+                .reduce((s1, s2) -> s1 + ", " + s2)
+                .orElse("None");
     }
 }
