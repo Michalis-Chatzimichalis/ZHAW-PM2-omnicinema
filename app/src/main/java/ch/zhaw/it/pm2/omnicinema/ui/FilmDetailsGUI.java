@@ -164,10 +164,10 @@ public class FilmDetailsGUI {
 
     private TitledPane createCinemaPane(Cinema cinema, String location) {
         List<Screening> screenings = cinema.findScreeningsByFilm(film).stream()
+                .filter(s -> s.getNrOfAvailableSeats() > 0)
                 .sorted(Comparator.comparing(Screening::getScreeningDate)
                         .thenComparing(Screening::getScreeningTime))
                 .collect(Collectors.toList());
-
         VBox contentBox = new VBox(10);
         contentBox.setMaxWidth(Double.MAX_VALUE);
 
@@ -202,14 +202,17 @@ public class FilmDetailsGUI {
         );
 
         Button bookNow = new Button("Book Now");
-        bookNow.setOnAction(e -> {
-            try {
-                navManager.navigateTo(NavigationManager.NavigationTarget.BOOKING, screening);
-            } catch (IOException ex) {
-                throw new RuntimeException(ex);
-            }
-        });
-
+        if (screening.getNrOfAvailableSeats() == 0) {
+            bookNow.setDisable(true);
+        } else {
+            bookNow.setOnAction(e -> {
+                try {
+                    navManager.navigateTo(NavigationManager.NavigationTarget.BOOKING, screening);
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+            });
+        }
         screeningEntry.getChildren().add(bookNow);
         return screeningEntry;
     }
