@@ -149,7 +149,6 @@ public class LandingPageGUI {
         filmBox.getChildren().addAll(imageView, filmDetails);
 
         filmBox.setOnMouseClicked(event -> {
-            System.out.println("Film clicked: " + film.title());
             try {
                 navManager.navigateToFilmDetails(film);
             } catch (IOException e) {

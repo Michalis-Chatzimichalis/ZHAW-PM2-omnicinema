@@ -209,7 +209,7 @@ public class FilmDetailsGUI {
                 try {
                     navManager.navigateTo(NavigationManager.NavigationTarget.BOOKING, screening);
                 } catch (IOException ex) {
-                    throw new RuntimeException(ex);
+                    ex.printStackTrace();
                 }
             });
         }
