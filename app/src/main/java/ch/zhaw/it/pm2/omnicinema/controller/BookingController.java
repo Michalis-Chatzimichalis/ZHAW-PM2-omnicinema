@@ -42,54 +42,37 @@ public class BookingController {
     /**
      * This method handles the seat toggle action.
      * It updates the selected seats list and the UI accordingly.
+     *
      * @param seat the seat to be toggled
      */
-    public boolean selectSeats(Seat seat) {
-        boolean seatAdded = false;
-
+    public void selectSeats(Seat seat) {
         if (selectedSeats.contains(seat)) {
             selectedSeats.remove(seat);
-            seatAdded = false;
+            updateSeatButtonStyle(seat, false);
+            view.updateSelectedLabel(selectedSeats.size());
+            view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
         } else if (seat.isAvailable()) {
             selectedSeats.add(seat);
-            seatAdded = true;
+            updateSeatButtonStyle(seat, true);
+            view.updateSelectedLabel(selectedSeats.size());
+            view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
         }
-
-        updateSeatButtonStyle(seat, seatAdded);
-        view.updateSelectedLabel(selectedSeats.size());
-
-        // Enable or disable the bookSeatsButton based on selected seats
-        view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
-
-        System.out.println("Currently selected seats: " + formatSeatList(selectedSeats));
-        return seatAdded;
     }
 
     /**
      * This method attempts to book the selected seats.
      * If successful, it clears the selected seats and updates the UI.
      */
-    public boolean bookSeats() {
-        boolean success = false;
-        List<Seat> oldSeats = screening.getCinemaHall().getSeats();
-
+    public void bookSeats() {
         if (screening.bookSeats(selectedSeats)) {
-            System.out.println("Booked seats: " + formatSeatList(selectedSeats)); // <-- add this
             view.bookSeats();
             selectedSeats.clear();
             view.updateSelectedLabel(0);
             view.showSuccess("Seats booked successfully ✅");
-            success = true;
+            setupView();
         } else {
             view.showError("Booking failed. Please try again ❌");
         }
-
-        List<Seat> newSeats = screening.getCinemaHall().getSeats();
-        seatObservable.notifyObservers(oldSeats, newSeats);
-
-        setupView();
-
-        return success;
     }
 
     // Attach the SeatObserver to the SeatObservable to listen for seat updates

@@ -136,6 +136,7 @@ public class BookingViewGUI {
         }
 
         updateSelectedLabel(0);
+        bookSeatsButton.setDisable(true);
     }
 
     private Label createRowLabel(char rowChar) {
