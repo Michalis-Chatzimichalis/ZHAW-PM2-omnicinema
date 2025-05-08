@@ -25,17 +25,17 @@ public class BookingController {
         seatObservable.addObserver(new SeatObserver(view));  // Registering SeatObserver to listen for seat changes
     }
 
+    /**
+     * This method sets up the view by drawing the seats and adding action listeners to the buttons.
+     */
     public void setupView() {
         view.drawSeats(screening.getCinemaHall().getSeats());
-
-        // Set up seat button listeners and the book seats button
         for (Map.Entry<Button, Seat> entry : view.getSeatButtonMap().entrySet()) {
             Button btn = entry.getKey();
             Seat seat = entry.getValue();
 
             btn.setOnAction(e -> selectSeats(seat));
         }
-
         view.getBookSeatsButton().setOnAction(e -> bookSeats());
     }
 
@@ -53,6 +53,7 @@ public class BookingController {
             view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
         } else if (seat.isAvailable()) {
             selectedSeats.add(seat);
+            System.out.println("Selected seats: " + formatSeatList(selectedSeats));
             updateSeatButtonStyle(seat, true);
             view.updateSelectedLabel(selectedSeats.size());
             view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
@@ -66,6 +67,7 @@ public class BookingController {
     public void bookSeats() {
         if (screening.bookSeats(selectedSeats)) {
             view.bookSeats();
+            System.out.println("Booked seats: " + formatSeatList(selectedSeats) + " for screening: " + screening.getFilm().title() + "\nThank you for your booking!");
             selectedSeats.clear();
             view.updateSelectedLabel(0);
             view.showSuccess("Seats booked successfully ✅");
@@ -73,16 +75,6 @@ public class BookingController {
         } else {
             view.showError("Booking failed. Please try again ❌");
         }
-    }
-
-    // Attach the SeatObserver to the SeatObservable to listen for seat updates
-    public void attachSeatObserver(SeatObserver seatObserver) {
-        seatObservable.addObserver(seatObserver);
-    }
-
-    // Detach the observer (in case of cleanup)
-    public void detachSeatObserver(SeatObserver seatObserver) {
-        seatObservable.removeObserver(seatObserver);
     }
 
     /**

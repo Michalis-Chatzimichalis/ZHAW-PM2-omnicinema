@@ -25,11 +25,13 @@ public class BookingViewGUI {
     private Button homeButton;
 
     private final Map<Button, Seat> seatButtonMap = new HashMap<>();
-    private final List<Seat> selectedSeats = new ArrayList<>();
-
     private NavigationManager navManager;
     private Screening currentScreening;
 
+    /**
+     * Initializes the BookingViewGUI.
+     * This method sets up the action listeners for the buttons.
+     */
     public void initialize() {
         backButton.setOnAction(e -> {
             if (navManager != null && currentScreening != null) {
@@ -48,10 +50,22 @@ public class BookingViewGUI {
         });
     }
 
+    /**
+     * Sets the NavigationManager for this view.
+     * This method is called to enable navigation from this view.
+     *
+     * @param navManager The NavigationManager instance to be set
+     */
     public void setNavigationManager(NavigationManager navManager) {
         this.navManager = navManager;
     }
 
+    /**
+     * Sets the current screening and draws the seats for that screening.
+     * This method is called when a new screening is selected.
+     *
+     * @param screening The Screening object containing the seat information
+     */
     public void setScreening(Screening screening) {
         this.currentScreening = screening;
         if (screening != null && screening.getCinemaHall() != null) {
@@ -59,10 +73,24 @@ public class BookingViewGUI {
         }
     }
 
+    /**
+     * Updates the label displaying the number of selected seats.
+     * This method is called whenever the selection changes.
+     *
+     * @param selectedSeatsCount The number of currently selected seats
+     */
     public void updateSelectedLabel(int selectedSeatsCount) {
         selectedCountLabel.setText("Selected Seats: " + selectedSeatsCount);
     }
 
+    /**
+     * Updates the style of the seat button based on its selection state.
+     * This method is called when a seat is selected or deselected.
+     *
+     * @param btn The button representing the seat
+     * @param seat The Seat object associated with the button
+     * @param isSelected True if the seat is selected, false otherwise
+     */
     public void updateSeatButtonStyle(Button btn, Seat seat, boolean isSelected) {
         if (isSelected) {
             btn.setStyle("-fx-background-color: #2196F3;");
@@ -70,28 +98,6 @@ public class BookingViewGUI {
             btn.setStyle("-fx-background-color: #8BC34A;");
         }
     }
-
-    /*public void drawSeats(List<Seat> seats) {
-        seatGrid.getChildren().clear();
-        seatButtonMap.clear();
-
-        for (Seat seat : seats) {
-            Button btn = new Button();
-            btn.setPrefSize(30, 30);
-
-            if (seat.isAvailable()) {
-                btn.setStyle("-fx-background-color: #8BC34A;");
-            } else {
-                btn.setStyle("-fx-background-color: #BDBDBD;");
-                btn.setDisable(true);
-            }
-
-            seatGrid.add(btn, seat.getSeatNumber() - 1, seat.getRow() - 'A');
-            seatButtonMap.put(btn, seat);
-        }
-
-        updateSelectedLabel(0); // Always start at 0
-    }*/
 
     /**
      * Draws the seats in the grid pane.
@@ -109,7 +115,6 @@ public class BookingViewGUI {
             seatsByRow.computeIfAbsent(seat.getRow(), k -> new ArrayList<>()).add(seat);
         }
 
-        // Determine max seats in any row (for centering)
         int maxSeatsInRow = seatsByRow.values().stream()
                 .mapToInt(List::size)
                 .max()
@@ -120,7 +125,6 @@ public class BookingViewGUI {
             List<Seat> rowSeats = entry.getValue();
             rowSeats.sort(Comparator.comparingInt(Seat::getSeatNumber));
 
-            // Add row label
             seatGrid.add(createRowLabel(entry.getKey()), 0, rowIndex);
 
             int offset = (maxSeatsInRow - rowSeats.size()) / 2;
@@ -157,6 +161,10 @@ public class BookingViewGUI {
         return btn;
     }
 
+    /**
+     * Sets up the action for the seat buttons.
+     * When a seat button is clicked, it toggles the selection state of the seat.
+     */
     public void bookSeats() {
         bookSeatsButton.setDisable(true);
         drawSeats(Collections.emptyList());
@@ -166,6 +174,12 @@ public class BookingViewGUI {
         return bookSeatsButton;
     }
 
+    /**
+     * Returns the button associated with a given seat.
+     *
+     * @param seat The Seat object for which to find the button
+     * @return Button associated with the seat, or null if not found
+     */
     public Button getSeatButton(Seat seat) {
         return seatButtonMap.entrySet().stream()
                 .filter(entry -> entry.getValue().equals(seat))
@@ -174,10 +188,20 @@ public class BookingViewGUI {
                 .orElse(null);
     }
 
+    /**
+     * Returns the map of seat buttons to their corresponding Seat objects.
+     *
+     * @return Map of Button to Seat
+     */
     public Map<Button, Seat> getSeatButtonMap() {
         return seatButtonMap;
     }
 
+    /**
+     * Displays an error message to the user.
+     *
+     * @param message The message to be displayed
+     */
     public void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Booking Error");
@@ -185,6 +209,11 @@ public class BookingViewGUI {
         alert.showAndWait();
     }
 
+    /**
+     * Displays a success message to the user.
+     *
+     * @param message The message to be displayed
+     */
     public void showSuccess(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Booking Successful");
@@ -192,6 +221,10 @@ public class BookingViewGUI {
         alert.showAndWait();
     }
 
+    /**
+     * * Updates the available seats in the view. Is updated by the observer.
+     * @param newSeats
+     */
     public void updateAvailableSeats(List<Seat> newSeats) {
         drawSeats(newSeats);
     }
