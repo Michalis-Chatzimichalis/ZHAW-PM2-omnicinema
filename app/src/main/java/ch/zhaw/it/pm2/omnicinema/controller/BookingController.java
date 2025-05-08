@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class BookingController {
 
@@ -22,6 +23,19 @@ public class BookingController {
     public BookingController(BookingViewGUI view, Screening screening) {
         this.view = view;
         this.screening = screening;
+    }
+
+    public void setupView() {
+        view.drawSeats(screening.getCinemaHall().getSeats());
+
+        for (Map.Entry<Button, Seat> entry : view.getSeatButtonMap().entrySet()) {
+            Button btn = entry.getKey();
+            Seat seat = entry.getValue();
+
+            btn.setOnAction(e -> selectSeats(seat)); // Connect to controller logic
+        }
+
+        view.getBookSeatsButton().setOnAction(e -> bookSeats());
     }
 
     /**
@@ -55,16 +69,25 @@ public class BookingController {
      * If successful, it clears the selected seats and updates the UI.
      */
     public boolean bookSeats() {
+        boolean success = false;
         if (screening.bookSeats(selectedSeats)) {
             view.bookSeats();
             selectedSeats.clear();
             view.updateSelectedLabel(0);
             view.showSuccess("Seats booked successfully ✅");
-            return true;
+            success = true;
         } else {
             view.showError("Booking failed. Please try again ❌");
-            return false;
         }
+        refreshSeatsView();
+        return success;
+    }
+
+    /**
+     * Refreshes the seat view by re-fetching the available seats.
+     */
+    private void refreshSeatsView() {
+        view.drawSeats(screening.getCinemaHall().getSeats());
     }
 
     // Update the available seats in the view (this is called by observers)

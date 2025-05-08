@@ -54,6 +54,9 @@ public class BookingViewGUI {
 
     public void setScreening(Screening screening) {
         this.currentScreening = screening;
+        if (screening != null && screening.getCinemaHall() != null) {
+            drawSeats(screening.getCinemaHall().getSeats());
+        }
     }
 
     public void updateSelectedLabel(int selectedSeatsCount) {
@@ -78,7 +81,6 @@ public class BookingViewGUI {
 
             if (seat.isAvailable()) {
                 btn.setStyle("-fx-background-color: #8BC34A;");
-                btn.setOnAction(e -> handleSeatClick(seat));
             } else {
                 btn.setStyle("-fx-background-color: #BDBDBD;");
                 btn.setDisable(true);
@@ -87,16 +89,17 @@ public class BookingViewGUI {
             seatGrid.add(btn, seat.getSeatNumber() - 1, seat.getRow() - 'A');
             seatButtonMap.put(btn, seat);
         }
-        updateSelectedLabel(selectedSeats.size());
-    }
 
-    private void handleSeatClick(Seat seat) {
-        // Placeholder for your controller logic.
+        updateSelectedLabel(0); // Always start at 0
     }
 
     public void bookSeats() {
         bookSeatsButton.setDisable(true);
         drawSeats(Collections.emptyList());
+    }
+
+    public Button getBookSeatsButton() {
+        return bookSeatsButton;
     }
 
     public Button getSeatButton(Seat seat) {
@@ -105,6 +108,10 @@ public class BookingViewGUI {
                 .map(Map.Entry::getKey)
                 .findFirst()
                 .orElse(null);
+    }
+
+    public Map<Button, Seat> getSeatButtonMap() {
+        return seatButtonMap;
     }
 
     public void showError(String message) {
