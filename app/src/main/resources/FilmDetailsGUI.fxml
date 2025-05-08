@@ -11,7 +11,7 @@
 
     <!-- Center: Poster and Film Details -->
     <center>
-        <VBox fx:id="contentBox" spacing="20" padding="10">
+        <HBox fx:id="contentBox" spacing="20" padding="10">
             <ImageView fitHeight="300" preserveRatio="true" />
             <VBox spacing="10" padding="10">
                 <Label text="Film Title" style="-fx-font-size: 24px; -fx-text-fill: #333; -fx-font-weight: bold;" />
@@ -21,7 +21,7 @@
                 <TextFlow><!-- Duration --></TextFlow>
                 <TextFlow><!-- Description --></TextFlow>
             </VBox>
-        </VBox>
+        </HBox>
     </center>
 
     <!-- Right: Accordion for Locations and Screenings -->

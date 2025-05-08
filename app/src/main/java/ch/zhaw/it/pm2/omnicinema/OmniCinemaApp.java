@@ -21,10 +21,12 @@ public class OmniCinemaApp extends Application {
         } catch (Exception e) {
             throw new RuntimeException("Failed to load sample data", e);
         }
+        System.out.println("Loaded " + cinemas.size() + " cinemas");
 
-        FXMLLoader landingPageLoader = new FXMLLoader(getClass().getClassLoader().getResource("LandingPageGUI.fxml"));
-        Scene landingPageScene = new Scene(landingPageLoader.load(), 1100, 750);
-        LandingPageGUI landingPageGUI = landingPageLoader.getController();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/LandingPageGUI.fxml"));
+        Scene landingPageScene = new Scene(loader.load(), 1100, 750);
+        LandingPageGUI landingPageGUI = loader.getController();
+        new LandingPageController(cinemas, landingPageGUI);
         NavigationManager nav = new NavigationManager(stage, cinemas, landingPageScene, landingPageGUI);
         landingPageGUI.setNavigationManager(nav);
         stage.setScene(landingPageScene);

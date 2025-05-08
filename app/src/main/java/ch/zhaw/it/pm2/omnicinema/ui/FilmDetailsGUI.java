@@ -12,8 +12,6 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
-import java.awt.event.MouseEvent;
-import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -42,15 +40,23 @@ public class FilmDetailsGUI {
         BorderPane root = new BorderPane();
         ImageView imageView = createPosterImageView();
         VBox detailsBox = createFilmDetailsBox();
-        contentBox = new HBox(20, imageView, detailsBox);
+        contentBox = new HBox(0, imageView, detailsBox);
         contentBox.setPadding(new Insets(10));
 
         bottomBar = createBottomBar();
         accordion = createScreeningsAccordion(allCinemas);
+        ScrollPane scrollPane = new ScrollPane(accordion);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+        scrollPane.setPannable(true);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setStyle("-fx-padding: 0; -fx-background-insets: 0; -fx-border-insets: 0; -fx-background-color: transparent; -fx-border-color: transparent;");
 
+        accordion.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
         root.setCenter(contentBox);
         root.setBottom(bottomBar);
-        root.setRight(accordion);
+        root.setRight(scrollPane);
 
         return new Scene(root, 800, 400);
     }
@@ -83,19 +89,20 @@ public class FilmDetailsGUI {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         HBox bar = new HBox(10, spacer, homeButton);
         bar.setPadding(new Insets(10));
-        homeButton.setOnAction(e -> {
-            navManager.navigateToLandingPage();
-        });
+        homeButton.setOnAction(e -> navManager.navigateToLandingPage());
         return bar;
     }
 
     private Accordion createScreeningsAccordion(List<Cinema> allCinemas) {
         Accordion rootAccordion = new Accordion();
-        rootAccordion.setStyle("-fx-padding: 10 0 0 20; -fx-min-width: 200px");
+        rootAccordion.setStyle("-fx-padding: 10 0 0 20;");
+        rootAccordion.setPrefWidth(200);
 
         Map<String, List<Cinema>> cinemasByLocation = groupCinemasByLocation(allCinemas);
 
-        for (Map.Entry<String, List<Cinema>> entry : cinemasByLocation.entrySet()) {
+        for (Map.Entry<String, List<Cinema>> entry : cinemasByLocation.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .collect(Collectors.toList())) {
             TitledPane locationPane = createLocationPane(entry.getKey(), entry.getValue());
             if (locationPane != null) {
                 rootAccordion.getPanes().add(locationPane);
@@ -117,8 +124,10 @@ public class FilmDetailsGUI {
         Accordion locationAccordion = new Accordion();
         locationAccordion.setStyle("-fx-padding: 0 0 0 20");
 
-        for (Cinema cinema : cinemasAtLocation) {
-            TitledPane cinemaPane = createCinemaPane(cinema);
+        for (Cinema cinema : cinemasAtLocation.stream()
+                .sorted(Comparator.comparing(Cinema::getName))
+                .collect(Collectors.toList())) {
+            TitledPane cinemaPane = createCinemaPane(cinema, location);
             if (cinemaPane != null) {
                 locationAccordion.getPanes().add(cinemaPane);
             }
@@ -128,29 +137,25 @@ public class FilmDetailsGUI {
         return new TitledPane(location, locationAccordion);
     }
 
-    private TitledPane createCinemaPane(Cinema cinema) {
-        List<Screening> screenings = cinema.findScreeningsByFilm(film);
+    private TitledPane createCinemaPane(Cinema cinema, String location) {
+        List<Screening> screenings = cinema.findScreeningsByFilm(film).stream()
+                .sorted(Comparator.comparing(Screening::getScreeningDate)
+                        .thenComparing(Screening::getScreeningTime))
+                .collect(Collectors.toList());
+
         if (screenings.isEmpty()) return null;
 
         VBox screeningsBox = new VBox(10);
         for (Screening screening : screenings) {
-            VBox screeningEntry = createScreeningBox(screening);
-
-            screeningEntry.setOnMouseClicked(event -> {
-                System.out.println("Clicked on screening at " +
-                        cinema.getName() + " at " +
-                        screening.getScreeningDate() + " " +
-                        screening.getScreeningTime());
-            });
-
+            VBox screeningEntry = createScreeningBox(screening, location);
+            screeningsBox.setMaxWidth(Double.MAX_VALUE);
             screeningsBox.getChildren().add(screeningEntry);
         }
 
         return new TitledPane(cinema.getName(), screeningsBox);
     }
 
-
-    private VBox createScreeningBox(Screening screening) {
+    private VBox createScreeningBox(Screening screening, String location) {
         VBox screeningEntry = new VBox(5);
         screeningEntry.setStyle(SCREENING_STYLE);
 
@@ -161,9 +166,16 @@ public class FilmDetailsGUI {
                 createBoldLabel("Available seats: ", String.valueOf(screening.getNrOfAvailableSeats()))
         );
 
+        Button bookNow = new Button("Book Now");
+        bookNow.setOnAction(e -> {
+            System.out.println("📅 Booked: " + location + " on " +
+                    screening.getScreeningDate() + " at " +
+                    screening.getScreeningTime());
+        });
+
+        screeningEntry.getChildren().add(bookNow);
         return screeningEntry;
     }
-
 
     private TextFlow createBoldLabel(String label, String value) {
         Text boldText = new Text(label);
