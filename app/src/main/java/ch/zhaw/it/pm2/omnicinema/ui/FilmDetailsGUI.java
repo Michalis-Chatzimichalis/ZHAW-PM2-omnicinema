@@ -12,6 +12,7 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
+import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -168,9 +169,11 @@ public class FilmDetailsGUI {
 
         Button bookNow = new Button("Book Now");
         bookNow.setOnAction(e -> {
-            System.out.println("📅 Booked: " + location + " on " +
-                    screening.getScreeningDate() + " at " +
-                    screening.getScreeningTime());
+            try {
+                navManager.navigateTo(NavigationManager.NavigationTarget.BOOKING, screening);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
 
         screeningEntry.getChildren().add(bookNow);

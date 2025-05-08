@@ -5,6 +5,8 @@ import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsController;
 import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
+import ch.zhaw.it.pm2.omnicinema.model.Screening;
+import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
 import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -19,13 +21,11 @@ public class NavigationManager {
     private final Stage primaryStage;
     private final List<Cinema> allCinemas;
     private final Scene landingPageScene;
-    private final LandingPageGUI landingPageGUI;
 
-    public NavigationManager(Stage primaryStage, List<Cinema> allCinemas, Scene landingPageScene, LandingPageGUI landingPageGUI) {
+    public NavigationManager(Stage primaryStage, List<Cinema> allCinemas, Scene landingPageScene) {
         this.primaryStage = primaryStage;
         this.allCinemas = allCinemas;
         this.landingPageScene = landingPageScene;
-        this.landingPageGUI = landingPageGUI;
     }
 
     public void navigateTo(NavigationTarget target, Object param) throws IOException {
@@ -37,7 +37,7 @@ public class NavigationManager {
                 navigateToFilmDetails((Film) param);
                 break;
             case BOOKING:
-                navigateToBooking();
+                navigateToBooking((Screening) param);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown navigation target: " + target);
@@ -58,11 +58,17 @@ public class NavigationManager {
     }
 
 
-    public void navigateToBooking() throws IOException {
-        // to do: implement booking navigation
-        // method to actually show or return a scene is missing
-        System.out.println("Booking navigation not implemented yet.");
+    public void navigateToBooking(Screening screening) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/BookingViewGUI.fxml"));
+        Scene bookingScene = new Scene(loader.load(), 1100, 750);
+        BookingViewGUI view = loader.getController();
+        view.setNavigationManager(this);
+        view.setScreening(screening);
+        BookingController controller = new BookingController(view, screening);
+        primaryStage.setScene(bookingScene);
+        primaryStage.show();
     }
+
 
     public enum NavigationTarget {
         LANDING_PAGE,
