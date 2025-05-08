@@ -222,8 +222,10 @@ public class BookingViewGUI {
     }
 
     /**
-     * * Updates the available seats in the view. Is updated by the observer.
-     * @param newSeats
+     * Updates the available seats in the view.
+     * This method is called from the observer, when the seat availability changes.
+     *
+     * @param newSeats The updated list of available seats
      */
     public void updateAvailableSeats(List<Seat> newSeats) {
         drawSeats(newSeats);

@@ -22,7 +22,7 @@ public class BookingController {
     public BookingController(BookingViewGUI view, Screening screening) {
         this.view = view;
         this.screening = screening;
-        seatObservable.addObserver(new SeatObserver(view));  // Registering SeatObserver to listen for seat changes
+        seatObservable.addObserver(new SeatObserver(view));
     }
 
     /**
