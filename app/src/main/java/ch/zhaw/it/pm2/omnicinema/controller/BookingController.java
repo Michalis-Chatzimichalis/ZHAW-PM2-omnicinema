@@ -1,11 +1,10 @@
 package ch.zhaw.it.pm2.omnicinema.controller;
 
-import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
-import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
+import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import ch.zhaw.it.pm2.omnicinema.observer.SeatObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.SeatObserver;
-
+import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
 import javafx.scene.control.Button;
 
 import java.util.ArrayList;
