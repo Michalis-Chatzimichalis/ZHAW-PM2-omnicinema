@@ -5,13 +5,13 @@ import ch.zhaw.it.pm2.omnicinema.model.*;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.geometry.Pos;
 
 import java.io.IOException;
 import java.net.URL;
@@ -34,8 +34,6 @@ public class LandingPageGUI {
     private Button applyFiltersButton;
     @FXML
     private Button resetButton;
-    @FXML
-    private ComboBox<String> genreComboBox;
     @FXML
     private ComboBox<Language> languageFilter;
     @FXML
@@ -135,56 +133,70 @@ public class LandingPageGUI {
         int row = filmCount / 2;
         int col = filmCount % 2;
 
-        // Create the container for the film
+        HBox filmBox = createFilmBox(film);
+        filmGrid.add(filmBox, col, row);
+        filmCount++;
+    }
+
+    private HBox createFilmBox(Film film) {
         HBox filmBox = new HBox(15);
         filmBox.setAlignment(Pos.CENTER_LEFT);
         filmBox.setStyle("-fx-cursor: hand;");
 
-        Image image = null;
-        try {
-            // Correctly form the resource path
-            String resourcePath = "img/" + film.posterImage();
-            URL url = getClass().getClassLoader().getResource(resourcePath);
-            
-            if(url != null) image = new Image(url.toExternalForm());
-        } catch (Exception e) {
-            System.err.println("Exception while loading image: " + film.posterImage());
-            e.printStackTrace();
+        ImageView imageView = createImageView(film);
+        VBox filmDetails = createFilmDetailsBox(film);
 
-            // Fallback to a placeholder image if the specific image is not found
-            String placeholderPath = "img/movie.jpg";
-            image = new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(placeholderPath)).toExternalForm());
-        }
-        ImageView imageView = new ImageView(image);
-        imageView.setFitHeight(120);
-        imageView.setPreserveRatio(true);
-        imageView.setFitHeight(120);
-        imageView.setPreserveRatio(true);
-
-        VBox filmDetails = new VBox(5);
-        filmDetails.setAlignment(Pos.CENTER_LEFT);
-        Label titleLabel = new Label(film.title());
-        titleLabel.setStyle("-fx-font-weight: bold;");
-        Label durationLabel = new Label(film.duration() + " Min.");
-        Label languageLabel = new Label(film.language().name());
-
-        filmDetails.getChildren().addAll(titleLabel, durationLabel, languageLabel);
         filmBox.getChildren().addAll(imageView, filmDetails);
 
-        // Click Event for the film
         filmBox.setOnMouseClicked(event -> {
             System.out.println("Film clicked: " + film.title());
             try {
-                navManager.navigateToFilmDetails(film); // Modified to accept the clicked film
+                navManager.navigateToFilmDetails(film);
             } catch (IOException e) {
                 e.printStackTrace();
             }
         });
 
-        // Add the container to the GridPane
-        filmGrid.add(filmBox, col, row);
-        filmCount++;
+        return filmBox;
     }
+
+    private ImageView createImageView(Film film) {
+        Image image = null;
+        try {
+            String resourcePath = "img/" + film.posterImage();
+            URL url = getClass().getClassLoader().getResource(resourcePath);
+            if (url != null) {
+                image = new Image(url.toExternalForm());
+            } else {
+                throw new Exception("Poster not found");
+            }
+        } catch (Exception e) {
+            System.err.println("Exception while loading image: " + film.posterImage());
+            e.printStackTrace();
+            String fallbackPath = "img/movie.jpg";
+            image = new Image(Objects.requireNonNull(getClass().getClassLoader().getResource(fallbackPath)).toExternalForm());
+        }
+
+        ImageView imageView = new ImageView(image);
+        imageView.setFitHeight(120);
+        imageView.setPreserveRatio(true);
+        return imageView;
+    }
+
+    private VBox createFilmDetailsBox(Film film) {
+        VBox filmDetails = new VBox(5);
+        filmDetails.setAlignment(Pos.CENTER_LEFT);
+
+        Label titleLabel = new Label(film.title());
+        titleLabel.setStyle("-fx-font-weight: bold;");
+
+        Label durationLabel = new Label(film.duration() + " Min.");
+        Label languageLabel = new Label(film.language().name());
+
+        filmDetails.getChildren().addAll(titleLabel, durationLabel, languageLabel);
+        return filmDetails;
+    }
+
 
     public void showNoResultsFound() {
         filmGrid.getChildren().clear();
@@ -218,18 +230,38 @@ public class LandingPageGUI {
                 .toList();
     }
 
+    /**
+     * Gets the selected language from the filters.
+     *
+     * @return the selected filter values
+     */
     public Language getSelectedLanguage() {
         return languageFilter.getValue();
     }
 
+    /**
+     * Gets the selected location from the filters.
+     *
+     * @return the selected filter values
+     */
     public Location getSelectedLocation() {
         return locationFilter.getValue();
     }
 
+    /**
+     * Gets the selected age restriction from the filters.
+     *
+     * @return the selected filter values
+     */
     public AgeRestriction getSelectedAgeRestriction() {
         return ageRestrictionFilter.getValue();
     }
 
+    /**
+     * Gets the selected date from the filters.
+     *
+     * @return the selected filter values
+     */
     public LocalDate getSelectedDate() {
         return dateFilter.getValue();
     }
@@ -256,6 +288,13 @@ public class LandingPageGUI {
         observable.notifyObservers(oldList, newList);
     }
 
+
+    /**
+     * Sets the NavigationManager for this GUI.
+     * This allows navigation to different views within the application.
+     *
+     * @param navManager the NavigationManager instance
+     */
     public void setNavigationManager(NavigationManager navManager) {
         this.navManager = navManager;
     }

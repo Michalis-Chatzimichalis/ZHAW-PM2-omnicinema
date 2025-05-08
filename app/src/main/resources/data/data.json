@@ -31,12 +31,6 @@
           ],
           "screenings": [
             {
-              "film": "Action Film",
-              "date": "2025-05-10",
-              "time": "18:00",
-              "endTime": "19:40"
-            },
-            {
               "film": "Drama Film",
               "date": "2025-05-12",
               "time": "18:30",
@@ -59,18 +53,6 @@
               "date": "2025-05-15",
               "time": "18:45",
               "endTime": "21:45"
-            },
-            {
-              "film": "Action Film",
-              "date": "2025-05-10",
-              "time": "15:00",
-              "endTime": "16:40"
-            },
-            {
-              "film": "Action Film",
-              "date": "2025-05-11",
-              "time": "15:30",
-              "endTime": "17:10"
             },
             {
               "film": "Drama Film",
@@ -296,8 +278,7 @@
               "status": "FREE"
             }
           ],
-          "screenings": [
-          ]
+          "screenings": []
         }
       ]
     },
@@ -532,13 +513,235 @@
           "screenings": []
         }
       ]
+    },
+    {
+      "name": "Cineplex_BERN",
+      "location": "BERN",
+      "halls": [
+        {
+          "id": 1,
+          "capacity": 500,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cineplex_ZURICH",
+      "location": "ZURICH",
+      "halls": [
+        {
+          "id": 2,
+          "capacity": 400,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        },
+        {
+          "id": 3,
+          "capacity": 300,
+          "seats": [
+            {
+              "row": "C",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 3,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cineplex_BUELACH",
+      "location": "BUELACH",
+      "halls": [
+        {
+          "id": 4,
+          "capacity": 250,
+          "seats": [
+            {
+              "row": "D",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cineplex_WETZIKON",
+      "location": "WETZIKON",
+      "halls": [
+        {
+          "id": 5,
+          "capacity": 200,
+          "seats": [
+            {
+              "row": "E",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        },
+        {
+          "id": 6,
+          "capacity": 150,
+          "seats": [
+            {
+              "row": "G",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cinedome_BERN",
+      "location": "BERN",
+      "halls": [
+        {
+          "id": 1,
+          "capacity": 500,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "18:15",
+              "endTime": "19:55"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "18:00",
+              "endTime": "20:00"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:45",
+              "endTime": "21:05"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "18:15",
+              "endTime": "20:15"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:00",
+              "endTime": "21:00"
+            }
+          ]
+        }
+      ]
     }
   ],
   "films": [
     {
       "title": "Action Film",
       "language": "DE",
-      "genres": ["ACTION"],
+      "genres": [
+        "ACTION"
+      ],
       "ageRestriction": "SIX",
       "description": "Ein spannender Actionfilm",
       "duration": 100,
@@ -547,7 +750,9 @@
     {
       "title": "Comedy Film",
       "language": "EN",
-      "genres": ["COMEDY"],
+      "genres": [
+        "COMEDY"
+      ],
       "ageRestriction": "NONE",
       "description": "Ein spannender Comedyfilm",
       "duration": 120,
@@ -556,7 +761,9 @@
     {
       "title": "Drama Film",
       "language": "FR",
-      "genres": ["DRAMA"],
+      "genres": [
+        "DRAMA"
+      ],
       "ageRestriction": "EIGHTEEN",
       "description": "Ein spannender Dramafilm",
       "duration": 140,
@@ -565,7 +772,10 @@
     {
       "title": "Drama & Action Film",
       "language": "DE",
-      "genres": ["ACTION", "DRAMA"],
+      "genres": [
+        "ACTION",
+        "DRAMA"
+      ],
       "ageRestriction": "TWELVE",
       "description": "Ein spannender Actionfilm",
       "duration": 120,
@@ -574,7 +784,9 @@
     {
       "title": "Horror Film",
       "language": "DE",
-      "genres": ["HORROR"],
+      "genres": [
+        "HORROR"
+      ],
       "ageRestriction": "EIGHTEEN",
       "description": "Ein spannender Horrorfilm",
       "duration": 120,
@@ -583,7 +795,9 @@
     {
       "title": "SciFi Film",
       "language": "IT",
-      "genres": ["SCIFI"],
+      "genres": [
+        "SCIFI"
+      ],
       "ageRestriction": "SIXTEEN",
       "description": "Ein spannender Scifilm",
       "duration": 180,

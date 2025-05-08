@@ -17,6 +17,12 @@ public class FilmDetailsController {
         this.view.setNavigationManager(nav);
     }
 
+    /**
+     * Shows all relevant film details in the GUI
+     * @param allCinemas needs all cinemas as a parameter, because viewFilmDetails needs to iterate through all of them
+     *                   to display screenings
+     * @return Scene of the FIlmDetailsGUI so switching between views is possible/easier.
+     */
     public Scene showFilmDetails(List<Cinema> allCinemas) {
         return view.viewFilmDetails(allCinemas);
     }

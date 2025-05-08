@@ -1,7 +1,9 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
 import ch.zhaw.it.pm2.omnicinema.NavigationManager;
-import ch.zhaw.it.pm2.omnicinema.model.*;
+import ch.zhaw.it.pm2.omnicinema.model.Cinema;
+import ch.zhaw.it.pm2.omnicinema.model.Film;
+import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -37,11 +39,18 @@ public class FilmDetailsGUI {
         this.film = film;
     }
 
+    /**
+     * This method creates the GUI for viewing film details.
+     * It includes the film's poster, details, and screenings in different cinemas.
+     *
+     * @param allCinemas List of all cinemas to display screenings
+     * @return Scene object containing the film details view
+     */
     public Scene viewFilmDetails(List<Cinema> allCinemas) {
         BorderPane root = new BorderPane();
         ImageView imageView = createPosterImageView();
         VBox detailsBox = createFilmDetailsBox();
-        contentBox = new HBox(0, imageView, detailsBox);
+        contentBox = new HBox(10, imageView, detailsBox);
         contentBox.setPadding(new Insets(10));
 
         bottomBar = createBottomBar();
@@ -52,7 +61,7 @@ public class FilmDetailsGUI {
         scrollPane.setPannable(true);
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        scrollPane.setStyle("-fx-padding: 0; -fx-background-insets: 0; -fx-border-insets: 0; -fx-background-color: transparent; -fx-border-color: transparent;");
+        scrollPane.setStyle("-fx-padding: 10; -fx-background-color: transparent; -fx-border-color: transparent;");
 
         accordion.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
         root.setCenter(contentBox);
@@ -79,7 +88,7 @@ public class FilmDetailsGUI {
         TextFlow durationFlow = createBoldLabel("Duration: ", film.duration() + " min");
         TextFlow descFlow = createBoldLabel("Description: ", film.description());
 
-        VBox detailsBox = new VBox( titleLabel, langFlow, genreFlow, ageFlow, durationFlow, descFlow);
+        VBox detailsBox = new VBox(titleLabel, langFlow, genreFlow, ageFlow, durationFlow, descFlow);
         detailsBox.setPadding(new Insets(50));
         return detailsBox;
     }
@@ -125,18 +134,33 @@ public class FilmDetailsGUI {
         Accordion locationAccordion = new Accordion();
         locationAccordion.setStyle("-fx-padding: 0 0 0 20");
 
+        TitledPane locationPane = new TitledPane(location, locationAccordion);
+        locationPane.setStyle("-fx-font-weight: bold;");
+
+        boolean hasScreenings = false;
+
         for (Cinema cinema : cinemasAtLocation.stream()
                 .sorted(Comparator.comparing(Cinema::getName))
-                .collect(Collectors.toList())) {
+                .toList()) {
             TitledPane cinemaPane = createCinemaPane(cinema, location);
-            if (cinemaPane != null) {
-                locationAccordion.getPanes().add(cinemaPane);
+            if (!cinemaPane.isDisable()) {
+                hasScreenings = true;
             }
+            locationAccordion.getPanes().add(cinemaPane);
         }
 
-        if (locationAccordion.getPanes().isEmpty()) return null;
-        return new TitledPane(location, locationAccordion);
+        if (!hasScreenings) {
+            Label placeholder = new Label("No screenings available in this location.");
+            VBox emptyBox = new VBox(placeholder);
+            emptyBox.setPadding(new Insets(10));
+            locationPane.setContent(emptyBox);
+            locationPane.setText(location + " (No Screenings)");
+            locationPane.setDisable(true);
+        }
+
+        return locationPane;
     }
+
 
     private TitledPane createCinemaPane(Cinema cinema, String location) {
         List<Screening> screenings = cinema.findScreeningsByFilm(film).stream()
@@ -144,17 +168,26 @@ public class FilmDetailsGUI {
                         .thenComparing(Screening::getScreeningTime))
                 .collect(Collectors.toList());
 
-        if (screenings.isEmpty()) return null;
+        VBox contentBox = new VBox(10);
+        contentBox.setMaxWidth(Double.MAX_VALUE);
 
-        VBox screeningsBox = new VBox(10);
-        for (Screening screening : screenings) {
-            VBox screeningEntry = createScreeningBox(screening, location);
-            screeningsBox.setMaxWidth(Double.MAX_VALUE);
-            screeningsBox.getChildren().add(screeningEntry);
+        TitledPane pane = new TitledPane(cinema.getName(), contentBox);
+
+        if (screenings.isEmpty()) {
+            Label placeholder = new Label("No screenings available for this film.");
+            contentBox.getChildren().add(placeholder);
+            pane.setDisable(true);
+            pane.setText(cinema.getName() + " (No Screenings)");
+        } else {
+            for (Screening screening : screenings) {
+                VBox screeningEntry = createScreeningBox(screening, location);
+                contentBox.getChildren().add(screeningEntry);
+            }
         }
 
-        return new TitledPane(cinema.getName(), screeningsBox);
+        return pane;
     }
+
 
     private VBox createScreeningBox(Screening screening, String location) {
         VBox screeningEntry = new VBox(5);
@@ -163,6 +196,7 @@ public class FilmDetailsGUI {
         screeningEntry.getChildren().addAll(
                 createBoldLabel("Date: ", screening.getScreeningDate().format(DATE_FORMAT)),
                 createBoldLabel("Time: ", screening.getScreeningTime().toString()),
+                createBoldLabel("End time: ", screening.getEndTime().toString()),
                 createBoldLabel("Hall: ", String.valueOf(screening.getCinemaHall().getHallId())),
                 createBoldLabel("Available seats: ", String.valueOf(screening.getNrOfAvailableSeats()))
         );
@@ -199,6 +233,12 @@ public class FilmDetailsGUI {
         }
     }
 
+    /**
+     * Sets the NavigationManager for this GUI.
+     * This allows navigation to different views within the application.
+     *
+     * @param navManager the NavigationManager instance
+     */
     public void setNavigationManager(NavigationManager navManager) {
         this.navManager = navManager;
     }

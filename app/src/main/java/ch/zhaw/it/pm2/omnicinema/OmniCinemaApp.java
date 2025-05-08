@@ -1,7 +1,7 @@
 package ch.zhaw.it.pm2.omnicinema;
 
 import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
-import ch.zhaw.it.pm2.omnicinema.model.*;
+import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

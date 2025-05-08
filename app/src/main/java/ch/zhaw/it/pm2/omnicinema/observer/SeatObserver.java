@@ -2,7 +2,6 @@ package ch.zhaw.it.pm2.omnicinema.observer;
 
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
-import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
 
 import java.util.List;
 

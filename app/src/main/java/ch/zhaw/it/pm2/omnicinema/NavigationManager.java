@@ -2,20 +2,16 @@ package ch.zhaw.it.pm2.omnicinema;
 
 import ch.zhaw.it.pm2.omnicinema.controller.BookingController;
 import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsController;
-import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
-import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.net.URL;
 import java.util.List;
-import java.util.Objects;
 
 public class NavigationManager {
     private final Stage primaryStage;
@@ -28,6 +24,13 @@ public class NavigationManager {
         this.landingPageScene = landingPageScene;
     }
 
+    /**
+     * Navigates to the specified target with an optional parameter.
+     *
+     * @param target the target to navigate to
+     * @param param  the parameter for the target (can be null)
+     * @throws IOException if an error occurs during navigation
+     */
     public void navigateTo(NavigationTarget target, Object param) throws IOException {
         switch (target) {
             case LANDING_PAGE:
@@ -44,12 +47,20 @@ public class NavigationManager {
         }
     }
 
+    /**
+     * Navigates to the landing page.
+     */
     public void navigateToLandingPage() {
         primaryStage.setScene(landingPageScene);
         primaryStage.show();
     }
 
-
+    /**
+     * Navigates to the film details page for the specified film.
+     *
+     * @param film the film to display details for
+     * @throws IOException if an error occurs during navigation
+     */
     public void navigateToFilmDetails(Film film) throws IOException {
         FilmDetailsController controller = new FilmDetailsController(film, this);
         Scene scene = controller.showFilmDetails(allCinemas);
@@ -57,7 +68,12 @@ public class NavigationManager {
         primaryStage.show();
     }
 
-
+    /**
+     * Navigates to the booking page for the specified screening.
+     *
+     * @param screening the screening to book
+     * @throws IOException if an error occurs during navigation
+     */
     public void navigateToBooking(Screening screening) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/BookingViewGUI.fxml"));
         Scene bookingScene = new Scene(loader.load(), 1100, 750);
@@ -68,7 +84,6 @@ public class NavigationManager {
         primaryStage.setScene(bookingScene);
         primaryStage.show();
     }
-
 
     public enum NavigationTarget {
         LANDING_PAGE,

@@ -26,7 +26,6 @@ public class LandingPageController {
         observable.notifyObservers(List.of(), currentFilteredScreenings);
     }
 
-    // helper method to get all screenings from all cinemas
     private List<Screening> getAllScreeningsFromAllCinemas() {
         List<Screening> all = new ArrayList<>();
         for (Cinema cinema : cinemas) {
