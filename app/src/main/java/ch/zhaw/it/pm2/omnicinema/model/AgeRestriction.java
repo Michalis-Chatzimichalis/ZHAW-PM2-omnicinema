@@ -13,7 +13,4 @@ public enum AgeRestriction {
         this.age = age;
     }
 
-    public int getAge() {
-        return age;
-    }
 }

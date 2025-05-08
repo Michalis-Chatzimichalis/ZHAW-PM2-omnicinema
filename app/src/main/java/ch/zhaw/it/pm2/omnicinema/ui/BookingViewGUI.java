@@ -1,5 +1,7 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
+import ch.zhaw.it.pm2.omnicinema.NavigationManager;
+import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -13,15 +15,52 @@ public class BookingViewGUI {
 
     @FXML
     private GridPane seatGrid;
-
     @FXML
     private Label selectedCountLabel;
-
     @FXML
     private Button bookSeatsButton;
+    @FXML
+    private Button backButton;
+    @FXML
+    private Button homeButton;
 
     private final Map<Button, Seat> seatButtonMap = new HashMap<>();
     private final List<Seat> selectedSeats = new ArrayList<>();
+
+    private NavigationManager navManager;
+    private Screening currentScreening;
+
+    public void initialize() {
+        backButton.setOnAction(e -> {
+            if (navManager != null && currentScreening != null) {
+                try {
+                    navManager.navigateTo(NavigationManager.NavigationTarget.FILM_DETAILS, currentScreening.getFilm());
+                } catch (Exception ex) {
+                    showError("Navigation to Film Details failed.");
+                }
+            }
+        });
+
+        homeButton.setOnAction(e -> {
+            if (navManager != null) {
+                navManager.navigateToLandingPage();
+            }
+        });
+    }
+
+    /**
+     * Sets the NavigationManager for this GUI.
+     * This allows navigation to different views within the application.
+     *
+     * @param navManager the NavigationManager instance
+     */
+    public void setNavigationManager(NavigationManager navManager) {
+        this.navManager = navManager;
+    }
+
+    public void setScreening(Screening screening) {
+        this.currentScreening = screening;
+    }
 
     // Exposed method to update selected seats count label
     /**
@@ -89,6 +128,7 @@ public class BookingViewGUI {
      * Book the selected seats and clear the selection.
      * This method is called when the user confirms the booking.
      */
+
     public void bookSeats() {
         bookSeatsButton.setDisable(true);
         drawSeats(Collections.emptyList());

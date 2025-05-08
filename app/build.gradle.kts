@@ -24,6 +24,10 @@ dependencies {
 
     // This dependency is used by the application.
     implementation(libs.guava)
+    // Jackson for JSON parsing
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
+    implementation("com.fasterxml.jackson.core:jackson-annotations:2.15.2")
+    implementation("com.fasterxml.jackson.core:jackson-core:2.15.2")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.

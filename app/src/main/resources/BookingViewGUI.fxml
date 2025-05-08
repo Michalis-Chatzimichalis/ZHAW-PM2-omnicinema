@@ -44,6 +44,11 @@
                 <Label fx:id="selectedCountLabel" text="Selected Seats: 0"/>
                 <Button text="Book Seats" onAction="#bookSeats"/>
             </HBox>
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="backButton" text="Back"/>
+                <Button fx:id="homeButton" text="Home"/>
+            </HBox>
+
         </VBox>
     </bottom>
 </BorderPane>

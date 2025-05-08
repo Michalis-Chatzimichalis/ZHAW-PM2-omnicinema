@@ -65,7 +65,7 @@ public class Screening {
         return availableSeats;
     }
 
-    private int getNrOfAvailableSeats() {
+    public int getNrOfAvailableSeats() {
         return getAvailableSeats().size();
     }
 
@@ -87,7 +87,7 @@ public class Screening {
         return isScreeningInFuture() && selectSeats(seats);
     }
 
-    private CinemaHall getCinemaHall() {
+    public CinemaHall getCinemaHall() {
         return cinemaHall;
     }
 

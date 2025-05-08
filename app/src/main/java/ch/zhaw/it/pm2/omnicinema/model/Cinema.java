@@ -173,4 +173,20 @@ public class Cinema {
         }
         return result;
     }
+
+    /**
+     * Gets the cinema name.
+     * @return the name of the cinema.
+     */
+    public String getName() {
+        return cinemaName;
+    }
+
+    /**
+     * Gets the cinema locations.
+     * @return a list of cinema locations.
+     */
+    public String getLocation() {
+        return location.toString();
+    }
 }
