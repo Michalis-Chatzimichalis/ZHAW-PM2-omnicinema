@@ -59,12 +59,12 @@ public class FilmDetailsGUI {
         root.setBottom(bottomBar);
         root.setRight(scrollPane);
 
-        return new Scene(root, 800, 400);
+        return new Scene(root, 1100, 750);
     }
 
     private ImageView createPosterImageView() {
         ImageView imageView = new ImageView(loadPosterImage(film.posterImage()));
-        imageView.setFitHeight(300);
+        imageView.setFitHeight(450);
         imageView.setPreserveRatio(true);
         return imageView;
     }
@@ -79,8 +79,8 @@ public class FilmDetailsGUI {
         TextFlow durationFlow = createBoldLabel("Duration: ", film.duration() + " min");
         TextFlow descFlow = createBoldLabel("Description: ", film.description());
 
-        VBox detailsBox = new VBox(10, titleLabel, langFlow, genreFlow, ageFlow, durationFlow, descFlow);
-        detailsBox.setPadding(new Insets(10));
+        VBox detailsBox = new VBox( titleLabel, langFlow, genreFlow, ageFlow, durationFlow, descFlow);
+        detailsBox.setPadding(new Insets(50));
         return detailsBox;
     }
 
