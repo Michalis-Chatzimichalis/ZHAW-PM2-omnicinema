@@ -15,7 +15,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.Objects;
 
-public class NavigationManager{
+public class NavigationManager {
     private final Stage primaryStage;
     private final List<Cinema> allCinemas;
     private final Scene landingPageScene;

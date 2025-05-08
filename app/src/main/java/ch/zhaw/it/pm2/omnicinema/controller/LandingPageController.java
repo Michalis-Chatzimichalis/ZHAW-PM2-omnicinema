@@ -1,6 +1,5 @@
 package ch.zhaw.it.pm2.omnicinema.controller;
 
-import ch.zhaw.it.pm2.omnicinema.NavigationManager;
 import ch.zhaw.it.pm2.omnicinema.model.*;
 import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
 import ch.zhaw.it.pm2.omnicinema.ui.LandingPageGUI;
@@ -39,6 +38,7 @@ public class LandingPageController {
     private void handleApplyFilters() {
         List<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
         currentFilteredScreenings = getAllScreeningsFromAllCinemas();
+
         List<Genre> genres = view.getSelectedGenre();
         Language language = view.getSelectedLanguage();
         Location location = view.getSelectedLocation();
@@ -61,6 +61,29 @@ public class LandingPageController {
             currentFilteredScreenings.retainAll(langFiltered);
         }
 
+        if (location != null) {
+            List<Screening> locationFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                locationFiltered.addAll(cinema.findScreeningsByLocation(location));
+            }
+            currentFilteredScreenings.retainAll(locationFiltered);
+        }
+
+        if (age != null) {
+            List<Screening> ageFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                ageFiltered.addAll(cinema.findScreeningsByAgeRestriction(age));
+            }
+            currentFilteredScreenings.retainAll(ageFiltered);
+        }
+
+        if (date != null) {
+            List<Screening> dateFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                dateFiltered.addAll(cinema.findScreeningsByDate(date));
+            }
+            currentFilteredScreenings.retainAll(dateFiltered);
+        }
 
         observable.notifyObservers(oldState, currentFilteredScreenings);
     }
