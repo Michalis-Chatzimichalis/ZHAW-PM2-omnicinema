@@ -9,6 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 
+import java.io.IOException;
 import java.util.*;
 
 public class BookingViewGUI {
@@ -45,7 +46,11 @@ public class BookingViewGUI {
 
         homeButton.setOnAction(e -> {
             if (navManager != null) {
-                navManager.navigateToLandingPage();
+                try {
+                    navManager.navigateTo(NavigationManager.NavigationTarget.LANDING_PAGE, null);
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
             }
         });
     }

@@ -29,23 +29,6 @@ public class Cinema {
     }
 
     /**
-     * Gets all films.
-     * @return a list of all films in the cinema
-     */
-    public List<Film> getAllFilms() {
-        List<Film> allFilms = new ArrayList<>();
-        for (CinemaHall hall : cinemaHalls) {
-            for (Screening screening : hall.getScreenings()) {
-                Film film = screening.getFilm();
-                if (!allFilms.contains(film)) {
-                    allFilms.add(film);
-                }
-            }
-        }
-        return allFilms;
-    }
-
-    /**
      * Finds screenings by film.
      * @param film the film title
      * @return the screenings of the given film

@@ -47,34 +47,21 @@ public class NavigationManager {
         }
     }
 
-    /**
-     * Navigates to the landing page.
-     */
-    public void navigateToLandingPage() {
+
+    private void navigateToLandingPage() {
         primaryStage.setScene(landingPageScene);
         primaryStage.show();
     }
 
-    /**
-     * Navigates to the film details page for the specified film.
-     *
-     * @param film the film to display details for
-     * @throws IOException if an error occurs during navigation
-     */
-    public void navigateToFilmDetails(Film film) throws IOException {
+
+    private void navigateToFilmDetails(Film film) throws IOException {
         FilmDetailsController controller = new FilmDetailsController(film, this);
         Scene scene = controller.showFilmDetails(allCinemas);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
 
-    /**
-     * Navigates to the booking page for the specified screening.
-     *
-     * @param screening the screening to book
-     * @throws IOException if an error occurs during navigation
-     */
-    public void navigateToBooking(Screening screening) throws IOException {
+    private void navigateToBooking(Screening screening) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/BookingViewGUI.fxml"));
         Scene bookingScene = new Scene(loader.load(), 1100, 750);
         BookingViewGUI view = loader.getController();

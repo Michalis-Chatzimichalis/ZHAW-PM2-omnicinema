@@ -151,7 +151,7 @@ public class LandingPageGUI {
         filmBox.setOnMouseClicked(event -> {
             System.out.println("Film clicked: " + film.title());
             try {
-                navManager.navigateToFilmDetails(film);
+                navManager.navigateTo(NavigationManager.NavigationTarget.FILM_DETAILS, film);
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -277,17 +277,6 @@ public class LandingPageGUI {
         ageRestrictionFilter.setValue(null);
         dateFilter.setValue(null);
     }
-
-    /**
-     * Notifies observers about a screening update.
-     *
-     * @param oldList the old list of screenings
-     * @param newList the new list of screenings
-     */
-    public void notifyScreeningUpdate(List<Screening> oldList, List<Screening> newList) {
-        observable.notifyObservers(oldList, newList);
-    }
-
 
     /**
      * Sets the NavigationManager for this GUI.

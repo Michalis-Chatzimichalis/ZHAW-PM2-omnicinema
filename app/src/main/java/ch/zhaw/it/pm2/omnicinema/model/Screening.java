@@ -83,43 +83,20 @@ public class Screening {
         return screeningDateTime.isAfter(LocalDateTime.now());
     }
 
-    private boolean isBookingAllowed(List<Seat> seats) {
-        return isScreeningInFuture() && selectSeats(seats);
-    }
-
     public CinemaHall getCinemaHall() {
         return cinemaHall;
-    }
-
-    private void setCinemaHall(CinemaHall cinemaHall) {
-        this.cinemaHall = cinemaHall;
     }
 
     public Film getFilm() {
         return film;
     }
 
-    private void setFilm(Film film) {
-        this.film = film;
-    }
-
     public LocalDate getScreeningDate() {
         return screeningDate;
     }
 
-    private void setScreeningDate(LocalDate screeningDate) {
-        this.screeningDate = screeningDate;
-    }
     public LocalTime getScreeningTime() {
         return screeningTime;
     }
 
-    private void setScreeningTime(LocalTime screeningTime) {
-        this.screeningTime = screeningTime;
-    }
-
-    private void setEndTime(LocalTime endTime) {
-        this.endTime = endTime;
-    }
 }
-
