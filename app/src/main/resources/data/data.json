@@ -1,0 +1,107 @@
+{
+  "cinemas": [
+    {
+      "name": "Cinema_BERN",
+      "location": "BERN",
+      "halls": [
+        {
+          "id": 1,
+          "capacity": 500,
+          "seats": [
+            {"row": "A", "number": 1, "status": "FREE"},
+            {"row": "A", "number": 2, "status": "FREE"},
+            {"row": "A", "number": 3, "status": "FREE"},
+            {"row": "A", "number": 4, "status": "FREE"}
+          ],
+          "screenings": [
+            {"film": "Action Film", "date": "2025-05-03", "time": "18:00", "endTime": "20:00"},
+            {"film": "Drama Film", "date": "2025-05-02", "time": "18:00", "endTime": "20:00"},
+            {"film": "Comedy Film", "date": "2025-05-05", "time": "18:00", "endTime": "20:00"},
+            {"film": "Drama & Action Film", "date": "2025-06-03", "time": "18:00", "endTime": "20:00"},
+            {"film": "Horror Film", "date": "2025-05-04", "time": "18:00", "endTime": "20:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cinema_ZURICH",
+      "location": "ZURICH",
+      "halls": [
+        {
+          "id": 2,
+          "capacity": 500,
+          "seats": [
+            {"row": "A", "number": 1, "status": "FREE"},
+            {"row": "A", "number": 2, "status": "FREE"},
+            {"row": "A", "number": 3, "status": "FREE"},
+            {"row": "A", "number": 4, "status": "BOOKED"},
+            {"row": "B", "number": 1, "status": "FREE"},
+            {"row": "B", "number": 2, "status": "FREE"},
+            {"row": "B", "number": 3, "status": "FREE"},
+            {"row": "B", "number": 4, "status": "BOOKED"}
+          ],
+          "screenings": [
+            {"film": "SciFi Film", "date": "2025-06-03", "time": "15:00", "endTime": "18:00"},
+            {"film": "Drama Film", "date": "2025-05-04", "time": "18:00", "endTime": "20:00"}
+          ]
+        }
+      ]
+    }
+  ],
+  "films": [
+    {
+      "title": "Action Film",
+      "language": "DE",
+      "genres": ["ACTION"],
+      "ageRestriction": "SIX",
+      "description": "Ein spannender Actionfilm",
+      "duration": 100,
+      "posterImage": "inception.jpg"
+    },
+    {
+      "title": "Comedy Film",
+      "language": "EN",
+      "genres": ["COMEDY"],
+      "ageRestriction": "NONE",
+      "description": "Ein spannender Comedyfilm",
+      "duration": 120,
+      "posterImage": "us.jpg"
+    },
+    {
+      "title": "Drama Film",
+      "language": "FR",
+      "genres": ["DRAMA"],
+      "ageRestriction": "EIGHTEEN",
+      "description": "Ein spannender Dramafilm",
+      "duration": 140,
+      "posterImage": "batman.jpg"
+    },
+    {
+      "title": "Drama & Action Film",
+      "language": "DE",
+      "genres": ["ACTION", "DRAMA"],
+      "ageRestriction": "TWELVE",
+      "description": "Ein spannender Actionfilm",
+      "duration": 120,
+      "posterImage": "avatar.jpg"
+    },
+    {
+      "title": "Horror Film",
+      "language": "DE",
+      "genres": ["HORROR"],
+      "ageRestriction": "EIGHTEEN",
+      "description": "Ein spannender Horrorfilm",
+      "duration": 120,
+      "posterImage": "untildawn.jpg"
+    },
+    {
+      "title": "SciFi Film",
+      "language": "IT",
+      "genres": ["SCIFI"],
+      "ageRestriction": "SIXTEEN",
+      "description": "Ein spannender Scifilm",
+      "duration": 180,
+      "posterImage": "alien.jpg"
+    }
+  ]
+}
