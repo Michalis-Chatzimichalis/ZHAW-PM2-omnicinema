@@ -23,7 +23,6 @@ public class BookingViewGUI {
     private final Map<Button, Seat> seatButtonMap = new HashMap<>();
     private final List<Seat> selectedSeats = new ArrayList<>();
 
-    // Exposed method to update selected seats count label
     /**
      * Updates the label showing the number of selected seats.
      * @param selectedSeatsCount the count of selected seats
@@ -31,6 +30,24 @@ public class BookingViewGUI {
     public void updateSelectedLabel(int selectedSeatsCount) {
         selectedCountLabel.setText("Selected Seats: " + selectedSeatsCount);
     }
+
+    /* -> evtl. Anzeige der ausgewählten spez. Sitze im Label und nicht nur die Anzahl
+     * Updates the label showing the selected seats.
+     * @param selectedSeats the list of selected seats
+    public void updateSelectedLabel(List<Seat> selectedSeats) {
+        if (selectedSeats.isEmpty()) {
+            selectedCountLabel.setText("No seats selected");
+        } else {
+            StringBuilder seatDetails = new StringBuilder("Selected Seats: ");
+            for (Seat seat : selectedSeats) {
+                seatDetails.append(seat.getRow()).append(seat.getSeatNumber()).append(", ");
+            }
+            // Remove the trailing comma and space
+            seatDetails.setLength(seatDetails.length() - 2);
+            selectedCountLabel.setText(seatDetails.toString());
+        }
+    }
+    */
 
     /**
      * Updates the style of the seat button based on its selection status.
