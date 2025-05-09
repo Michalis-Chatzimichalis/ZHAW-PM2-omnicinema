@@ -114,19 +114,19 @@ Bei diesen Testfällen wird um das testen zu vereinfachen die Klasse `CinemaHall
 | `selectSeats(List<Seat>)`                         | TF_SCRN_07  | 4: Valid parameter            | List of FREE seats                 | All FREE                   | true, seats selected successfully               |
 | `bookSeats(List<Seat>)`                           | TF_SCRN_08  | 1: Valid parameter            | List with one BOOKED seat          | Already booked seat        | Booking fails, return false                     |
 | `bookSeats(List<Seat>)`                           | TF_SCRN_09  | 2: Valid parameter            | List of FREE seats                 | All FREE                   | Status changed to BOOKED                        |
-| `getAvailableSeats()`                             | TF_SCRN_11  | 1: Standard getter            | -                                  | All seats have status FREE | Return full list of seats                       |
-| `getAvailableSeats()`                             | TF_SCRN_12  | 2: Standard getter            | -                                  | Mixed seat statuses        | Return list with only FREE seats                |
-| `getAvailableSeats()`                             | TF_SCRN_13  | 3: Standard getter            | -                                  | All seats are BOOKED       | Return empty list                               |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_14  | 1: Valid parameter            | -                                  | A seat with status FREE    | true                                            |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_15  | 2: Valid parameter            | -                                  | A seat with status BOOKED  | false                                           |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_16  | 3: Invalid parameter          | -                                  | Invalid seat (null)        | NullPointerException, state not changed         |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_17  | 4: Valid parameter            | [ZZ]                               | Seat does not exists       | false                                           |
-| `isScreeningInFuture()`                           | TF_SCRN_18  | 5: Valid parameter            | -                                  | Start time > now           | true                                            |
-| `isScreeningInFuture()`                           | TF_SCRN_19  | 6: Valid parameter            | -                                  | Start time < now           | false                                           |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_20  | 1: Valid parameter            | List of FREE seats                 | All seats available        | true                                            |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_21  | 2: Valid parameter            | List includes a BOOKED seat        | Some seats unavailable     | false                                           |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_22  | 3: Valid parameter            | []                                 | -                          | false                                           |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_23  | 4: Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
+| `getAvailableSeats()`                             | TF_SCRN_10  | 1: Standard getter            | -                                  | All seats have status FREE | Return full list of seats                       |
+| `getAvailableSeats()`                             | TF_SCRN_11  | 2: Standard getter            | -                                  | Mixed seat statuses        | Return list with only FREE seats                |
+| `getAvailableSeats()`                             | TF_SCRN_12  | 3: Standard getter            | -                                  | All seats are BOOKED       | Return empty list                               |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_13  | 1: Valid parameter            | -                                  | A seat with status FREE    | true                                            |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_14  | 2: Valid parameter            | -                                  | A seat with status BOOKED  | false                                           |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_15  | 3: Invalid parameter          | -                                  | Invalid seat (null)        | NullPointerException, state not changed         |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_16  | 4: Valid parameter            | [ZZ]                               | Seat does not exists       | false                                           |
+| `isScreeningInFuture()`                           | TF_SCRN_17  | 5: Valid parameter            | -                                  | Start time > now           | true                                            |
+| `isScreeningInFuture()`                           | TF_SCRN_18  | 6: Valid parameter            | -                                  | Start time < now           | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_19  | 1: Valid parameter            | List of FREE seats                 | All seats available        | true                                            |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_20  | 2: Valid parameter            | List includes a BOOKED seat        | Some seats unavailable     | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_21  | 3: Valid parameter            | []                                 | -                          | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_22  | 4: Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
 
 ### Äquivalenzklassen für die Klasse BookingController
 

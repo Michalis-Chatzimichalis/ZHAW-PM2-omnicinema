@@ -17,6 +17,9 @@ public class Screening {
     private LocalTime endTime;
 
     public Screening(CinemaHall cinemaHall, Film film, LocalDate screeningDate, LocalTime screeningTime, LocalTime endTime) {
+        if (cinemaHall == null || film == null || screeningDate == null || screeningTime == null || endTime == null) {
+            throw new NullPointerException();
+        }
         this.cinemaHall = cinemaHall;
         this.film = film;
         this.screeningDate = screeningDate;
@@ -70,7 +73,11 @@ public class Screening {
     }
 
     private boolean isSeatAvailable(Seat seat) {
-        return seat.getSeatStatus() == SeatStatus.FREE;
+        if (seat == null) {
+            return false;
+        }
+
+        return cinemaHall.getSeats().contains(seat) && seat.getSeatStatus() == SeatStatus.FREE;
     }
 
     public boolean isScreeningInFuture() {
