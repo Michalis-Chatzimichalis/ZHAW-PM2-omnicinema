@@ -1,7 +1,5 @@
 package ch.zhaw.it.pm2.omnicinema.controller;
 
-import ch.zhaw.it.pm2.omnicinema.ui.LandingPageController;
-import ch.zhaw.it.pm2.omnicinema.ui.NavigationManager;
 import ch.zhaw.it.pm2.omnicinema.model.*;
 import ch.zhaw.it.pm2.omnicinema.observer.BaseObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.Observable;
@@ -13,17 +11,12 @@ import java.util.List;
 public class LandingPageService {
 
     private final List<Cinema> cinemas;
-    //private final LandingPageGUI view;
     private final Observable<List<Screening>> observable = new BaseObservable<>();
     private List<Screening> currentFilteredScreenings = new ArrayList<>();
 
     public LandingPageService(List<Cinema> cinemas) {
         this.cinemas = cinemas;
-        //this.view = view;
-        //this.view.setNavigationManager(navManager);
-        //view.setFilterHandlers(this::handleApplyFilters, this::handleResetFilters);
         setCurrentFilteredScreenings(getAllScreeningsFromAllCinemas());
-        //observable.notifyObservers(List.of(), currentFilteredScreenings);
     }
 
     public Observable<List<Screening>> getObservable() {

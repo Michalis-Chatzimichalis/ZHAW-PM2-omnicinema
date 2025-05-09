@@ -53,7 +53,7 @@ public class NavigationManager {
     }
 
 
-    private void navigateToFilmDetails(Film film) throws IOException {
+    private void navigateToFilmDetails(Film film) {
         FilmDetailsService controller = new FilmDetailsService(film, this);
         Scene scene = controller.showFilmDetails(allCinemas);
         primaryStage.setScene(scene);
@@ -65,8 +65,8 @@ public class NavigationManager {
         Scene bookingScene = new Scene(loader.load(), 1100, 750);
         BookingViewController view = loader.getController();
         view.setNavigationManager(this);
+        view.setBookingService(new BookingService(screening));
         view.setScreening(screening);
-        BookingService controller = new BookingService(screening);
         primaryStage.setScene(bookingScene);
         primaryStage.show();
     }

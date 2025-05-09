@@ -30,8 +30,8 @@ public class OmniCinemaApp extends Application {
         LandingPageController landingPageController = loader.getController();
         NavigationManager nav = new NavigationManager(stage, cinemas, landingPageScene);
         landingPageController.setNavigationManager(nav);
-        LandingPageService controller = new LandingPageService(cinemas);
-        landingPageController.setLandingPageController(controller);
+        LandingPageService service = new LandingPageService(cinemas);
+        landingPageController.setLandingPageService(service);
         stage.setScene(landingPageScene);
         stage.setTitle("OmniCinema");
         stage.show();

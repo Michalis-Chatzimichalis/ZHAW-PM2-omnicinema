@@ -4,7 +4,6 @@ import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import ch.zhaw.it.pm2.omnicinema.observer.BaseObservable;
 import ch.zhaw.it.pm2.omnicinema.observer.Observable;
-import ch.zhaw.it.pm2.omnicinema.observer.SeatObserver;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -30,10 +29,10 @@ public class BookingService {
         if (screening.selectSeats(List.of(seat))) {
             if (selectedSeats.contains(seat)) {
                 selectedSeats.remove(seat);
-                return false; // Deselected
+                return false;
             } else {
                 selectedSeats.add(seat);
-                return true; // Selected
+                return true;
             }
         }
         return false; // Selection failed

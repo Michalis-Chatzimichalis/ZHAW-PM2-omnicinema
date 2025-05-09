@@ -52,6 +52,17 @@ public class BookingViewController {
         });
     }
 
+    public void setBookingService(BookingService bookingService) {
+        this.bookingService = bookingService;
+        bookingService.getObservable().addObserver((oldSeats, newSeats) -> {
+            if (newSeats.isEmpty()) {
+                BookingViewController.this.showError("No available seats found.");
+            } else {
+                BookingViewController.this.drawSeats(newSeats);
+            }
+        });
+    }
+
     public void setNavigationManager(NavigationManager navManager) {
         this.navManager = navManager;
     }

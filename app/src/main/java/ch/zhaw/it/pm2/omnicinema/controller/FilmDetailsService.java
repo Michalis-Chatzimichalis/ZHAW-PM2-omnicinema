@@ -1,8 +1,8 @@
 package ch.zhaw.it.pm2.omnicinema.controller;
 
-import ch.zhaw.it.pm2.omnicinema.ui.NavigationManager;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
+import ch.zhaw.it.pm2.omnicinema.ui.NavigationManager;
 import javafx.scene.Scene;
 
 import java.util.List;

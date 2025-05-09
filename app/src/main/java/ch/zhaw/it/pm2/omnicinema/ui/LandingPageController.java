@@ -20,7 +20,6 @@ import java.util.Objects;
 
 
 public class LandingPageController {
-    //private final Observable<List<Screening>> observable = new BaseObservable<>(){};
     private final List<CheckMenuItem> genreCheckItems = new ArrayList<>();
     @FXML
     private MenuButton genreMenuButton;
@@ -43,7 +42,7 @@ public class LandingPageController {
 
     private NavigationManager navManager;
 
-    private LandingPageService controller;
+    private LandingPageService service;
 
 
     /**
@@ -69,9 +68,9 @@ public class LandingPageController {
         });
     }
 
-    public void setLandingPageController(LandingPageService controller) {
-        this.controller = controller;
-        controller.getObservable().addObserver((oldScreenings, newScreenings) -> {
+    public void setLandingPageService(LandingPageService service) {
+        this.service = service;
+        service.getObservable().addObserver((oldScreenings, newScreenings) -> {
             if (newScreenings.isEmpty()) {
                 LandingPageController.this.showNoResultsFound();
             } else {
@@ -80,7 +79,7 @@ public class LandingPageController {
         });
 
         setFilterHandlers(
-                () -> controller.handleApplyFilters(
+                () -> service.handleApplyFilters(
                         getSelectedGenre(),
                         getSelectedLanguage(),
                         getSelectedLocation(),
@@ -89,10 +88,10 @@ public class LandingPageController {
                 ),
                 () -> {
                     resetFilterFields();
-                    controller.handleResetFilters();
+                    service.handleResetFilters();
                 }
         );
-        displayScreenings(controller.getCurrentFilteredScreenings());
+        displayScreenings(service.getCurrentFilteredScreenings());
     }
 
     /**
