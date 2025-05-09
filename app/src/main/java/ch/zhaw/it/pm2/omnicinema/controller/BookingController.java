@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class BookingController {
 
@@ -63,10 +64,11 @@ public class BookingController {
      */
     public void bookSeats() {
         if (screening.bookSeats(selectedSeats)) {
+            String bookedSeats = formatSelectedSeats();
             view.bookSeats();
             selectedSeats.clear();
             view.updateSelectedLabel(0);
-            view.showSuccess("Seats booked successfully ✅");
+            view.showSuccess("Seats booked successfully ✅\n" + bookedSeats);
             setupView();
         } else {
             view.showError("Booking failed. Please try again ❌");
@@ -83,5 +85,11 @@ public class BookingController {
         if (seatButton != null) {
             view.updateSeatButtonStyle(seatButton, seat, isSelected);
         }
+    }
+
+    private String formatSelectedSeats() {
+        return selectedSeats.stream()
+                .map(seat -> "Row " + seat.getRow() + ", Seat " + seat.getSeatNumber()) // Customize based on Seat properties
+                .collect(Collectors.joining("\n"));
     }
 }
