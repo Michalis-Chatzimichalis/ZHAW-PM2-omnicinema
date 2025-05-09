@@ -322,6 +322,7 @@ Screening --> CinemaHall
 Cinema --> CinemaHall
 Cinema --> Location
 CinemaHall --> Seat
+CinemaHall --> Screening
 Film --> Genre
 Film --> AgeRestriction
 Film --> Language
