@@ -141,7 +141,8 @@ public class CinemaTest {
     @Test
     void testValidParamsFindScreeningsByFilmReturnOneScreening() {
         List<CinemaHall> validCinemaHalls = new ArrayList<>();
-        CinemaHall cinemaHall = new CinemaHall(1, 120, List.of());
+        List<Seat> seats = List.of(new Seat('A', 1, SeatStatus.FREE));
+        CinemaHall cinemaHall = new CinemaHall(1, 10, seats);
         validCinemaHalls.add(cinemaHall);
 
         String validName = "CineStar";
@@ -177,7 +178,8 @@ public class CinemaTest {
     @Test
     void testValidParamsFindScreeningsByFilmReturnMultipleScreenings() {
         List<CinemaHall> validCinemaHalls = new ArrayList<>();
-        CinemaHall cinemaHall = new CinemaHall(1, 120, List.of());
+        List<Seat> seats = List.of(new Seat('A', 1, SeatStatus.FREE));
+        CinemaHall cinemaHall = new CinemaHall(1, 10, seats);
         validCinemaHalls.add(cinemaHall);
 
         String validName = "CineStar";
@@ -209,7 +211,8 @@ public class CinemaTest {
     @Test
     void testValidParamsFindScreeningsByFilmReturnEmptyList() {
         List<CinemaHall> validCinemaHalls = new ArrayList<>();
-        CinemaHall cinemaHall = new CinemaHall(1, 120, List.of());
+        List<Seat> seats = List.of(new Seat('A', 1, SeatStatus.FREE));
+        CinemaHall cinemaHall = new CinemaHall(1, 10, seats);
         validCinemaHalls.add(cinemaHall);
 
         String validName = "CineStar";
