@@ -5,20 +5,29 @@ skinparam linetype ortho
 skinparam wrapWidth 400
 
 class OmniCinemaApp <<Main>> {
-    - primaryStage : Stage
-    - rootLayout : BorderPane
-    - landingPageController : LandingPageController
-    - bookingController : BookingController
-    - filmDetailsController : FilmDetailsController
-    - cinema : Cinema
-    ---
-    + start(primaryStage : Stage) : void
-    - initRootLayout() : void
-    + showLandingPage() : void
-    + showFilmDetails(film : Film) : void
-    + showBookingView(screening : Screening) : void
+    + start(stage : Stage) : void
     + main(args : String[]) : void
-    + setCenterView(node : Node) : void
+}
+
+class DataLoader {
+    + loadCinemasWithScreenings() : List<Cinema>
+    - loadJsonRoot() : JsonNode
+    - parseFilms(filmsNode : JsonNode) : List<Film>
+    - parseCinemas(cinemasNode : JsonNode, filmMap : Map<String, Film>) : List<Cinema>
+    - parseCinema(cinemaNode : JsonNode, filmMap : Map<String, Film>) : Cinema
+    - parseHall(hallNode : JsonNode, filmMap : Map<String, Film>) : CinemaHall
+}
+
+class NavigationManager {
+    - primaryStage : Stage
+    - allCinemas : List<Cinema>
+    - landingPageScene : Scene
+    ---
+    + NavigationManager(primaryStage : Stage, allCinemas : List<Cinema>)
+    + navigateTo(target : NavigationTarget, param : Object) : void
+    - navigateToLandingPage() : void
+    - navigateToFilmDetails(film : Film) : void
+    - navigateToBookingView(screening : Screening) : void
 }
 
 package Model {
@@ -43,55 +52,44 @@ class CinemaHall <<Model>> {
     - screenings : List<Screening>
     ---
     + CinemaHall(numberOfSeats : int, seats : List<Seat>, screenings : List<Screening>)
+    + addScreening(screening : Screening) : void
+    + getHallId() : int
+    + getSeats() : List<Seat>
     ~ getScreenings() : List<Screening>
-    ~ addScreening(screening : Screening) : void
-    ~ getSeat(row : char, seatNumber : int) : Seat
-    ' Validation: Checks if seat is valid for screening '
-    ~ isValidSeat(seat : Seat, screening : Screening): boolean
-    /' Validation: Checks if seats are next to each other, can be used for GUI
-    to show if seats are next to each other, or to check validity of seat selection but also
-    to enforce that the user can only select seats that are next to each other '/
-    ~ areSeatsContiguous(seats : List<Seat>): boolean
 }
 
 class Screening <<Model>> {
     - cinemaHall : CinemaHall
     - film : Film
-    - screeningTime : DateTime
-    - endTime : DateTime
-    - observable : ScreeningObservable
+    - screeningDate : LocalDate
+    - screeningTime : LocalTime
+    - endTime : LocalTime
     ---
-    + Screening(cinemaHall : CinemaHall, film : Film, screeningTime : DateTime)
-    + selectSeats(selectedSeats : List<Seat>) : boolean
-    ' booking process is only simulated and not actually implemented '
-    + bookSeats(selectedSeats : List<Seat>) : boolean
-    + getEndTime() : DateTime
-    ~ getFilm() : Film
-    /' getAvailableSeats() is used to load the GUI more efficiently, so we don't have to iterate through the list of
-      seats everytime we get to the booking view '/
+    + Screening(cinemaHall : CinemaHall, film : Film, screeningDate : LocalDate, screeningTime : LocalTime, endTime : LocalTime)
+    + selectSeats (selectedSeats : List<Seat>) : boolean
+    + bookSeats (selectedSeats : List<Seat>) : boolean
+    + getEndTime() : LocalTime
     + getAvailableSeats() : List<Seat>
     + getNrOfAvailableSeats() : int
-    ' Validation: Checks if seat is free '
-    + isSeatAvailable(seat : Seat): boolean
-    ' Validation: Checks if screening is in future '
-    + isScreeningInFuture(): boolean
-    ' Validation: Final validation before booking '
-    + isBookingAllowed(seats : List<Seat>): boolean
-    ~ getScreeningTime() : LocalDate
-    + setObservable(observable : ScreeningObservable) : void
+    - isSeatAvailable(seat : Seat) : boolean
+    + isScreeningInFuture() : boolean
+    + getCinemaHall() : CinemaHall
+    + getFilm() : Film
+    + getScreeningDate() : LocalDate
+    + getScreeningTime() : LocalTime
 }
 
 class Seat <<Model>> {
     - row : char
     - seatNumber : int
-    - status : SeatStatus
-    - observable : SeatObservable
+    - seatStatus : SeatStatus
     ---
-    + Seat(row : char, seatNumber : int, status : SeatStatus)
-    ' needs to be public so we can simulate the booking process'
-    + setStatus(status : SeatStatus) : void
+    + Seat(row : char, seatNumber : int, seatStatus : SeatStatus)
     + isAvailable() : boolean
-    + setObservable(observable : SeatObservable) : void
+    + getRow() : char
+    + getSeatNumber() : int
+    + getSeatStatus() : SeatStatus
+    + setSeatStatus(seatStatus : SeatStatus) : void
 }
 
 
@@ -101,13 +99,17 @@ class Cinema <<Model>> {
     - location : Location
     ---
     + Cinema(cinemaName : String, cinemaHalls : List<CinemaHall>, location : Location)
-    ~ findScreeningsByFilm(film : Film) : List<Screening>
-    ~ findScreeningsByDate(date : DateTime) : List<Screening>
-    ~ findScreeningsByLocation(location : Location) : List<Screening>
-    ~ findScreeningsByGenres(genres : List<Genre>) : List<Screening>
-    ~ findScreeningsByAgeRestriction(ageRestriction : AgeRestriction) : List<Screening>
-    ~ findScreeningsByLanguage(language : Language) : List<Screening>
+    + getAllScreenings() : List<Screening>
+    + findScreeningByFilm(film : Film) : List<Screening>
+    + findScreeningsByLocation(location : Location) : List<Screening>
+    + findScreeningsByDate(date : LocalDate) : List<Screening>
+    + findScreeningsByGenres(genres : List<Genre>) : List<Screening>
+    + findScreeningsByAgeRestriction(ageRestriction : AgeRestriction) : List<Screening>
+    + findScreeningsByLanguage(language : Language) : List<Screening>
+    + getName() : String
+    + getLocation() : Location
 }
+
 enum SeatStatus <<enumeration>> {
     FREE
     BOOKED
@@ -156,20 +158,16 @@ interface Observable <<Observable>> {
 }
 
 class SeatObservable <<Observable>> implements Observable {
-    - seat : Seat
-    - observers : List<Observer>
+    - observers : List<Observer<List<Seat>>>
     ---
-    + SeatObservable(seat : Seat)
     + addObserver(seatObserver : Observer) : void
     + removeObserver(seatObserver : Observer) : void
     + notifyObservers(oldStatus : SeatStatus, newStatus : SeatStatus) : void
 }
 
 class ScreeningObservable <<Observable>> implements Observable {
-    - screening : Screening
-    - observers : List<Observer>
+    - observers : List<Observer<List<Screening>>>
     ---
-    + ScreeningObservable(screening : Screening)
     + addObserver(screeningObserver : Observer) : void
     + removeObserver(screeningObserver : Observer) : void
     + notifyObservers(oldAvailableSeats : List<Seat>, newAvailableSeats : List<Seat>) : void
@@ -180,107 +178,141 @@ interface Observer <<Observer>> {
 }
 
 class SeatObserver <<Observer>> implements Observer {
-    - seat : Seat
-    - status : SeatStatus
-    ---
-    + SeatObserver(seat : Seat)
-    ~ update(oldStatus : SeatStatus, newStatus : SeatStatus) : void
+    + update(oldSeats : List<Seat>, newSeats : List<Seat>) : void
 }
 
 class ScreeningObserver <<Observer>> implements Observer {
-    - screening : Screening
-    - availableSeats : List<Seat>
-    ---
-    + ScreeningObserver(screening : Screening)
-    ~ update(oldAvailableSeats : List<Seat>, newAvailableSeats : List<Seat>) : void
+    + update(oldScreenings : List<Seat>, newScreenings : List<Seat>) : void
 }
 }
 
 package View{
 class LandingPageGUI <<View>> {
-    - filteredScreenings : List<Screening>
+    - observable : ScreeningObservable
+    - genreCheckItems : List<CheckMenuItem>
+    - genreMenuButton : MenuButton
+    - filmGrid : GridPane
+    - filmCount : int
+    - resetButton : Button
+    - languageFilter : ComboBox<Language>
+    - locationFilter : ComboBox<Location>
+    - ageRestrictionFilter : ComboBox<AgeRestriction>
+    - datePicker : DatePicker
+    - navManager : NavigationManager
     ---
-    + showLandingPage() : void
-    + filterScreenings(location : Location, genres : List<Genre>, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
-    ' Validation: Checks if date is valid format '
-    + isValidDate(date : DateTime): boolean
-    ' Validation: Checks if location is valid '
-    + isValidLocation(location : Location): boolean
-    ' Validation: Checks if genres are valid '
-    + isValidGenre(genres : List<Genre>): boolean
-    + displayNrOfAvailableSeats(screening : Screening): void
-    + updateScreeningList(screenings : List<Screening>) : void
-    + updateNrOfAvailableSeats(screening : Screening) : void
-    + getView() : Node
+    + getObservable() : ScreeningObservable
+    + initialize() : void
+    - initializeDatePicker() : void
+    - initializeGenreMultiSelect() : void
+    - updateGenreMenuButtonText() : void
+    + displayScreenings(screenings : List<Screening>) : void
+    + addFilm(film : Film) : void
+    - createImageView(film : Film) : ImageView
+    - createFilmDetailsBox(film : Film) : VBox
+    + showNoResultsFound() : void
+    + setFilterHandlers(onApply : Runnable, onReset : Runnable) : void
+    + getSelectedGenres() : List<Genre>
+    + getSelectedLanguage() : Language
+    + getSelectedLocation() : Location
+    + getSelectedAgeRestriction() : AgeRestriction
+    + getSelectedDate() : LocalDate
+    + resetFilterFields() : void
+    + setNavigationManager(navManager : NavigationManager) : void
 }
 
 class FilmDetailsGUI <<View>> {
     - film : Film
+    - contentBox : HBox
+    - accordion : Accordion
+    - navManager : NavigationManager
     ---
-    + showFilmDetails() : void
-    + setFilm(film : Film) : void
-    + getView() : Node
+    + FilmDetailsGUI(film : Film)
+    + viewFilmDetails(cinemas : List<Cinema>) : void
+    - createPosterImageView() : ImageView
+    - createFilmDetailsBox() : VBox
+    - createBottomBar() : HBox
+    - createScreeningsAccordion(allCinemas : List<Cinema>) : Accordion
+    - groupCinemasbyLocation(cinemas : List<Cinema>) : Map<String, List<Cinema>>
+    - createCinemaPane(cinema : Cinema, location : String) : TitledPane
+    - createScreeningBox(screening : Screening) : VBox
+    - createBoldLabel(text : String, value : String) : TextFlow
+    - loadPosterImage() : Image
+    + setNavigationManager(navManager : NavigationManager) : void
 }
 
 class BookingViewGUI <<View>> {
-    - selectedSeats : List<Seat>
-    - screening : Screening
+    - seatGrid : GridPane
+    - selectedCountLabel : Label
+    - bookSeatsButton : Button
+    - backButton : Button
+    - homeButton : Button
+    - seatButtonMap : Map<Button, Seat>
+    - navManager : NavigationManager
+    - currentScreening : Screening
     ---
-    + showBookingView() : void
-    + selectSeats(selectedSeats : List<Seat>) : void
-    + bookSeats(selectedSeats : List<Seat>): boolean
+    + initialize() : void
+    + setNavigationManager(navManager : NavigationManager) : void
     + setScreening(screening : Screening) : void
-    + displayAvailableSeats() : void
-    ' Validation: Checks seat limit '
-    + isSeatSelectionWithinAllowedLimit(seats : List<Seat>, maxSeatsPerBooking : int): boolean
-    + getView() : Node
+    + updateSelectedLabel() : void
+    + updateSeatButtonStyle(btn : Button, seat : Seat, isSelected : boolean) : void
+    + drawSeats(seats : List<Seat>) : void
+    - createRowLabel(row : char) : Label
+    + bookSeats() : void
+    + getSeatButton(seat : Seat) : Button
+    + getSeatButtonMap() : Map<Button, Seat>
+    + showError(message : String) : void
+    + showSuccess(message : String) : void
+    + updateAvailableSeats(seats : List<Seat>) : void
 }
 }
 
 package Controller {
 class LandingPageController <<Controller>> {
-    - cinema : Cinema
+    - cinemas : List<Cinema>
     - view : LandingPageGUI
+    - observable : ScreeningObservable
     - currentFilteredScreenings : List<Screening>
     ---
-    + LandingPageController(cinema : Cinema, view : LandingPageGUI)
-    + filterScreenings(location : Location, genres : List<Genre>, date : DateTime, ageRestriction : AgeRestriction, language : Language) : void
-    + resetFilters() : void
-    + getView() : Node
+    + LandingPageController(cinema : Cinema, view : LandingPageGUI, observable : ScreeningObservable, navManager : NavigationManager) : void
+    - getAllScreeningsFromAllCinemas() : List<Screening>
+    - handleApplyFilters() : void
+    - handleResetFilters() : void
 }
 
 class BookingController <<Controller>> {
     - view : BookingViewGUI
     - screening : Screening
+    - selectedSeats : List<Seat>
+    - seatObservable : SeatObservable
     ---
-    + BookingController(view : BookingViewGUI, screening : Screening) : void
-    + selectSeats(selectedSeats : List<Seat>) : void
-    + bookSeats(selectedSeats : List<Seat>) : boolean
-    + update(screening : Screening) : void
-    + update(seat : Seat) : void
-    + getView() : Node
+    + BookingController(view : BookingViewGUI, screening : Screening, seatObservable : SeatObservable) : void
+    + setupView() : void
+    + selectSeats(seat : Seat) : void
+    + bookSeats() : void
+    - updateSeatButtonStyle(seat : Seat, isSelected : boolean) : void
+    - formatSeatList(seats : List<Seat>) : String
 }
 
 class FilmDetailsController <<Controller>> {
     - view : FilmDetailsGUI
-    - film : Film
     ---
-    + FilmDetailsController(view : FilmDetailsGUI, film : Film) : void
+    + FilmDetailsController(film : Film, navManager : NavigationManager) : void
     + showFilmDetails() : void
-    + setFilm(film : Film) : void
-    + getView() : Node
 }
 
-OmniCinemaApp --> LandingPageController : creates
-OmniCinemaApp --> BookingController : creates
-OmniCinemaApp --> FilmDetailsController : creates
-OmniCinemaApp --> Cinema
+OmniCinemaApp ..> NavigationManager
+OmniCinemaApp ..> DataLoader
+OmniCinemaApp ..> LandingPageController
+NavigationManager ..> BookingController
+NavigationManager ..> FilmDetailsController
+NavigationManager ..> LandingPageController
 
-FilmDetailsController --> FilmDetailsGUI : controls
-BookingController --> BookingViewGUI : controls
-LandingPageController --> LandingPageGUI : controls
+FilmDetailsController --> FilmDetailsGUI
+BookingController --> BookingViewGUI
+LandingPageController --> LandingPageGUI
 
 LandingPageGUI ..> Screening
+LandingPageController ..> NavigationManager
 FilmDetailsGUI ..> Film
 BookingViewGUI ..> Screening
 BookingViewGUI ..> Seat
@@ -295,21 +327,12 @@ Film --> AgeRestriction
 Film --> Language
 Seat --> SeatStatus
 
-SeatObserver ..> Seat : observes
-ScreeningObserver ..> Screening : observes
+SeatObserver ..> Seat
+ScreeningObserver ..> Screening
 
-BookingController ..> SeatObservable : uses
-BookingController ..> ScreeningObservable : uses
-LandingPageController ..> ScreeningObservable : uses
-'Potentially FilmDetailsController if you were observing Film details
-
-'SeatObservable --|> Observable
-'ScreeningObservable --|> Observable
-'SeatObserver --|> Observer
-'ScreeningObserver --|> Observer
-
-'Cinema .[hidden]up. CinemaHall
-'LandingPageGUI .[hidden]right. CinemaHall
-'LandingPageController .[hidden]up. OmniCinemaApp
+BookingController ..> SeatObservable
+BookingController ..> ScreeningObservable
+LandingPageController ..> ScreeningObservable
+BookingViewGUI ..> SeatObserver
 
 @enduml

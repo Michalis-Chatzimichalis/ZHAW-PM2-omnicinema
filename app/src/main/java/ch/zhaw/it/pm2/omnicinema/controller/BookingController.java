@@ -76,11 +76,6 @@ public class BookingController {
         }
     }
 
-    /**
-     * Updates the seat button style based on whether the seat is selected or not.
-     * @param seat the seat being updated
-     * @param isSelected whether the seat is selected
-     */
     private void updateSeatButtonStyle(Seat seat, boolean isSelected) {
         Button seatButton = view.getSeatButton(seat);
         if (seatButton != null) {

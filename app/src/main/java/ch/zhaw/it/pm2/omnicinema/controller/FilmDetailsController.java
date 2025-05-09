@@ -12,9 +12,9 @@ public class FilmDetailsController {
     private final FilmDetailsGUI view;
 
 
-    public FilmDetailsController(Film film, NavigationManager nav) {
+    public FilmDetailsController(Film film, NavigationManager navigationManager) {
         this.view = new FilmDetailsGUI(film);
-        this.view.setNavigationManager(nav);
+        this.view.setNavigationManager(navigationManager);
     }
 
     /**

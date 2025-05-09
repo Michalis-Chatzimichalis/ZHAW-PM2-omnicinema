@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 
 public class FilmDetailsGUI {
 
-    private static final String SCREENING_STYLE = "-fx-background-color: #e8e8e8; -fx-padding: 10;";
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     private final Film film;
@@ -99,7 +98,13 @@ public class FilmDetailsGUI {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         HBox bar = new HBox(10, spacer, homeButton);
         bar.setPadding(new Insets(10));
-        homeButton.setOnAction(e -> navManager.navigateToLandingPage());
+        homeButton.setOnAction(e -> {
+            try {
+                navManager.navigateTo(NavigationManager.NavigationTarget.LANDING_PAGE, null);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
         return bar;
     }
 
@@ -142,7 +147,7 @@ public class FilmDetailsGUI {
         for (Cinema cinema : cinemasAtLocation.stream()
                 .sorted(Comparator.comparing(Cinema::getName))
                 .toList()) {
-            TitledPane cinemaPane = createCinemaPane(cinema, location);
+            TitledPane cinemaPane = createCinemaPane(cinema);
             if (!cinemaPane.isDisable()) {
                 hasScreenings = true;
             }
@@ -162,7 +167,7 @@ public class FilmDetailsGUI {
     }
 
 
-    private TitledPane createCinemaPane(Cinema cinema, String location) {
+    private TitledPane createCinemaPane(Cinema cinema) {
         List<Screening> screenings = cinema.findScreeningsByFilm(film).stream()
                 .filter(s -> s.getNrOfAvailableSeats() > 0)
                 .sorted(Comparator.comparing(Screening::getScreeningDate)
@@ -180,7 +185,7 @@ public class FilmDetailsGUI {
             pane.setText(cinema.getName() + " (No Screenings)");
         } else {
             for (Screening screening : screenings) {
-                VBox screeningEntry = createScreeningBox(screening, location);
+                VBox screeningEntry = createScreeningBox(screening);
                 contentBox.getChildren().add(screeningEntry);
             }
         }
@@ -189,9 +194,9 @@ public class FilmDetailsGUI {
     }
 
 
-    private VBox createScreeningBox(Screening screening, String location) {
+    private VBox createScreeningBox(Screening screening) {
         VBox screeningEntry = new VBox(5);
-        screeningEntry.setStyle(SCREENING_STYLE);
+        screeningEntry.setStyle("-fx-background-color: #e8e8e8; -fx-padding: 10;");
 
         screeningEntry.getChildren().addAll(
                 createBoldLabel("Date: ", screening.getScreeningDate().format(DATE_FORMAT)),

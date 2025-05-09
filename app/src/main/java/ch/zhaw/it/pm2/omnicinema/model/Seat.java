@@ -16,10 +16,6 @@ public class Seat {
         return seatStatus == SeatStatus.FREE;
     }
 
-    public Seat getSeat() {
-        return this;
-    }
-
     public char getRow() {
         return row;
     }
