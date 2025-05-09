@@ -1,9 +1,7 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
-import ch.zhaw.it.pm2.omnicinema.NavigationManager;
-import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
+import ch.zhaw.it.pm2.omnicinema.controller.LandingPageService;
 import ch.zhaw.it.pm2.omnicinema.model.*;
-import ch.zhaw.it.pm2.omnicinema.observer.*;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -21,7 +19,7 @@ import java.util.List;
 import java.util.Objects;
 
 
-public class LandingPageGUI {
+public class LandingPageController {
     //private final Observable<List<Screening>> observable = new BaseObservable<>(){};
     private final List<CheckMenuItem> genreCheckItems = new ArrayList<>();
     @FXML
@@ -45,7 +43,7 @@ public class LandingPageGUI {
 
     private NavigationManager navManager;
 
-    private LandingPageController controller;
+    private LandingPageService controller;
 
 
     /**
@@ -71,13 +69,13 @@ public class LandingPageGUI {
         });
     }
 
-    public void setLandingPageController(LandingPageController controller) {
+    public void setLandingPageController(LandingPageService controller) {
         this.controller = controller;
         controller.getObservable().addObserver((oldScreenings, newScreenings) -> {
             if (newScreenings.isEmpty()) {
-                LandingPageGUI.this.showNoResultsFound();
+                LandingPageController.this.showNoResultsFound();
             } else {
-                LandingPageGUI.this.displayScreenings(newScreenings);
+                LandingPageController.this.displayScreenings(newScreenings);
             }
         });
 

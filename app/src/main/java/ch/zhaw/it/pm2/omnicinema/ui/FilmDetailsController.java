@@ -1,6 +1,5 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
-import ch.zhaw.it.pm2.omnicinema.NavigationManager;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
@@ -19,7 +18,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class FilmDetailsGUI {
+public class FilmDetailsController {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
@@ -34,7 +33,7 @@ public class FilmDetailsGUI {
 
     private NavigationManager navManager;
 
-    public FilmDetailsGUI(Film film) {
+    public FilmDetailsController(Film film) {
         this.film = film;
     }
 

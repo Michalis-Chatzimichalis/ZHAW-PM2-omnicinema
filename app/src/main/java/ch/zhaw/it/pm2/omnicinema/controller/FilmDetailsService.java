@@ -1,19 +1,18 @@
 package ch.zhaw.it.pm2.omnicinema.controller;
 
-import ch.zhaw.it.pm2.omnicinema.NavigationManager;
+import ch.zhaw.it.pm2.omnicinema.ui.NavigationManager;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
-import ch.zhaw.it.pm2.omnicinema.ui.FilmDetailsGUI;
 import javafx.scene.Scene;
 
 import java.util.List;
 
-public class FilmDetailsController {
-    private final FilmDetailsGUI view;
+public class FilmDetailsService {
+    private final ch.zhaw.it.pm2.omnicinema.ui.FilmDetailsController view;
 
 
-    public FilmDetailsController(Film film, NavigationManager navigationManager) {
-        this.view = new FilmDetailsGUI(film);
+    public FilmDetailsService(Film film, NavigationManager navigationManager) {
+        this.view = new ch.zhaw.it.pm2.omnicinema.ui.FilmDetailsController(film);
         this.view.setNavigationManager(navigationManager);
     }
 

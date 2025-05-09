@@ -1,10 +1,10 @@
-package ch.zhaw.it.pm2.omnicinema;
+package ch.zhaw.it.pm2.omnicinema.model;
 
-import ch.zhaw.it.pm2.omnicinema.model.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -21,15 +21,15 @@ public class DataLoader {
      * @return List of Cinema objects with their screenings.
      * @throws Exception if there is an error loading or parsing the data.
      */
-    public List<Cinema> loadCinemasWithScreenings() throws Exception {
-        JsonNode root = loadJsonRoot();
+    public List<Cinema> loadCinemasWithScreenings(String filePath) throws IOException {
+        JsonNode root = loadJsonRoot(filePath);
         Map<String, Film> filmMap = parseFilms(root.get("films"));
         return parseCinemas(root.get("cinemas"), filmMap);
     }
 
-    private JsonNode loadJsonRoot() throws Exception {
-        InputStream is = DataLoader.class.getClassLoader().getResourceAsStream("data/data.json");
-        if (is == null) throw new IllegalStateException("data.json not found");
+    private JsonNode loadJsonRoot(String filePath) throws IOException {
+        InputStream is = DataLoader.class.getClassLoader().getResourceAsStream(filePath);
+        if (is == null) throw new IOException("data.json not found");
         return new ObjectMapper().readTree(is);
     }
 

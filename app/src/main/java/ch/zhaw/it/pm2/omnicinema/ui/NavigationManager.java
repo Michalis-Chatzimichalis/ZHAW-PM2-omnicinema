@@ -1,11 +1,10 @@
-package ch.zhaw.it.pm2.omnicinema;
+package ch.zhaw.it.pm2.omnicinema.ui;
 
-import ch.zhaw.it.pm2.omnicinema.controller.BookingController;
-import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsController;
+import ch.zhaw.it.pm2.omnicinema.controller.BookingService;
+import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsService;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
-import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -55,7 +54,7 @@ public class NavigationManager {
 
 
     private void navigateToFilmDetails(Film film) throws IOException {
-        FilmDetailsController controller = new FilmDetailsController(film, this);
+        FilmDetailsService controller = new FilmDetailsService(film, this);
         Scene scene = controller.showFilmDetails(allCinemas);
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -64,11 +63,10 @@ public class NavigationManager {
     private void navigateToBooking(Screening screening) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/BookingViewGUI.fxml"));
         Scene bookingScene = new Scene(loader.load(), 1100, 750);
-        BookingViewGUI view = loader.getController();
+        BookingViewController view = loader.getController();
         view.setNavigationManager(this);
         view.setScreening(screening);
-        BookingController controller = new BookingController(view, screening);
-        controller.setupView();
+        BookingService controller = new BookingService(screening);
         primaryStage.setScene(bookingScene);
         primaryStage.show();
     }

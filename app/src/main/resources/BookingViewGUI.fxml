@@ -5,7 +5,7 @@
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI">
+            fx:controller="ch.zhaw.it.pm2.omnicinema.ui.BookingViewController">
 
     <top>
         <VBox alignment="CENTER" spacing="5" BorderPane.alignment="CENTER">
@@ -19,7 +19,6 @@
     </top>
 
     <center>
-        <!-- Center the grid pane itself -->
         <StackPane BorderPane.alignment="CENTER">
             <GridPane fx:id="seatGrid"
                       alignment="CENTER"
@@ -50,7 +49,7 @@
 
             <HBox spacing="10" alignment="CENTER">
                 <Label fx:id="selectedCountLabel" text="Selected Seats: 0"/>
-                <Button fx:id="bookSeatsButton" text="Book Seats" onAction="#bookSeats"/>
+                <Button fx:id="bookSeatsButton" text="Book Seats"/>
             </HBox>
             <HBox spacing="10" alignment="CENTER">
                 <Button fx:id="backButton" text="Back"/>
