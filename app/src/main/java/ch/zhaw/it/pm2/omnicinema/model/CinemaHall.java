@@ -45,7 +45,7 @@ public class CinemaHall {
         return Collections.unmodifiableList(seats);
     }
 
-    public List<Screening> getScreenings() {
+    List<Screening> getScreenings() {
         return Collections.unmodifiableList(screenings);
     }
 }
