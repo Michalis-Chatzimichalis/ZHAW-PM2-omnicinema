@@ -18,16 +18,16 @@ repositories {
 
 dependencies {
     // Use JUnit Jupiter for testing.
-    testImplementation(libs.junit.jupiter)
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.11.1")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(libs.junit.jupiter.params)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     // This dependency is used by the application.
     implementation(libs.guava)
+
     // Jackson for JSON parsing
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
-    implementation("com.fasterxml.jackson.core:jackson-annotations:2.15.2")
-    implementation("com.fasterxml.jackson.core:jackson-core:2.15.2")
+    implementation(libs.jackson.databind)
+    implementation(libs.jackson.annotations)
+    implementation(libs.jackson.core)
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -38,7 +38,7 @@ java {
 }
 
 javafx {
-    version = "21.0.6"
+    version = libs.versions.javafx.get()
     modules("javafx.controls", "javafx.fxml")
 }
 
