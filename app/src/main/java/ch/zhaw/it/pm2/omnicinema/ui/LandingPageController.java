@@ -1,9 +1,7 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
-import ch.zhaw.it.pm2.omnicinema.NavigationManager;
+import ch.zhaw.it.pm2.omnicinema.controller.LandingPageService;
 import ch.zhaw.it.pm2.omnicinema.model.*;
-import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
-import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -21,8 +19,7 @@ import java.util.List;
 import java.util.Objects;
 
 
-public class LandingPageGUI {
-    private final ScreeningObservable observable = new ScreeningObservable();
+public class LandingPageController {
     private final List<CheckMenuItem> genreCheckItems = new ArrayList<>();
     @FXML
     private MenuButton genreMenuButton;
@@ -45,16 +42,14 @@ public class LandingPageGUI {
 
     private NavigationManager navManager;
 
-    public ScreeningObservable getObservable() {
-        return observable;
-    }
+    private LandingPageService service;
+
 
     /**
      * Initializes the GUI and sets up the observer pattern.
      */
     @FXML
     public void initialize() {
-        observable.addObserver(new ScreeningObserver(this));
         initializeDatePicker();
         initializeGenreMultiSelect();
     }
@@ -71,6 +66,32 @@ public class LandingPageGUI {
                 }
             }
         });
+    }
+
+    public void setLandingPageService(LandingPageService service) {
+        this.service = service;
+        service.getObservable().addObserver((oldScreenings, newScreenings) -> {
+            if (newScreenings.isEmpty()) {
+                LandingPageController.this.showNoResultsFound();
+            } else {
+                LandingPageController.this.displayScreenings(newScreenings);
+            }
+        });
+
+        setFilterHandlers(
+                () -> service.handleApplyFilters(
+                        getSelectedGenre(),
+                        getSelectedLanguage(),
+                        getSelectedLocation(),
+                        getSelectedAgeRestriction(),
+                        getSelectedDate()
+                ),
+                () -> {
+                    resetFilterFields();
+                    service.handleResetFilters();
+                }
+        );
+        displayScreenings(service.getCurrentFilteredScreenings());
     }
 
     /**
@@ -222,7 +243,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public List<Genre> getSelectedGenre() {
+    private List<Genre> getSelectedGenre() {
         return genreCheckItems.stream()
                 .filter(CheckMenuItem::isSelected)
                 .map(item -> (Genre) item.getUserData())
@@ -234,7 +255,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public Language getSelectedLanguage() {
+    private Language getSelectedLanguage() {
         return languageFilter.getValue();
     }
 
@@ -243,7 +264,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public Location getSelectedLocation() {
+    private Location getSelectedLocation() {
         return locationFilter.getValue();
     }
 
@@ -252,7 +273,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public AgeRestriction getSelectedAgeRestriction() {
+    private AgeRestriction getSelectedAgeRestriction() {
         return ageRestrictionFilter.getValue();
     }
 
@@ -261,14 +282,14 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public LocalDate getSelectedDate() {
+    private LocalDate getSelectedDate() {
         return dateFilter.getValue();
     }
 
     /**
      * Resets all filter fields to their default state.
      */
-    public void resetFilterFields() {
+    private void resetFilterFields() {
         genreCheckItems.forEach(item -> item.setSelected(false));
         updateGenreMenuButtonText();
         languageFilter.setValue(null);

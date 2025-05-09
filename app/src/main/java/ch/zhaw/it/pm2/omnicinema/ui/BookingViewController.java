@@ -1,6 +1,6 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
-import ch.zhaw.it.pm2.omnicinema.NavigationManager;
+import ch.zhaw.it.pm2.omnicinema.controller.BookingService;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
 import ch.zhaw.it.pm2.omnicinema.model.Seat;
 import javafx.fxml.FXML;
@@ -12,7 +12,7 @@ import javafx.scene.layout.GridPane;
 import java.io.IOException;
 import java.util.*;
 
-public class BookingViewGUI {
+public class BookingViewController {
 
     @FXML
     private GridPane seatGrid;
@@ -28,11 +28,8 @@ public class BookingViewGUI {
     private final Map<Button, Seat> seatButtonMap = new HashMap<>();
     private NavigationManager navManager;
     private Screening currentScreening;
+    private BookingService bookingService;
 
-    /**
-     * Initializes the BookingViewGUI.
-     * This method sets up the action listeners for the buttons.
-     */
     public void initialize() {
         backButton.setOnAction(e -> {
             if (navManager != null && currentScreening != null) {
@@ -55,47 +52,47 @@ public class BookingViewGUI {
         });
     }
 
-    /**
-     * Sets the NavigationManager for this view.
-     * This method is called to enable navigation from this view.
-     *
-     * @param navManager The NavigationManager instance to be set
-     */
+    public void setBookingService(BookingService bookingService) {
+        this.bookingService = bookingService;
+        bookingService.getObservable().addObserver((oldSeats, newSeats) -> {
+            if (newSeats.isEmpty()) {
+                BookingViewController.this.showError("No available seats found.");
+            } else {
+                BookingViewController.this.drawSeats(newSeats);
+            }
+        });
+    }
+
     public void setNavigationManager(NavigationManager navManager) {
         this.navManager = navManager;
     }
 
-    /**
-     * Sets the current screening and draws the seats for that screening.
-     * This method is called when a new screening is selected.
-     *
-     * @param screening The Screening object containing the seat information
-     */
     public void setScreening(Screening screening) {
         this.currentScreening = screening;
+        this.bookingService = new BookingService(screening);
+
         if (screening != null && screening.getCinemaHall() != null) {
             drawSeats(screening.getCinemaHall().getSeats());
         }
+
+        bookSeatsButton.setOnAction(e -> handleBooking());
     }
 
-    /**
-     * Updates the label displaying the number of selected seats.
-     * This method is called whenever the selection changes.
-     *
-     * @param selectedSeatsCount The number of currently selected seats
-     */
+    private void handleBooking() {
+        if (bookingService.bookSeats()) {
+            showSuccess("Seats booked successfully ✅\n" + bookingService.getFormattedSelectedSeats());
+            bookingService.clearSelectedSeats();
+            updateSelectedLabel(0);
+            drawSeats(currentScreening.getCinemaHall().getSeats());
+        } else {
+            showError("Booking failed. Please try again ❌");
+        }
+    }
+
     public void updateSelectedLabel(int selectedSeatsCount) {
         selectedCountLabel.setText("Selected Seats: " + selectedSeatsCount);
     }
 
-    /**
-     * Updates the style of the seat button based on its selection state.
-     * This method is called when a seat is selected or deselected.
-     *
-     * @param btn The button representing the seat
-     * @param seat The Seat object associated with the button
-     * @param isSelected True if the seat is selected, false otherwise
-     */
     public void updateSeatButtonStyle(Button btn, Seat seat, boolean isSelected) {
         if (isSelected) {
             btn.setStyle("-fx-background-color: #2196F3;");
@@ -104,13 +101,6 @@ public class BookingViewGUI {
         }
     }
 
-    /**
-     * Draws the seats in the grid pane.
-     * Seats are grouped by row and sorted by seat number within each row.
-     * The layout is centered based on the maximum number of seats in any row.
-     *
-     * @param seats List of Seat objects to be displayed
-     */
     public void drawSeats(List<Seat> seats) {
         seatGrid.getChildren().clear();
         seatButtonMap.clear();
@@ -139,6 +129,13 @@ public class BookingViewGUI {
                 Button seatButton = createSeatButton(seat);
                 seatGrid.add(seatButton, i + offset + 1, rowIndex);
                 seatButtonMap.put(seatButton, seat);
+
+                seatButton.setOnAction(e -> {
+                    boolean isSelected = bookingService.toggleSeatSelection(seat);
+                    updateSeatButtonStyle(seatButton, seat, isSelected);
+                    updateSelectedLabel(bookingService.getSelectedSeats().size());
+                    bookSeatsButton.setDisable(bookingService.getSelectedSeats().isEmpty());
+                });
             }
 
             rowIndex++;
@@ -166,47 +163,6 @@ public class BookingViewGUI {
         return btn;
     }
 
-    /**
-     * Sets up the action for the seat buttons.
-     * When a seat button is clicked, it toggles the selection state of the seat.
-     */
-    public void bookSeats() {
-        bookSeatsButton.setDisable(true);
-        drawSeats(Collections.emptyList());
-    }
-
-    public Button getBookSeatsButton() {
-        return bookSeatsButton;
-    }
-
-    /**
-     * Returns the button associated with a given seat.
-     *
-     * @param seat The Seat object for which to find the button
-     * @return Button associated with the seat, or null if not found
-     */
-    public Button getSeatButton(Seat seat) {
-        return seatButtonMap.entrySet().stream()
-                .filter(entry -> entry.getValue().equals(seat))
-                .map(Map.Entry::getKey)
-                .findFirst()
-                .orElse(null);
-    }
-
-    /**
-     * Returns the map of seat buttons to their corresponding Seat objects.
-     *
-     * @return Map of Button to Seat
-     */
-    public Map<Button, Seat> getSeatButtonMap() {
-        return seatButtonMap;
-    }
-
-    /**
-     * Displays an error message to the user.
-     *
-     * @param message The message to be displayed
-     */
     public void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Booking Error");
@@ -214,11 +170,6 @@ public class BookingViewGUI {
         alert.showAndWait();
     }
 
-    /**
-     * Displays a success message to the user.
-     *
-     * @param message The message to be displayed
-     */
     public void showSuccess(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Booking Successful");
@@ -226,12 +177,6 @@ public class BookingViewGUI {
         alert.showAndWait();
     }
 
-    /**
-     * Updates the available seats in the view.
-     * This method is called from the observer, when the seat availability changes.
-     *
-     * @param newSeats The updated list of available seats
-     */
     public void updateAvailableSeats(List<Seat> newSeats) {
         drawSeats(newSeats);
     }

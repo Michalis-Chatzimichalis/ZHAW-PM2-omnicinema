@@ -1,0 +1,93 @@
+package ch.zhaw.it.pm2.omnicinema.controller;
+
+import ch.zhaw.it.pm2.omnicinema.model.*;
+import ch.zhaw.it.pm2.omnicinema.observer.BaseObservable;
+import ch.zhaw.it.pm2.omnicinema.observer.Observable;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class LandingPageService {
+
+    private final List<Cinema> cinemas;
+    private final Observable<List<Screening>> observable = new BaseObservable<>();
+    private List<Screening> currentFilteredScreenings = new ArrayList<>();
+
+    public LandingPageService(List<Cinema> cinemas) {
+        this.cinemas = cinemas;
+        setCurrentFilteredScreenings(getAllScreeningsFromAllCinemas());
+    }
+
+    public Observable<List<Screening>> getObservable() {
+        return observable;
+    }
+
+    private List<Screening> getAllScreeningsFromAllCinemas() {
+        List<Screening> all = new ArrayList<>();
+        for (Cinema cinema : cinemas) {
+            all.addAll(cinema.getAllScreenings());
+        }
+        return all;
+    }
+
+    private void setCurrentFilteredScreenings(List<Screening> filteredScreenings) {
+        ArrayList<Screening> oldState = new ArrayList<>(currentFilteredScreenings);
+        this.currentFilteredScreenings = filteredScreenings;
+        observable.notifyObservers(oldState, currentFilteredScreenings);
+    }
+
+    public void handleApplyFilters(List<Genre> genres, Language language, Location location, AgeRestriction age, LocalDate date) {
+        List<Screening> filteredScreenings = getAllScreeningsFromAllCinemas();
+
+        if (!genres.isEmpty()) {
+            List<Screening> genreFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                genreFiltered.addAll(cinema.findScreeningsByGenres(genres));
+            }
+            filteredScreenings.retainAll(genreFiltered);
+        }
+
+        if (language != null) {
+            List<Screening> langFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                langFiltered.addAll(cinema.findScreeningsByLanguage(language));
+            }
+            filteredScreenings.retainAll(langFiltered);
+        }
+
+        if (location != null) {
+            List<Screening> locationFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                locationFiltered.addAll(cinema.findScreeningsByLocation(location));
+            }
+            filteredScreenings.retainAll(locationFiltered);
+        }
+
+        if (age != null) {
+            List<Screening> ageFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                ageFiltered.addAll(cinema.findScreeningsByAgeRestriction(age));
+            }
+            filteredScreenings.retainAll(ageFiltered);
+        }
+
+        if (date != null) {
+            List<Screening> dateFiltered = new ArrayList<>();
+            for (Cinema cinema : cinemas) {
+                dateFiltered.addAll(cinema.findScreeningsByDate(date));
+            }
+            filteredScreenings.retainAll(dateFiltered);
+        }
+
+        this.setCurrentFilteredScreenings(filteredScreenings);
+    }
+
+    public void handleResetFilters() {
+        this.setCurrentFilteredScreenings(getAllScreeningsFromAllCinemas());
+    }
+
+    public List<Screening> getCurrentFilteredScreenings() {
+        return currentFilteredScreenings;
+    }
+}
