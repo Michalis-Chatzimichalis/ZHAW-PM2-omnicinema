@@ -7,6 +7,9 @@ public class Seat {
     private SeatStatus seatStatus;
 
     public Seat(char row, int seatNumber, SeatStatus seatStatus) {
+        if (seatNumber <= 0) {
+            throw new IllegalArgumentException("Seat number must be greater than 0.");
+        }
         this.row = row;
         this.seatNumber = seatNumber;
         this.seatStatus = seatStatus;

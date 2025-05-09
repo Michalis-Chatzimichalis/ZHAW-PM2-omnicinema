@@ -48,13 +48,14 @@ und alle Funktionen wie erwartet arbeiten. Dies minimiert das Risiko von Fehlern
 
 Bei diesen Testfällen wird kein Mocking verwendet, da die Klasse nur einfache Daten beinhaltet.
 
-| Methode                        | Testfall-ID | Testfall                      | Method parameter | Initial object state | Expected result                                  |
-|--------------------------------|-------------|-------------------------------|------------------|----------------------|--------------------------------------------------|
-| `Seat(char, int, SEATSTATUS)`  | TF_SEAT_01  | 1: Invalid parameter          | null             | -                    | NullPointerException, state not changed          |
-| `Seat(char, int, SEATSTATUS)`  | TF_SEAT_02  | 2: Invalid char parameter     | "BB",4,BOOKED    | -                    | CheckedException, row must be single character   |
-| `Seat(char, int, SEATSTATUS)`  | TF_SEAT_03  | 3: Valid parameter            | "A",2,FREE       | -                    | Seat A2 created with status FREE                 |
-| `Seat(char, int, SEATSTATUS)`  | TF_SEAT_04  | 4: Valid parameter            | "B",4,BOOKED     | -                    | Seat B4 created with status BOOKED               |
-| `Seat(char, int, SEATSTATUS)`  | TF_SEAT_05  | 5: Out of range int parameter | "B",-1,FREE      | -                    | CheckedException, Seat Number cannot be negative |
+| Methode                       | Testfall-ID | Testfall                      | Method parameter              | Initial object state       | Expected result                                            |
+|-------------------------------|-------------|-------------------------------|-------------------------------|----------------------------|------------------------------------------------------------|
+| `Seat(char, int, SEATSTATUS)` | TF_SEAT_01  | Invalid parameter             | null                          | -                          | NullPointerException, state not changed                    |
+| `Seat(char, int, SEATSTATUS)` | TF_SEAT_02  | Invalid char parameter        | "BB",4,BOOKED                 | -                          | IllegalArgumentException, row must be single character     |
+| `Seat(char, int, SEATSTATUS)` | TF_SEAT_03  | Invalid int parameter         | "B",-1,FREE                   | -                          | IllegalArgumentException, Seat Number cannot be negative   |
+| `Seat(char, int, SEATSTATUS)` | TF_SEAT_04  | Valid parameter Status Free   | "A",2,FREE                    | -                          | Seat A2 created with status FREE                           |
+| `Seat(char, int, SEATSTATUS)` | TF_SEAT_05  | Valid parameter Status Booked | "B",4,BOOKED                  | -                          | Seat B4 created with status BOOKED                         |
+| `isAvailable(boolean)`        | TF_SEAT_06  | Valid return of boolean       | "FREE, true", "BOOKED, false" | row('A') and seatNumber(1) | For seat Free, return true; For seat Booked, return false. |
 
 ### Äquivalenzklassen für die Klasse Cinema
 
