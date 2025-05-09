@@ -1,9 +1,9 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
 import ch.zhaw.it.pm2.omnicinema.NavigationManager;
+import ch.zhaw.it.pm2.omnicinema.controller.LandingPageController;
 import ch.zhaw.it.pm2.omnicinema.model.*;
-import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObservable;
-import ch.zhaw.it.pm2.omnicinema.observer.ScreeningObserver;
+import ch.zhaw.it.pm2.omnicinema.observer.*;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -22,7 +22,7 @@ import java.util.Objects;
 
 
 public class LandingPageGUI {
-    private final ScreeningObservable observable = new ScreeningObservable();
+    //private final Observable<List<Screening>> observable = new BaseObservable<>(){};
     private final List<CheckMenuItem> genreCheckItems = new ArrayList<>();
     @FXML
     private MenuButton genreMenuButton;
@@ -45,16 +45,14 @@ public class LandingPageGUI {
 
     private NavigationManager navManager;
 
-    public ScreeningObservable getObservable() {
-        return observable;
-    }
+    private LandingPageController controller;
+
 
     /**
      * Initializes the GUI and sets up the observer pattern.
      */
     @FXML
     public void initialize() {
-        observable.addObserver(new ScreeningObserver(this));
         initializeDatePicker();
         initializeGenreMultiSelect();
     }
@@ -69,6 +67,17 @@ public class LandingPageGUI {
                     setDisable(true);
                     setStyle("-fx-background-color: #d3d3d3;");
                 }
+            }
+        });
+    }
+
+    public void setLandingPageController(LandingPageController controller) {
+        this.controller = controller;
+        controller.getObservable().addObserver((oldScreenings, newScreenings) -> {
+            if (newScreenings.isEmpty()) {
+                LandingPageGUI.this.showNoResultsFound();
+            } else {
+                LandingPageGUI.this.displayScreenings(newScreenings);
             }
         });
     }
