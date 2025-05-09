@@ -52,7 +52,6 @@ public class BookingController {
             view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
         } else if (seat.isAvailable()) {
             selectedSeats.add(seat);
-            System.out.println("Selected seats: " + formatSeatList(selectedSeats));
             updateSeatButtonStyle(seat, true);
             view.updateSelectedLabel(selectedSeats.size());
             view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
@@ -66,7 +65,6 @@ public class BookingController {
     public void bookSeats() {
         if (screening.bookSeats(selectedSeats)) {
             view.bookSeats();
-            System.out.println("Booked seats: " + formatSeatList(selectedSeats) + " for screening: " + screening.getFilm().title() + "\nThank you for your booking!");
             selectedSeats.clear();
             view.updateSelectedLabel(0);
             view.showSuccess("Seats booked successfully ✅");
