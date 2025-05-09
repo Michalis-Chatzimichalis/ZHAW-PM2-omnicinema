@@ -1,48 +1,62 @@
 # Testkonzept
 
 <!-- TOC -->
-* [Was wird getestet?](#was-wird-getestet)
-* [Wie wird getestet?](#wie-wird-getestet)
-* [Wer wird die Tests entwickeln und ausführen?](#wer-wird-die-tests-entwickeln-und-ausführen)
-* [Wann werden die Tests entwickelt und ausgeführt?](#wann-werden-die-tests-entwickelt-und-ausgeführt)
-* [Testfälle](#testfälle)
-  * [Bemerkung](#bemerkung)
-  * [Äquivalenzklassen für die Klasse Seat](#äquivalenzklassen-für-die-klasse-seat)
-  * [Äquivalenzklassen für die Klasse Cinema](#äquivalenzklassen-für-die-klasse-cinema)
-  * [Äquivalenzklassen für die Klasse CinemaHall](#äquivalenzklassen-für-die-klasse-cinemahall)
-  * [Äquivalenzklassen für die Klasse Screening](#äquivalenzklassen-für-die-klasse-screening)
-  * [Äquivalenzklassen für die Klasse BookingController](#äquivalenzklassen-für-die-klasse-bookingcontroller)
-  * [Äquivalenzklassen für die Klasse LandingpageController](#äquivalenzklassen-für-die-klasse-landingpagecontroller)
+* [Testkonzept](#testkonzept)
+  * [Was wird getestet?](#was-wird-getestet)
+  * [Wie wird getestet?](#wie-wird-getestet)
+  * [Wer wird die Tests entwickeln und ausführen?](#wer-wird-die-tests-entwickeln-und-ausführen)
+  * [Wann werden die Tests entwickelt und ausgeführt?](#wann-werden-die-tests-entwickelt-und-ausgeführt)
+  * [Testfälle](#testfälle)
+    * [Bemerkung](#bemerkung)
+    * [Äquivalenzklassen für die Klasse Seat](#äquivalenzklassen-für-die-klasse-seat)
+    * [Äquivalenzklassen für die Klasse Cinema](#äquivalenzklassen-für-die-klasse-cinema)
+    * [Äquivalenzklassen für die Klasse CinemaHall](#äquivalenzklassen-für-die-klasse-cinemahall)
+    * [Äquivalenzklassen für die Klasse Screening](#äquivalenzklassen-für-die-klasse-screening)
+    * [Äquivalenzklassen für die Klasse BookingController](#äquivalenzklassen-für-die-klasse-bookingcontroller)
+    * [Äquivalenzklassen für die Klasse LandingpageController](#äquivalenzklassen-für-die-klasse-landingpagecontroller)
 <!-- TOC -->
 
-
 ## Was wird getestet?
-Getestet werden alle relevanten Code-Artefakte. Ausgenommen davon sind einfache sowie einfache Getter-/Setter-Methoden und GUI-Klasse, da diese keine Logik beinhalten.g
-Getter-/Setter welche mit einer Logik verbunden werden, sind im Testkonzept mit den entsprechenden Äquivalenzklassen erwähnt. 
+
+Getestet werden alle relevanten Code-Artefakte. Ausgenommen davon sind einfache sowie einfache Getter-/Setter-Methoden
+und GUI-Klasse, da diese keine Logik beinhalten.g
+Getter-/Setter welche mit einer Logik verbunden werden, sind im Testkonzept mit den entsprechenden Äquivalenzklassen
+erwähnt.
 Dadurch wissen wir, welche einzelnen Programmteile bereits funktionieren oder sich nicht wie erwartet verhalten.
+
 ## Wie wird getestet?
+
 Die Unit Tests werden wir mit JUnit entwickeln. Diese Tests werden automatisiert
 durchgeführt werden können. Sollten wir zu einem späteren Zeitpunkt unser Spiel erweitern,
 werden die automatisierten Tests bestätigen, ob bis dahin noch alles funktioniert wie
 erwartet.
+
 ## Wer wird die Tests entwickeln und ausführen?
+
 Tests für eine spezifische Klasse oder Funktionalität sollen, wenn möglich, stets von jemand
 anderem geschrieben werden. Dies soll zu einer Art Black-Box Testing führen, bei dem nur
 die erwarteten Inputs, Outputs und Zustände überprüft werden, ohne die interne Struktur zu
-kennen. 
-Durchgeführt werden die Tests dann von einem beliebigen Teammitglied. 
+kennen.
+Durchgeführt werden die Tests dann von einem beliebigen Teammitglied.
+
 ## Wann werden die Tests entwickelt und ausgeführt?
-Die Ausführung der Tests erfolgt am Ende des Entwicklungsprozesses, nachdem die Software vollständig implementiert und integriert wurde.
-Durch die Durchführung der Tests am Ende wird sichergestellt, dass die gesamte Software gründlich geprüft wird 
+
+Die Ausführung der Tests erfolgt am Ende des Entwicklungsprozesses, nachdem die Software vollständig implementiert und
+integriert wurde.
+Durch die Durchführung der Tests am Ende wird sichergestellt, dass die gesamte Software gründlich geprüft wird
 und alle Funktionen wie erwartet arbeiten. Dies minimiert das Risiko von Fehlern und Problemen nach der Freigabe.
 
 ## Testfälle
 
 ### Bemerkung
-* Da Film eine **Record-Klasse** ist, die keinerlei Logik erhält und nur die Filme abspeichert, sind keine Testfälle nötig.
-* Die **GUI Klassen** werden nicht über automatisierte Tests getestet, da sie nur die Darstellung der Daten beinhalten und keine Logik.
+
+* Da Film eine **Record-Klasse** ist, die keinerlei Logik erhält und nur die Filme abspeichert, sind keine Testfälle
+  nötig.
+* Die **GUI Klassen** werden nicht über automatisierte Tests getestet, da sie nur die Darstellung der Daten beinhalten
+  und keine Logik.
 * Die Tests werden mit Mockito und JUnit5 durchgeführt.
-* Fürs Testing werden wir bei Bedarf parameterized Tests verwenden [siehe Beschreibung für mehr.](https://www.baeldung.com/parameterized-tests-junit-5)
+* Fürs Testing werden wir bei Bedarf parameterized Tests
+  verwenden [siehe Beschreibung für mehr.](https://www.baeldung.com/parameterized-tests-junit-5)
 
 ### Äquivalenzklassen für die Klasse Seat
 
@@ -59,21 +73,23 @@ Bei diesen Testfällen wird kein Mocking verwendet, da die Klasse nur einfache D
 
 ### Äquivalenzklassen für die Klasse Cinema
 
-Bei diesen Testfällen wird bei den Methoden `findScreeningsByDate(DateTime)` und `findScreeningsByFilm(Film)` Mocking verwendet, damit die komplette Logik 
-eine / mehrere Screenings zu initialisieren, effizienter gemacht werden kann.
+Bei diesen Testfällen wird bei fast allen Methoden, ausser beim Testfall mit der ID `TF_CINE_02` Mocking verwendet,
+damit die komplette Logik
+vor allem bei Erstellung von CinemaHalls, effizienter gemacht werden kann. Bei `TF_CINE_02` wird kein Mocking verwendet,
+da die CinemaHalls Liste leer ist.
 
-| Methode                                      | Testfall-ID | Testfall                                   | Method parameter          | Initial object state | Expected result                                   |
-|----------------------------------------------|-------------|--------------------------------------------|---------------------------|----------------------|---------------------------------------------------|
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_01  | 1: Invalid name parameter                  | null                      | -                    | NullPointerException, state not changed           |
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_02  | 2: Invalid list parameter                  | "Cinema1, [], BUELACH     | -                    | CheckedException, list is empty                   |
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_03  | 3: Valid parameters                        | "Cinema1", [1,2], BUELACH | any                  | Cinema creation                                   |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_07  | 1: Invalid parameter                       | null                      | -                    | NullPointerException, state not changed           |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_08  | 2: Valid parameter                         | 30.08.2025                |                      | Return films that have screenings on that date    |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_09  | 3: Valid parameter (no Screenings at date) | 25.11.2025                |                      | Return empty list                                 |
-| `findScreeningsByFilm(Film)`                 | TF_CINE_10  | 1: Invalid parameter                       | null                      | -                    | NullPointerException, state not changed           |
-| `findScreeningsByFilm(Film)`                 | TF_CINE_11  | 2: Valid film (Screening exists)           | "Film title"              |                      | Return list with single screening of that film    | 
-| `findScreeningsByFilm(Film)`                 | TF_CINE_12  | 3: Valid film (multiple Screenings exist)  | "Film title"              |                      | Return list with multiple screenings of that film | 
-| `findScreeningsByFilm(Film)`                 | TF_CINE_13  | 4: Valid film (Screening doesn't exist)    | "Film title"              |                      | Return empty list                                 | 
+| Methode                                      | Testfall-ID | Testfall                                   | Method parameter                   | Initial object state | Expected result                                   |
+|----------------------------------------------|-------------|--------------------------------------------|------------------------------------|----------------------|---------------------------------------------------|
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_01  | 1: Invalid name parameter                  | null                               | -                    | NullPointerException, state not changed           |
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_02  | 2: Invalid list parameter                  | "Cinema1, new ArrayList(), BUELACH | -                    | CheckedException, list is empty                   |
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_03  | 3: Valid parameters                        | "Cinema1", mocked list, BUELACH    | any                  | Cinema creation                                   |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_04  | 1: Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_05  | 2: Valid parameter                         | 30.08.2025                         |                      | Return films that have screenings on that date    |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_06  | 3: Valid parameter (no Screenings at date) | 25.11.2025                         |                      | Return empty list                                 |
+| `findScreeningsByFilm(Film)`                 | TF_CINE_07  | 1: Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
+| `findScreeningsByFilm(Film)`                 | TF_CINE_08  | 2: Valid film (Screening exists)           | Valid film object                  |                      | Return list with single screening of that film    | 
+| `findScreeningsByFilm(Film)`                 | TF_CINE_09  | 3: Valid film (multiple Screenings exist)  | Valid film object                  |                      | Return list with multiple screenings of that film | 
+| `findScreeningsByFilm(Film)`                 | TF_CINE_10  | 4: Valid film (Screening doesn't exist)    | Valid film object                  |                      | Return empty list                                 | 
 
 ### Äquivalenzklassen für die Klasse CinemaHall
 
@@ -93,7 +109,8 @@ Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein,
 
 ### Äquivalenzklassen für die Klasse Screening
 
-Bei diesen Testfällen wird um das testen zu vereinfachen die Klasse `CinemaHall` simuliert, um die Komplexität zu verringern. 
+Bei diesen Testfällen wird um das testen zu vereinfachen die Klasse `CinemaHall` simuliert, um die Komplexität zu
+verringern.
 
 | Methode                                           | Testfall-ID | Testfall                      | Method parameter                   | Initial object state       | Expected result                                 |
 |---------------------------------------------------|-------------|-------------------------------|------------------------------------|----------------------------|-------------------------------------------------|
@@ -144,19 +161,19 @@ Bei den folgenden Tests wird bei der Klasse `Screening` Mocking verwendet.
 
 ### Äquivalenzklassen für die Klasse LandingpageController
 
-Bei folgenden Tests wird eine Liste von Screenings als Vereinfachung simuliert. 
+Bei folgenden Tests wird eine Liste von Screenings als Vereinfachung simuliert.
 
-| Methode                                                                 | Testfall-ID | Testfall             | Method parameter                   | Initial object state    | Expected result                                             |
-|-------------------------------------------------------------------------|-------------|----------------------|------------------------------------|-------------------------|-------------------------------------------------------------|
-| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_01  | 1: Invalid parameter | invalid: null                      | any                     | NullPointerException, state not changed                     |
-| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_02  | 2: Invalid parameter | Invalid Cinema and LandingpageGUI  | -                       | IllegalArgumentException, LandingpageController not created |
-| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_03  | 3: Valid parameter   | valid Cinema and LandingpageGUI    | -                       | LandingpageController created                               |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_04  | 1: Valid parameter   | Location set, others null          | Screenings initialized  | Return filtered by location                                 |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_05  | 2: Valid parameter   | Genre set, others null             | Screenings initialized  | Return filtered by genre                                    |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_06  | 3: Valid parameter   | DateTime set, others null          | Screenings initialized  | Return filtered by DateTime                                 |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_07  | 4: Valid parameter   | Agerestriction set, others null    | Screenings initialized  | Return filtered by agerestriction                           |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_08  | 5: Valid parameter   | Language set, others null          | Screenings initialized  | Return filtered by language                                 |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_09  | 6: Valid parameter   | ZURICH, ACTION, 26.06.2025, 16, DE | Screenings initialized  | Return filtered screenings                                  |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_10  | 7: Valid parameter   | BERNE, DE, others null             | Screenings initialized  | Return filtered by location and language                    |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_11  | 8: Valid parameter   | null                               | Screenings initialized  | Return all screenings                                       |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_12  | 9: Invalid parameter | 20.20.2020, others null            | Screenings initialized  | IllegalArgumentException                                    |
+| Methode                                                                 | Testfall-ID | Testfall             | Method parameter                   | Initial object state   | Expected result                                             |
+|-------------------------------------------------------------------------|-------------|----------------------|------------------------------------|------------------------|-------------------------------------------------------------|
+| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_01  | 1: Invalid parameter | invalid: null                      | any                    | NullPointerException, state not changed                     |
+| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_02  | 2: Invalid parameter | Invalid Cinema and LandingpageGUI  | -                      | IllegalArgumentException, LandingpageController not created |
+| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_03  | 3: Valid parameter   | valid Cinema and LandingpageGUI    | -                      | LandingpageController created                               |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_04  | 1: Valid parameter   | Location set, others null          | Screenings initialized | Return filtered by location                                 |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_05  | 2: Valid parameter   | Genre set, others null             | Screenings initialized | Return filtered by genre                                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_06  | 3: Valid parameter   | DateTime set, others null          | Screenings initialized | Return filtered by DateTime                                 |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_07  | 4: Valid parameter   | Agerestriction set, others null    | Screenings initialized | Return filtered by agerestriction                           |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_08  | 5: Valid parameter   | Language set, others null          | Screenings initialized | Return filtered by language                                 |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_09  | 6: Valid parameter   | ZURICH, ACTION, 26.06.2025, 16, DE | Screenings initialized | Return filtered screenings                                  |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_10  | 7: Valid parameter   | BERNE, DE, others null             | Screenings initialized | Return filtered by location and language                    |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_11  | 8: Valid parameter   | null                               | Screenings initialized | Return all screenings                                       |
+| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_12  | 9: Invalid parameter | 20.20.2020, others null            | Screenings initialized | IllegalArgumentException                                    |
