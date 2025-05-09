@@ -14,27 +14,26 @@ public class SeatTest {
     @ParameterizedTest
     @CsvSource({
             "null, 1, FREE",
-            "'A', null, FREE",
-            "'B', 2, null"
+            "'A', null, BOOKED",
+            "'B', 2, EMPTY",
     })
     void testSeatConstructorWithNullValues(String row, String seatNumber, String seatStatus) {
         Character rowChar = "null".equals(row) ? null : row.charAt(0);
         Integer seatNum = "null".equals(seatNumber) ? null : Integer.parseInt(seatNumber);
-        SeatStatus status = "null".equals(seatStatus) ? null : SeatStatus.valueOf(seatStatus);
+        SeatStatus status = "EMPTY".equals(seatStatus) ? null : SeatStatus.valueOf(seatStatus);
 
         assertThrows(NullPointerException.class, () -> new Seat(rowChar, seatNum, status));
     }
 
     //TF_SEAT_02
     @ParameterizedTest
-    @ValueSource(strings = {"BB", "Seat", "aaa"})
-    void testSeatConstructorWithInvalidRow(String row) {
+    @ValueSource(chars = {'1', '@', ' '})
+    void testSeatConstructorWithInvalidRow(char row) {
         assertThrows(IllegalArgumentException.class, () -> {
-            char rowChar = row.charAt(0);
             int seatNumber = 1;
             SeatStatus seatStatus = SeatStatus.FREE;
 
-            new Seat(rowChar, seatNumber, seatStatus);
+            new Seat(row, seatNumber, seatStatus);
         });
     }
 
@@ -84,7 +83,6 @@ public class SeatTest {
         assertEquals(seatStatus, seat.getSeatStatus());
     }
 
-    // TF_SEAT_06
     // TF_SEAT_06
     @ParameterizedTest
     @CsvSource({
