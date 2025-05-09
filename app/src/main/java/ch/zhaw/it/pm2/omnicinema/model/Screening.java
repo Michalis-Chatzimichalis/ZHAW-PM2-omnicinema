@@ -70,12 +70,7 @@ public class Screening {
     }
 
     private boolean isSeatAvailable(Seat seat) {
-        for (Seat available : getAvailableSeats()) {
-            if (available.getRow() == seat.getRow() && available.getSeatNumber() == seat.getSeatNumber()) {
-                return true;
-            }
-        }
-        return false;
+        return seat.getSeatStatus() == SeatStatus.FREE;
     }
 
     public boolean isScreeningInFuture() {

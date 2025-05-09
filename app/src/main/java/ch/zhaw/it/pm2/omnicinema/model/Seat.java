@@ -24,6 +24,10 @@ public class Seat {
         return seatNumber;
     }
 
+    public SeatStatus getSeatStatus() {
+        return seatStatus;
+    }
+
     public void setSeatStatus(SeatStatus seatStatus) {
         this.seatStatus = seatStatus;
     }
