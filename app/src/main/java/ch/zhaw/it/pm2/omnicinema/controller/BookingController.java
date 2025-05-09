@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class BookingController {
 
@@ -45,14 +46,13 @@ public class BookingController {
      * @param seat the seat to be toggled
      */
     public void selectSeats(Seat seat) {
-        if (selectedSeats.contains(seat)) {
-            selectedSeats.remove(seat);
-            updateSeatButtonStyle(seat, false);
-            view.updateSelectedLabel(selectedSeats.size());
-            view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
-        } else if (seat.isAvailable()) {
-            selectedSeats.add(seat);
-            updateSeatButtonStyle(seat, true);
+        if (screening.selectSeats(List.of(seat))) {
+            if (selectedSeats.contains(seat)) {
+                selectedSeats.remove(seat);
+            } else {
+                selectedSeats.add(seat);
+            }
+            updateSeatButtonStyle(seat, selectedSeats.contains(seat));
             view.updateSelectedLabel(selectedSeats.size());
             view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
         }
@@ -64,10 +64,11 @@ public class BookingController {
      */
     public void bookSeats() {
         if (screening.bookSeats(selectedSeats)) {
+            String bookedSeats = formatSelectedSeats();
             view.bookSeats();
             selectedSeats.clear();
             view.updateSelectedLabel(0);
-            view.showSuccess("Seats booked successfully ✅");
+            view.showSuccess("Seats booked successfully ✅\n" + bookedSeats);
             setupView();
         } else {
             view.showError("Booking failed. Please try again ❌");
@@ -86,10 +87,9 @@ public class BookingController {
         }
     }
 
-    private String formatSeatList(List<Seat> seats) {
-        return seats.stream()
-                .map(seat -> "" + seat.getRow() + seat.getSeatNumber())
-                .reduce((s1, s2) -> s1 + ", " + s2)
-                .orElse("None");
+    private String formatSelectedSeats() {
+        return selectedSeats.stream()
+                .map(seat -> "Row " + seat.getRow() + ", Seat " + seat.getSeatNumber())
+                .collect(Collectors.joining("\n"));
     }
 }
