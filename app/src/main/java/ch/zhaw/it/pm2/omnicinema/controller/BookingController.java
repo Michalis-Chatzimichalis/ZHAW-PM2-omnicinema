@@ -89,7 +89,7 @@ public class BookingController {
 
     private String formatSelectedSeats() {
         return selectedSeats.stream()
-                .map(seat -> "Row " + seat.getRow() + ", Seat " + seat.getSeatNumber()) // Customize based on Seat properties
+                .map(seat -> "Row " + seat.getRow() + ", Seat " + seat.getSeatNumber())
                 .collect(Collectors.joining("\n"));
     }
 }
