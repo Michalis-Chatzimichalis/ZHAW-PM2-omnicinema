@@ -6,7 +6,6 @@
       "halls": [
         {
           "id": 1,
-          "capacity": 500,
           "seats": [
             {
               "row": "A",
@@ -118,7 +117,6 @@
         },
         {
           "id": 2,
-          "capacity": 20,
           "seats": [
             {
               "row": "A",
@@ -219,7 +217,6 @@
       "halls": [
         {
           "id": 2,
-          "capacity": 400,
           "seats": [
             {
               "row": "A",
@@ -355,7 +352,6 @@
         },
         {
           "id": 3,
-          "capacity": 300,
           "seats": [
             {
               "row": "C",
@@ -383,7 +379,6 @@
       "halls": [
         {
           "id": 4,
-          "capacity": 250,
           "seats": [
             {
               "row": "D",
@@ -491,7 +486,6 @@
       "halls": [
         {
           "id": 5,
-          "capacity": 200,
           "seats": [
             {
               "row": "E",
@@ -592,7 +586,6 @@
         },
         {
           "id": 6,
-          "capacity": 150,
           "seats": [
             {
               "row": "G",
@@ -615,7 +608,6 @@
       "halls": [
         {
           "id": 1,
-          "capacity": 500,
           "seats": [
             {
               "row": "A",
@@ -648,7 +640,6 @@
       "halls": [
         {
           "id": 2,
-          "capacity": 400,
           "seats": [
             {
               "row": "A",
@@ -675,7 +666,6 @@
         },
         {
           "id": 3,
-          "capacity": 300,
           "seats": [
             {
               "row": "C",
@@ -703,7 +693,6 @@
       "halls": [
         {
           "id": 4,
-          "capacity": 250,
           "seats": [
             {
               "row": "D",
@@ -726,7 +715,6 @@
       "halls": [
         {
           "id": 5,
-          "capacity": 200,
           "seats": [
             {
               "row": "E",
@@ -748,7 +736,6 @@
         },
         {
           "id": 6,
-          "capacity": 150,
           "seats": [
             {
               "row": "G",
@@ -762,6 +749,463 @@
             }
           ],
           "screenings": []
+        },
+        {
+          "id": 999,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 7,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 8,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 9,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 9,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 9,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 8,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 9,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "I",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "I",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "I",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 7,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 8,
+              "status": "FREE"
+            },
+            {
+              "row": "J",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "J",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 6,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "18:15",
+              "endTime": "19:55"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "18:00",
+              "endTime": "20:00"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:45",
+              "endTime": "21:05"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "18:15",
+              "endTime": "20:15"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:00",
+              "endTime": "21:00"
+            }
+          ]
         }
       ]
     },
@@ -771,7 +1215,6 @@
       "halls": [
         {
           "id": 1,
-          "capacity": 500,
           "seats": [
             {
               "row": "A",

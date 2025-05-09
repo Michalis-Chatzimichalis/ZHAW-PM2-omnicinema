@@ -316,12 +316,16 @@ LandingPageController ..> NavigationManager
 FilmDetailsGUI ..> Film
 BookingViewGUI ..> Screening
 BookingViewGUI ..> Seat
+DataLoader .> Cinema
+DataLoader .> Film
+DataLoader .> CinemaHall
 
 Screening --> Film
 Screening --> CinemaHall
 Cinema --> CinemaHall
 Cinema --> Location
 CinemaHall --> Seat
+CinemaHall --> Screening
 Film --> Genre
 Film --> AgeRestriction
 Film --> Language

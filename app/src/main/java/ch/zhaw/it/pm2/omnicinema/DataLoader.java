@@ -75,7 +75,6 @@ public class DataLoader {
 
     private static CinemaHall parseHall(JsonNode hallNode, Map<String, Film> filmMap) {
         int hallId = hallNode.get("id").asInt();
-        int capacity = hallNode.get("capacity").asInt();
 
         List<Seat> seats = new ArrayList<>();
         for (JsonNode seatNode : hallNode.get("seats")) {
@@ -85,6 +84,7 @@ public class DataLoader {
                     SeatStatus.valueOf(seatNode.get("status").asText())
             ));
         }
+        int capacity = seats.size();
         CinemaHall hall = new CinemaHall(hallId, capacity, seats);
         for (JsonNode screeningNode : hallNode.get("screenings")) {
             Film film = filmMap.get(screeningNode.get("film").asText());
