@@ -316,6 +316,9 @@ LandingPageController ..> NavigationManager
 FilmDetailsGUI ..> Film
 BookingViewGUI ..> Screening
 BookingViewGUI ..> Seat
+DataLoader .> Cinema
+DataLoader .> Film
+DataLoader .> CinemaHall
 
 Screening --> Film
 Screening --> CinemaHall
