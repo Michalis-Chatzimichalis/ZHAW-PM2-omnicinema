@@ -94,20 +94,19 @@ da die CinemaHalls Liste leer ist.
 
 ### Äquivalenzklassen für die Klasse CinemaHall
 
-Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Seats, Screenings, Film-` und
-`CinemaHall`-Objekte effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
+Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Seats, Screenings, Film-` und `CinemaHall`-Objekte effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
 
-| Methode                            | Testfall-ID | Testfall                            | Method parameter                    | Initial object state          | Expected result                             |
-|------------------------------------|-------------|-------------------------------------|-------------------------------------|-------------------------------|---------------------------------------------|
-| `CinemaHall(int, int, List<Seat>)` | TF_HALL_01  | Invalid int parameter               | null                                | -                             | NullPointerException, state not changed     |
-| `CinemaHall(int, int, List<Seat>)` | TF_HALL_02  | Invalid list parameters             | Collections.emptyList()             | -                             | Checked Exception                           |
-| `CinemaHall(int, int, List<Seat>)` | TF_HALL_03  | Out of range int parameter          | "-10,-1,0"                          | -                             | IndexOutOfBounds, state not changed         |
-| `CinemaHall(int, int, List<Seat>)` | TF_HALL_04  | Valid parameters                    | "5, 1, [Seat('A', 2, FREE)]"        | -                             | CinemaHall created                          |
-| `addScreening(Screening)`          | TF_HALL_05  | Invalid parameter                   | null                                | hall with empty screenings    | NullPointerException, state not changed     |
-| `addScreening(Screening)`          | TF_HALL_06  | Invalid parameter                   | screening (duplicate)               | hall with one screening       | CheckedExecption: Screening already defined |
-| `addScreening(Screening)`          | TF_HALL_07  | Valid parameter                     | mockedScreening                     | hall with empty screenings    | Add screening to CinemaHall                 |
-| `getSeats(List<Seats>)`            | TF_HALL_08  | Attempt to modify unmodifiable list | cinemaHall.getSeats().add(...)      | cinemaHall with one seat      | UnsupportedOperationException thrown        |
-| `getScreening(Screening)`          | TF_HALL_09  | Attempt to modify unmodifiable list | cinemaHall.getScreenings().add(...) | cinemaHall with one screening | UnsupportedOperationException thrown        |
+| Methode                             | Testfall-ID | Testfall                             | Method parameter                    | Initial object state           | Expected result                             |
+|-------------------------------------|-------------|--------------------------------------|-------------------------------------|--------------------------------|---------------------------------------------|
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_01  | Invalid int parameter                | null                                | -                              | NullPointerException, state not changed     |
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_02  | Invalid list parameters              | Collections.emptyList()             | -                              | Checked Exception                           |
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_03  | Out of range int parameter           | "-10,-1,0"                          | -                              | IndexOutOfBounds, state not changed         |
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_04  | Valid parameters                     | "5, 1, [Seat('A', 2, FREE)]"        | -                              | CinemaHall created                          |
+| `addScreening(Screening)`           | TF_HALL_05  | Invalid parameter                    | null                                | hall with empty screenings     | NullPointerException, state not changed     |
+| `addScreening(Screening)`           | TF_HALL_06  | Invalid parameter                    | screening (duplicate)               | hall with one screening        | CheckedExecption: Screening already defined |
+| `addScreening(Screening)`           | TF_HALL_07  | Valid parameter                      | mockedScreening                     | hall with empty screenings     | Add screening to CinemaHall                 |
+| `getSeats(List<Seats>)`             | TF_HALL_08  | Attempt to modify unmodifiable list  | cinemaHall.getSeats().add(...)      | cinemaHall with one seat       | UnsupportedOperationException thrown        |
+| `getScreening(Screening)`           | TF_HALL_09  | Attempt to modify unmodifiable list  | cinemaHall.getScreenings().add(...) | cinemaHall with one screening  | UnsupportedOperationException thrown        |
 
 ### Äquivalenzklassen für die Klasse Screening
 
