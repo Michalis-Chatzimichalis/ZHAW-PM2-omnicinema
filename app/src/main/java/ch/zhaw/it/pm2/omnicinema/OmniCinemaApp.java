@@ -26,9 +26,8 @@ public class OmniCinemaApp extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/LandingPageGUI.fxml"));
         Scene landingPageScene = new Scene(loader.load(), 1100, 750);
         LandingPageGUI landingPageGUI = loader.getController();
-        new LandingPageController(cinemas, landingPageGUI);
         NavigationManager nav = new NavigationManager(stage, cinemas, landingPageScene);
-        landingPageGUI.setNavigationManager(nav);
+        new LandingPageController(cinemas, landingPageGUI, nav);
         stage.setScene(landingPageScene);
         stage.setTitle("OmniCinema");
         stage.show();

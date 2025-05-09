@@ -5,14 +5,11 @@ skinparam linetype ortho
 skinparam wrapWidth 400
 
 class OmniCinemaApp <<Main>> {
-
-    ---
     + start(stage : Stage) : void
     + main(args : String[]) : void
 }
 
 class DataLoader {
-    ---
     + loadCinemasWithScreenings() : List<Cinema>
     - loadJsonRoot() : JsonNode
     - parseFilms(filmsNode : JsonNode) : List<Film>
@@ -275,7 +272,7 @@ class LandingPageController <<Controller>> {
     - observable : ScreeningObservable
     - currentFilteredScreenings : List<Screening>
     ---
-    + LandingPageController(cinema : Cinema, view : LandingPageGUI, observable : ScreeningObservable) : void
+    + LandingPageController(cinema : Cinema, view : LandingPageGUI, observable : ScreeningObservable, navManager : NavigationManager) : void
     - getAllScreeningsFromAllCinemas() : List<Screening>
     - handleApplyFilters() : void
     - handleResetFilters() : void
@@ -304,16 +301,17 @@ class FilmDetailsController <<Controller>> {
 
 OmniCinemaApp ..> NavigationManager
 OmniCinemaApp ..> DataLoader
-OmniCinemaApp ..> LandingPageController : creates
-OmniCinemaApp ..> BookingController : creates
-OmniCinemaApp ..> FilmDetailsController : creates
-OmniCinemaApp ..> Cinema
+OmniCinemaApp ..> LandingPageController
+NavigationManager ..> BookingController
+NavigationManager ..> FilmDetailsController
+NavigationManager ..> LandingPageController
 
-FilmDetailsController --> FilmDetailsGUI : controls
-BookingController --> BookingViewGUI : controls
-LandingPageController --> LandingPageGUI : controls
+FilmDetailsController --> FilmDetailsGUI
+BookingController --> BookingViewGUI
+LandingPageController --> LandingPageGUI
 
 LandingPageGUI ..> Screening
+LandingPageController ..> NavigationManager
 FilmDetailsGUI ..> Film
 BookingViewGUI ..> Screening
 BookingViewGUI ..> Seat
@@ -328,11 +326,12 @@ Film --> AgeRestriction
 Film --> Language
 Seat --> SeatStatus
 
-SeatObserver ..> Seat : observes
-ScreeningObserver ..> Screening : observes
+SeatObserver ..> Seat
+ScreeningObserver ..> Screening
 
-BookingController ..> SeatObservable : uses
-BookingController ..> ScreeningObservable : uses
-LandingPageController ..> ScreeningObservable : uses
+BookingController ..> SeatObservable
+BookingController ..> ScreeningObservable
+LandingPageController ..> ScreeningObservable
+BookingViewGUI ..> SeatObserver
 
 @enduml

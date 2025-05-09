@@ -111,7 +111,7 @@ public class FilmDetailsGUI {
     private Accordion createScreeningsAccordion(List<Cinema> allCinemas) {
         Accordion rootAccordion = new Accordion();
         rootAccordion.setStyle("-fx-padding: 10 0 0 20;");
-        rootAccordion.setPrefWidth(200);
+        rootAccordion.setPrefWidth(250);
 
         Map<String, List<Cinema>> cinemasByLocation = groupCinemasByLocation(allCinemas);
 
