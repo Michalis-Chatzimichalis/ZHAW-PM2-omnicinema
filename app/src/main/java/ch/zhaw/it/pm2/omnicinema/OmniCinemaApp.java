@@ -16,8 +16,9 @@ public class OmniCinemaApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         List<Cinema> cinemas;
+        DataLoader dataLoader = new DataLoader();
         try {
-            cinemas = DataLoader.loadCinemasWithScreenings();
+            cinemas = dataLoader.loadCinemasWithScreenings();
         } catch (Exception e) {
             throw new RuntimeException("Failed to load sample data", e);
         }

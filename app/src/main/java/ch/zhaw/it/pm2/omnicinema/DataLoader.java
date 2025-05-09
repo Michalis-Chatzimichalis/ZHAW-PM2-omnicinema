@@ -21,19 +21,19 @@ public class DataLoader {
      * @return List of Cinema objects with their screenings.
      * @throws Exception if there is an error loading or parsing the data.
      */
-    public static List<Cinema> loadCinemasWithScreenings() throws Exception {
+    public List<Cinema> loadCinemasWithScreenings() throws Exception {
         JsonNode root = loadJsonRoot();
         Map<String, Film> filmMap = parseFilms(root.get("films"));
         return parseCinemas(root.get("cinemas"), filmMap);
     }
 
-    private static JsonNode loadJsonRoot() throws Exception {
+    private JsonNode loadJsonRoot() throws Exception {
         InputStream is = DataLoader.class.getClassLoader().getResourceAsStream("data/data.json");
         if (is == null) throw new IllegalStateException("data.json not found");
         return new ObjectMapper().readTree(is);
     }
 
-    private static Map<String, Film> parseFilms(JsonNode filmsNode) {
+    private Map<String, Film> parseFilms(JsonNode filmsNode) {
         ObjectMapper mapper = new ObjectMapper();
         Map<String, Film> filmMap = new HashMap<>();
         for (JsonNode filmNode : filmsNode) {
@@ -54,7 +54,7 @@ public class DataLoader {
         return filmMap;
     }
 
-    private static List<Cinema> parseCinemas(JsonNode cinemasNode, Map<String, Film> filmMap) {
+    private List<Cinema> parseCinemas(JsonNode cinemasNode, Map<String, Film> filmMap) {
         List<Cinema> cinemas = new ArrayList<>();
         for (JsonNode cinemaNode : cinemasNode) {
             cinemas.add(parseCinema(cinemaNode, filmMap));
@@ -62,7 +62,7 @@ public class DataLoader {
         return cinemas;
     }
 
-    private static Cinema parseCinema(JsonNode cinemaNode, Map<String, Film> filmMap) {
+    private Cinema parseCinema(JsonNode cinemaNode, Map<String, Film> filmMap) {
         Location location = Location.valueOf(cinemaNode.get("location").asText());
         List<CinemaHall> halls = new ArrayList<>();
 
@@ -73,7 +73,7 @@ public class DataLoader {
         return new Cinema(cinemaNode.get("name").asText(), halls, location);
     }
 
-    private static CinemaHall parseHall(JsonNode hallNode, Map<String, Film> filmMap) {
+    private CinemaHall parseHall(JsonNode hallNode, Map<String, Film> filmMap) {
         int hallId = hallNode.get("id").asInt();
 
         List<Seat> seats = new ArrayList<>();
