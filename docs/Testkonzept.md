@@ -77,27 +77,19 @@ eine / mehrere Screenings zu initialisieren, effizienter gemacht werden kann.
 
 ### Äquivalenzklassen für die Klasse CinemaHall
 
-Bei diesen Testfällen wird bei allen zu testenden Methoden Mocking verwendet, um effizient `Seats` und `Screenings` zu simulieren.
+Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Seats, Screenings, Film-` und `CinemaHall`-Objekte effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
 
-| Methode                                        | Testfall-ID | Testfall                                                          | Method parameter           | Initial object state                 | Expected result                             |
-|------------------------------------------------|-------------|-------------------------------------------------------------------|----------------------------|--------------------------------------|---------------------------------------------|
-| `CinemaHall(int, List<Seat>, List<Screening>)` | TF_HALL_01  | 1: Invalid int parameter                                          | null                       | -                                    | NullPointerException, state not changed     |
-| `CinemaHall(int, List<Seat>, List<Screening>)` | TF_HALL_02  | 2: Invalid list parameters                                        | 1, [],[]                   | -                                    | Checked Exception                           |
-| `CinemaHall(int, List<Seat>, List<Screening>)` | TF_HALL_03  | 3: Out of range int parameter                                     | -1, [A2, A3], [1,2]        | -                                    | IndexOutOfBounds, state not changed         |
-| `CinemaHall(int, List<Seat>, List<Screening>)` | TF_HALL_04  | 4: Valid parameters                                               | 5,[A2],[1]                 | -                                    | CinemaHall created                          |
-| `addScreening(Screening)`                      | TF_HALL_05  | 1: Invalid parameter                                              | null                       | -                                    | NullPointerException, state not changed     |
-| `addScreening(Screening)`                      | TF_HALL_06  | 2: Invalid parameter                                              | DuplicateScreening         | Screening exists                     | CheckedExecption: Screening already defined |
-| `addScreening(Screening)`                      | TF_HALL_07  | 3: Valid parameter                                                | [1]                        | Screening exists                     | Add screening to CinemaHall                 |
-| `getSeat(char, int)`                           | TF_HALL_08  | 1: Invalid parameter                                              | null                       | -                                    | NullPointerException, state not changed     |
-| `getSeat(char, int)`                           | TF_HALL_09  | 2: Invalid parameter (Invalid seat in screening)                  | row = "Z", seatNumber = 99 | -                                    | CheckedException: Seat doesn't exist        |
-| `getSeat(char, int)`                           | TF_HALL_10  | 3: Valid parameter (valid seats)                                  | row = "A", seatNumber = 1  | Seat exists                          | Return seat                                 |
-| `isValidSeat(Seat, Screening)`                 | TF_HALL_11  | 1: Invalid parameter                                              | null                       | -                                    | NullPointerException, state not changed     |
-| `isValidSeat(Seat, Screening)`                 | TF_HALL_12  | 2: Valid parameter (Seat in Screening exists)                     | [A1],[5]                   | Seat exists, Screening in CinemaHall | true                                        |
-| `areSeatsContiguous(List<Seat>)`               | TF_HALL_13  | 1: Invalid parameter                                              | null                       | -                                    | NullPointerException, state not changed     |
-| `areSeatsContiguous(List<Seat>)`               | TF_HALL_14  | 2: Valid parameter (Seats are next to each other)                 | [A1],[A2] / [A1],[A2],[A3] | Seat exists                          | true                                        |
-| `areSeatsContiguous(List<Seat>)`               | TF_HALL_15  | 3: Valid parameter (Seat in different rows)                       | [A1],[B2]                  | Seat exists                          | false                                       |
-| `areSeatsContiguous(List<Seat>)`               | TF_HALL_16  | 4: Valid parameter (Seat in same row, but not next to each other) | [A1],[A3]                  | Seat exists                          | false                                       |
-
+| Methode                             | Testfall-ID | Testfall                             | Method parameter                    | Initial object state           | Expected result                             |
+|-------------------------------------|-------------|--------------------------------------|-------------------------------------|--------------------------------|---------------------------------------------|
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_01  | Invalid int parameter                | null                                | -                              | NullPointerException, state not changed     |
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_02  | Invalid list parameters              | Collections.emptyList()             | -                              | Checked Exception                           |
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_03  | Out of range int parameter           | "-10,-1,0"                          | -                              | IndexOutOfBounds, state not changed         |
+| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_04  | Valid parameters                     | "5, 1, [Seat('A', 2, FREE)]"        | -                              | CinemaHall created                          |
+| `addScreening(Screening)`           | TF_HALL_05  | Invalid parameter                    | null                                | hall with empty screenings     | NullPointerException, state not changed     |
+| `addScreening(Screening)`           | TF_HALL_06  | Invalid parameter                    | screening (duplicate)               | hall with one screening        | CheckedExecption: Screening already defined |
+| `addScreening(Screening)`           | TF_HALL_07  | Valid parameter                      | mockedScreening                     | hall with empty screenings     | Add screening to CinemaHall                 |
+| `getSeats(List<Seats>)`             | TF_HALL_08  | Attempt to modify unmodifiable list  | cinemaHall.getSeats().add(...)      | cinemaHall with one seat       | UnsupportedOperationException thrown        |
+| `getScreening(Screening)`           | TF_HALL_09  | Attempt to modify unmodifiable list  | cinemaHall.getScreenings().add(...) | cinemaHall with one screening  | UnsupportedOperationException thrown        |
 
 ### Äquivalenzklassen für die Klasse Screening
 
