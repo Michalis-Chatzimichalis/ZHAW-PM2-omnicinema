@@ -45,14 +45,13 @@ public class BookingController {
      * @param seat the seat to be toggled
      */
     public void selectSeats(Seat seat) {
-        if (selectedSeats.contains(seat)) {
-            selectedSeats.remove(seat);
-            updateSeatButtonStyle(seat, false);
-            view.updateSelectedLabel(selectedSeats.size());
-            view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
-        } else if (seat.isAvailable()) {
-            selectedSeats.add(seat);
-            updateSeatButtonStyle(seat, true);
+        if (screening.selectSeats(List.of(seat))) {
+            if (selectedSeats.contains(seat)) {
+                selectedSeats.remove(seat);
+            } else {
+                selectedSeats.add(seat);
+            }
+            updateSeatButtonStyle(seat, selectedSeats.contains(seat));
             view.updateSelectedLabel(selectedSeats.size());
             view.getBookSeatsButton().setDisable(selectedSeats.isEmpty());
         }
@@ -84,12 +83,5 @@ public class BookingController {
         if (seatButton != null) {
             view.updateSeatButtonStyle(seatButton, seat, isSelected);
         }
-    }
-
-    private String formatSeatList(List<Seat> seats) {
-        return seats.stream()
-                .map(seat -> "" + seat.getRow() + seat.getSeatNumber())
-                .reduce((s1, s2) -> s1 + ", " + s2)
-                .orElse("None");
     }
 }
