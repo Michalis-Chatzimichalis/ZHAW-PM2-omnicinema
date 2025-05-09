@@ -7,6 +7,15 @@ public class Seat {
     private SeatStatus seatStatus;
 
     public Seat(char row, int seatNumber, SeatStatus seatStatus) {
+        if (!Character.isLetter(row)) {
+            throw new IllegalArgumentException("Row must be a single alphabetic character.");
+        }
+        if (seatNumber <= 0) {
+            throw new IllegalArgumentException("Seat number must be greater than 0.");
+        }
+        if (seatStatus == null) {
+            throw new NullPointerException("Seat status cannot be null.");
+        }
         this.row = row;
         this.seatNumber = seatNumber;
         this.seatStatus = seatStatus;
