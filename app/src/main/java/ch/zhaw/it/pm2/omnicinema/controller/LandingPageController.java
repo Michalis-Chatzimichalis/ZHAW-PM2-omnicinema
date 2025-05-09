@@ -46,7 +46,7 @@ public class LandingPageController {
         observable.notifyObservers(oldState, currentFilteredScreenings);
     }
 
-    private void handleApplyFilters(List<Genre> genres, Language language, Location location, AgeRestriction age, LocalDate date) {
+    public void handleApplyFilters(List<Genre> genres, Language language, Location location, AgeRestriction age, LocalDate date) {
         List<Screening> filteredScreenings = getAllScreeningsFromAllCinemas();
 
         // List<Genre> genres = view.getSelectedGenre();
@@ -98,7 +98,7 @@ public class LandingPageController {
         this.setCurrentFilteredScreenings(filteredScreenings);
     }
 
-    private void handleResetFilters() {
+    public void handleResetFilters() {
         this.setCurrentFilteredScreenings(getAllScreeningsFromAllCinemas());
     }
 }

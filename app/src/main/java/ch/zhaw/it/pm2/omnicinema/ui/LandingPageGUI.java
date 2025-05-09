@@ -80,6 +80,20 @@ public class LandingPageGUI {
                 LandingPageGUI.this.displayScreenings(newScreenings);
             }
         });
+
+        setFilterHandlers(
+                () -> controller.handleApplyFilters(
+                        getSelectedGenre(),
+                        getSelectedLanguage(),
+                        getSelectedLocation(),
+                        getSelectedAgeRestriction(),
+                        getSelectedDate()
+                ),
+                () -> {
+                    resetFilterFields();
+                    controller.handleResetFilters();
+                }
+        );
     }
 
     /**
@@ -231,7 +245,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public List<Genre> getSelectedGenre() {
+    private List<Genre> getSelectedGenre() {
         return genreCheckItems.stream()
                 .filter(CheckMenuItem::isSelected)
                 .map(item -> (Genre) item.getUserData())
@@ -243,7 +257,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public Language getSelectedLanguage() {
+    private Language getSelectedLanguage() {
         return languageFilter.getValue();
     }
 
@@ -252,7 +266,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public Location getSelectedLocation() {
+    private Location getSelectedLocation() {
         return locationFilter.getValue();
     }
 
@@ -261,7 +275,7 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public AgeRestriction getSelectedAgeRestriction() {
+    private AgeRestriction getSelectedAgeRestriction() {
         return ageRestrictionFilter.getValue();
     }
 
@@ -270,14 +284,14 @@ public class LandingPageGUI {
      *
      * @return the selected filter values
      */
-    public LocalDate getSelectedDate() {
+    private LocalDate getSelectedDate() {
         return dateFilter.getValue();
     }
 
     /**
      * Resets all filter fields to their default state.
      */
-    public void resetFilterFields() {
+    private void resetFilterFields() {
         genreCheckItems.forEach(item -> item.setSelected(false));
         updateGenreMenuButtonText();
         languageFilter.setValue(null);
