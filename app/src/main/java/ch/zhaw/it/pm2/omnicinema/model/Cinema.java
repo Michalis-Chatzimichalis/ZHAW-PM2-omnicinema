@@ -11,6 +11,16 @@ public class Cinema {
     private Location location;
 
     public Cinema(String cinemaName, List<CinemaHall> cinemaHalls, Location location) {
+        if (cinemaName == null || cinemaName.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be null or blank");
+        }
+        if (cinemaHalls == null || cinemaHalls.isEmpty()) {
+            throw new IllegalArgumentException("Cinema halls cannot be null or empty");
+        }
+        if (location == null) {
+            throw new IllegalArgumentException("Location cannot be null");
+        }
+
         this.cinemaName = cinemaName;
         this.cinemaHalls = cinemaHalls;
         this.location = location;
