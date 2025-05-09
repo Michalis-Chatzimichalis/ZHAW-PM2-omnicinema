@@ -8,6 +8,7 @@ import ch.zhaw.it.pm2.omnicinema.ui.BookingViewGUI;
 import javafx.scene.control.Button;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -89,6 +90,7 @@ public class BookingController {
 
     private String formatSelectedSeats() {
         return selectedSeats.stream()
+                .sorted(Comparator.comparingInt(Seat::getRow).thenComparingInt(Seat::getSeatNumber))
                 .map(seat -> "Row " + seat.getRow() + ", Seat " + seat.getSeatNumber())
                 .collect(Collectors.joining("\n"));
     }
