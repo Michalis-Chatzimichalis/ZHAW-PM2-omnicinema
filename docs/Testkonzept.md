@@ -1,12 +1,12 @@
 # Testkonzept
 
 <!-- TOC -->
-
-* [Was wird getestet?](#was-wird-getestet)
-* [Wie wird getestet?](#wie-wird-getestet)
-* [Wer wird die Tests entwickeln und ausführen?](#wer-wird-die-tests-entwickeln-und-ausführen)
-* [Wann werden die Tests entwickelt und ausgeführt?](#wann-werden-die-tests-entwickelt-und-ausgeführt)
-* [Testfälle](#testfälle)
+* [Testkonzept](#testkonzept)
+  * [Was wird getestet?](#was-wird-getestet)
+  * [Wie wird getestet?](#wie-wird-getestet)
+  * [Wer wird die Tests entwickeln und ausführen?](#wer-wird-die-tests-entwickeln-und-ausführen)
+  * [Wann werden die Tests entwickelt und ausgeführt?](#wann-werden-die-tests-entwickelt-und-ausgeführt)
+  * [Testfälle](#testfälle)
     * [Bemerkung](#bemerkung)
     * [Äquivalenzklassen für die Klasse Seat](#äquivalenzklassen-für-die-klasse-seat)
     * [Äquivalenzklassen für die Klasse Cinema](#äquivalenzklassen-für-die-klasse-cinema)
@@ -14,7 +14,6 @@
     * [Äquivalenzklassen für die Klasse Screening](#äquivalenzklassen-für-die-klasse-screening)
     * [Äquivalenzklassen für die Klasse BookingController](#äquivalenzklassen-für-die-klasse-bookingcontroller)
     * [Äquivalenzklassen für die Klasse LandingpageController](#äquivalenzklassen-für-die-klasse-landingpagecontroller)
-
 <!-- TOC -->
 
 ## Was wird getestet?
