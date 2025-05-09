@@ -18,6 +18,9 @@ public class CinemaHall {
         if (seats == null) {
             throw new NullPointerException("Seats list must not be null.");
         }
+        if (seats.isEmpty()) {
+            throw new IllegalArgumentException("Seats list must not be empty.");
+        }
         this.hallId = hallId;
         this.numberOfSeats = numberOfSeats;
         this.seats = List.copyOf(seats);
