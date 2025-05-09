@@ -94,6 +94,7 @@ public class LandingPageGUI {
                     controller.handleResetFilters();
                 }
         );
+        displayScreenings(controller.getCurrentFilteredScreenings());
     }
 
     /**

@@ -101,4 +101,8 @@ public class LandingPageController {
     public void handleResetFilters() {
         this.setCurrentFilteredScreenings(getAllScreeningsFromAllCinemas());
     }
+
+    public List<Screening> getCurrentFilteredScreenings() {
+        return currentFilteredScreenings;
+    }
 }
