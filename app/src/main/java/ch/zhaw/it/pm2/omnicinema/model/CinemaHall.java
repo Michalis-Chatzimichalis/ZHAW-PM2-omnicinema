@@ -1,6 +1,7 @@
 package ch.zhaw.it.pm2.omnicinema.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -26,10 +27,10 @@ public class CinemaHall {
     }
 
     public List<Seat> getSeats() {
-        return seats;
+        return Collections.unmodifiableList(seats);
     }
 
     List<Screening> getScreenings() {
-        return screenings;
+        return Collections.unmodifiableList(screenings);
     }
 }
