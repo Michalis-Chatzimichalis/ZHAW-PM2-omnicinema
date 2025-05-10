@@ -196,8 +196,8 @@ Die Klasse `FilmDetailsService` gruppiert Kinos nach Standort und sortiert Vorf�
 die
 korrekte Gruppierung sowie die Sortierung von Screenings nach Datum und Uhrzeit, auch bei leeren oder fehlerhaften
 Eingaben.
-Diese Testf채lle setzen konsequent Mocking f체r alle zu pr체fenden Methoden ein, um `CinemaHall` und `Cinema`-Objekte
-effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
+Diese Testf채lle setzen Mocking minimiert durch, um die Funktionalit채t zu gew채hrleisten und das Verhalten realer
+Komponenten zu testen.
 
 | Methode                          | Testfall-ID | Testfall                           | Method parameter | Initial object state            | Expected result                                                  |
 |----------------------------------|-------------|------------------------------------|------------------|---------------------------------|------------------------------------------------------------------|
