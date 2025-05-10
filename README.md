@@ -144,7 +144,7 @@ Nach der Genehmigung wird das Feature im main-Branch gemerged.
 PR's werden zu einem regulären Zeitpunkt von uns alle angeschaut und geprüft. Mittels Kommentar- und Reviewfunktion im
 GitHub Issues wird Feedback abgegeben.
 
-2 PR's bei denen Feedback gegeben wurde und die daraufhin bearbeitet wurden, sind die folgenden:
+Bei den folgenden zwei PR's wurde Feedback gegeben, das anschliessend eingearbeitet wurde:
 - [PR #25 - Working FilmDetails classes ](https://github.zhaw.ch/PM2-IT24tbWIN-mach-welj-bats/team02-umami-projekt2-omnicinema/pull/25)
 - [PR #39 - bookingviewgui anzeigen lassen](https://github.zhaw.ch/PM2-IT24tbWIN-mach-welj-bats/team02-umami-projekt2-omnicinema/pull/39)
 
