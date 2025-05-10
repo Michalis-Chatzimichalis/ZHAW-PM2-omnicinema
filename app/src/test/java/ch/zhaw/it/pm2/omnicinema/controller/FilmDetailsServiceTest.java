@@ -33,6 +33,10 @@ public class FilmDetailsServiceTest {
         return List.of(screening1, screening2);
     }
 
+    /**
+     * Test case ID: TF_FDS_01
+     * Description: Test the grouping of cinemas by location.
+     */
     @Test
     void testCorrectGrouping() {
         FilmDetailsService service = new FilmDetailsService();
@@ -46,6 +50,10 @@ public class FilmDetailsServiceTest {
         }
     }
 
+    /**
+     * Test case ID: TF_FDS_02
+     * Description: Test the grouping of cinemas with empty list.
+     */
     @Test
     void testEmptyList() {
         FilmDetailsService service = new FilmDetailsService();
@@ -54,6 +62,10 @@ public class FilmDetailsServiceTest {
         assert (grouped.isEmpty());
     }
 
+    /**
+     * Test case ID: TF_FDS_03
+     * Description: Test the grouping of cinemas with null list.
+     */
     @Test
     void testNullList() {
         FilmDetailsService service = new FilmDetailsService();
@@ -64,6 +76,10 @@ public class FilmDetailsServiceTest {
         }
     }
 
+    /**
+     * Test case ID: TF_FDS_04
+     * Description: Test the sorting of screenings by date and time.
+     */
     @Test
     void testSortedScreenings() {
         FilmDetailsService service = new FilmDetailsService();
@@ -82,6 +98,10 @@ public class FilmDetailsServiceTest {
         }
     }
 
+    /**
+     * Test case ID: TF_FDS_05
+     * Description: Test the sorting of screenings with empty list.
+     */
     @Test
     void testEmptyScreenings() {
         FilmDetailsService service = new FilmDetailsService();
@@ -95,6 +115,10 @@ public class FilmDetailsServiceTest {
         }
     }
 
+    /**
+     * Test case ID: TF_FDS_06
+     * Description: Test the sorting of screenings with null list of screenings.
+     */
     @Test
     void testNullScreenings() {
         FilmDetailsService service = new FilmDetailsService();
