@@ -4,10 +4,11 @@
 
 <!-- TOC -->
 
-* [Klassendiagramm](#klassendiagramm)
 * [OmniCinema starten](#omnicinema-starten)
+* [Klassendiagramm](#klassendiagramm)
 * [Architekturbeschreibung](#architekturbeschreibung)
   * [Ablauf des Observer-Patterns](#ablauf-des-observer-patterns)
+  * [Future Planned Features](#future-planned-features)
 * [Testkonzept](#testkonzept)
 * [Technische Details](#technische-details)
   *  [Branching Policy](#branching-policy)
