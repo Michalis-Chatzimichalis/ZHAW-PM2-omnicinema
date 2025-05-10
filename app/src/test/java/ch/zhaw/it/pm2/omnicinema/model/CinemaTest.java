@@ -18,15 +18,13 @@ public class CinemaTest {
      */
     @Test
     void testInvalidNameParam() {
-        List<CinemaHall> mockCinemaHalls = mock(List.class);
+        List<CinemaHall> cinemaHalls = new ArrayList<>();
+        cinemaHalls.add(mock(CinemaHall.class));
         Location validLocation = Location.ZURICH;
 
-        try {
-            new Cinema(null, mockCinemaHalls, validLocation);
-            assert false : "Expected IllegalArgumentException for null name";
-        } catch (IllegalArgumentException e) {
-            assert true;
-        }
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> new Cinema(null, cinemaHalls, validLocation));
+        assertEquals("Name cannot be null or blank", exception.getMessage());
     }
 
     /**
@@ -53,9 +51,11 @@ public class CinemaTest {
     @Test
     void testValidParamsCinemaCreation() {
         String validName = "CineStar";
-        List<CinemaHall> validCinemaHalls = mock(List.class);
+        List<CinemaHall> cinemaHalls = new ArrayList<>();
+        cinemaHalls.add(mock(CinemaHall.class));
         Location validLocation = Location.ZURICH;
-        Cinema cinema = new Cinema(validName, validCinemaHalls, validLocation);
+
+        Cinema cinema = new Cinema(validName, cinemaHalls, validLocation);
         assertNotNull(cinema, "Cinema should be created successfully");
     }
 
@@ -66,15 +66,15 @@ public class CinemaTest {
     @Test
     void testInvalidParamsFindScreeningsByDate() {
         String validName = "CineStar";
-        List<CinemaHall> validCinemaHalls = mock(List.class);
+        List<CinemaHall> validCinemaHalls = new ArrayList<>();
+        validCinemaHalls.add(mock(CinemaHall.class));
         Location validLocation = Location.ZURICH;
+
         Cinema cinema = new Cinema(validName, validCinemaHalls, validLocation);
-        try {
-            cinema.findScreeningsByDate(null);
-            assert false : "Expected IllegalArgumentException for null date";
-        } catch (IllegalArgumentException e) {
-            assert true;
-        }
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> cinema.findScreeningsByDate(null));
+        assertEquals("Date cannot be null.", exception.getMessage());
     }
 
     /**

@@ -1,19 +1,23 @@
 # Testkonzept
 
 <!-- TOC -->
+
 * [Testkonzept](#testkonzept)
-  * [Was wird getestet?](#was-wird-getestet)
-  * [Wie wird getestet?](#wie-wird-getestet)
-  * [Wer wird die Tests entwickeln und ausführen?](#wer-wird-die-tests-entwickeln-und-ausführen)
-  * [Wann werden die Tests entwickelt und ausgeführt?](#wann-werden-die-tests-entwickelt-und-ausgeführt)
-  * [Testfälle](#testfälle)
-    * [Bemerkung](#bemerkung)
-    * [Äquivalenzklassen für die Klasse Seat](#äquivalenzklassen-für-die-klasse-seat)
-    * [Äquivalenzklassen für die Klasse Cinema](#äquivalenzklassen-für-die-klasse-cinema)
-    * [Äquivalenzklassen für die Klasse CinemaHall](#äquivalenzklassen-für-die-klasse-cinemahall)
-    * [Äquivalenzklassen für die Klasse Screening](#äquivalenzklassen-für-die-klasse-screening)
-    * [Äquivalenzklassen für die Klasse BookingController](#äquivalenzklassen-für-die-klasse-bookingcontroller)
-    * [Äquivalenzklassen für die Klasse LandingpageController](#äquivalenzklassen-für-die-klasse-landingpagecontroller)
+    * [Was wird getestet?](#was-wird-getestet)
+    * [Wie wird getestet?](#wie-wird-getestet)
+    * [Wer wird die Tests entwickeln und ausführen?](#wer-wird-die-tests-entwickeln-und-ausführen)
+    * [Wann werden die Tests entwickelt und ausgeführt?](#wann-werden-die-tests-entwickelt-und-ausgeführt)
+    * [Testfälle](#testfälle)
+        * [Bemerkung](#bemerkung)
+        * [Äquivalenzklassen für die Klasse Seat](#äquivalenzklassen-für-die-klasse-seat)
+        * [Äquivalenzklassen für die Klasse Cinema](#äquivalenzklassen-für-die-klasse-cinema)
+        * [Äquivalenzklassen für die Klasse CinemaHall](#äquivalenzklassen-für-die-klasse-cinemahall)
+        * [Äquivalenzklassen für die Klasse Screening](#äquivalenzklassen-für-die-klasse-screening)
+        * [Äquivalenzklassen für die Klasse BookingService](#äquivalenzklassen-für-die-klasse-bookingservice)
+        * [Äquivalenzklassen für die Klasse LandingpageService](#äquivalenzklassen-für-die-klasse-landingpageservice)
+        * [Äquivalenzklassen für die Klasse FilmDetailsService](#äquivalenzklassen-für-die-klasse-filmdetailsservice)
+        * [Äquivalenzklassen für die Klasse DataLoader](#äquivalenzklassen-für-die-klasse-dataloader)
+
 <!-- TOC -->
 
 ## Was wird getestet?
@@ -60,7 +64,9 @@ und alle Funktionen wie erwartet arbeiten. Dies minimiert das Risiko von Fehlern
 
 ### Äquivalenzklassen für die Klasse Seat
 
-Bei diesen Testfällen wird kein Mocking verwendet, da die Klasse nur einfache Daten beinhaltet.
+Die Klasse `Seat` enthält grundlegende Validierungslogik für Sitzeigenschaften wie Sitzreihe, Sitznummer und Status. Die
+Äquivalenzklassen prüfen korrekte und fehlerhafte Eingaben beim Erstellen von Sitzen sowie das Verhalten bei der
+Statusabfrage (z.B. ob ein Sitz verfügbar ist).
 
 | Methode                       | Testfall-ID | Testfall                      | Method parameter              | Initial object state       | Expected result                                            |
 |-------------------------------|-------------|-------------------------------|-------------------------------|----------------------------|------------------------------------------------------------|
@@ -73,74 +79,87 @@ Bei diesen Testfällen wird kein Mocking verwendet, da die Klasse nur einfache D
 
 ### Äquivalenzklassen für die Klasse Cinema
 
+Die Klasse `Cinema` verwaltet Kinoinformationen und bietet Methoden zur Suche nach Screenings basierend auf Datum oder
+Film. Die Äquivalenzklassen testen fehlerhafte und gültige Konstruktorparameter sowie die Screening-Suchfunktionen unter
+verschiedenen Bedingungen.
 Bei diesen Testfällen wird bei fast allen Methoden, ausser beim Testfall mit der ID `TF_CINE_02` Mocking verwendet,
 damit die komplette Logik
 vor allem bei Erstellung von CinemaHalls, effizienter gemacht werden kann. Bei `TF_CINE_02` wird kein Mocking verwendet,
 da die CinemaHalls Liste leer ist.
 
-| Methode                                      | Testfall-ID | Testfall                                   | Method parameter                   | Initial object state | Expected result                                   |
-|----------------------------------------------|-------------|--------------------------------------------|------------------------------------|----------------------|---------------------------------------------------|
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_01  | 1: Invalid name parameter                  | null                               | -                    | NullPointerException, state not changed           |
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_02  | 2: Invalid list parameter                  | "Cinema1, new ArrayList(), BUELACH | -                    | CheckedException, list is empty                   |
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_03  | 3: Valid parameters                        | "Cinema1", mocked list, BUELACH    | any                  | Cinema creation                                   |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_04  | 1: Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_05  | 2: Valid parameter                         | 30.08.2025                         |                      | Return films that have screenings on that date    |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_06  | 3: Valid parameter (no Screenings at date) | 25.11.2025                         |                      | Return empty list                                 |
-| `findScreeningsByFilm(Film)`                 | TF_CINE_07  | 1: Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
-| `findScreeningsByFilm(Film)`                 | TF_CINE_08  | 2: Valid film (Screening exists)           | Valid film object                  |                      | Return list with single screening of that film    | 
-| `findScreeningsByFilm(Film)`                 | TF_CINE_09  | 3: Valid film (multiple Screenings exist)  | Valid film object                  |                      | Return list with multiple screenings of that film | 
-| `findScreeningsByFilm(Film)`                 | TF_CINE_10  | 4: Valid film (Screening doesn't exist)    | Valid film object                  |                      | Return empty list                                 | 
+| Methode                                      | Testfall-ID | Testfall                                | Method parameter                   | Initial object state | Expected result                                   |
+|----------------------------------------------|-------------|-----------------------------------------|------------------------------------|----------------------|---------------------------------------------------|
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_01  | Invalid name parameter                  | null                               | -                    | NullPointerException, state not changed           |
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_02  | Invalid list parameter                  | "Cinema1, new ArrayList(), BUELACH | -                    | CheckedException, list is empty                   |
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_03  | Valid parameters                        | "Cinema1", mocked list, BUELACH    | any                  | Cinema creation                                   |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_04  | Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_05  | Valid parameter                         | 30.08.2025                         |                      | Return films that have screenings on that date    |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_06  | Valid parameter (no Screenings at date) | 25.11.2025                         |                      | Return empty list                                 |
+| `findScreeningsByFilm(Film)`                 | TF_CINE_07  | Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
+| `findScreeningsByFilm(Film)`                 | TF_CINE_08  | Valid film (Screening exists)           | Valid film object                  |                      | Return list with single screening of that film    | 
+| `findScreeningsByFilm(Film)`                 | TF_CINE_09  | Valid film (multiple Screenings exist)  | Valid film object                  |                      | Return list with multiple screenings of that film | 
+| `findScreeningsByFilm(Film)`                 | TF_CINE_10  | Valid film (Screening doesn't exist)    | Valid film object                  |                      | Return empty list                                 | 
 
 ### Äquivalenzklassen für die Klasse CinemaHall
 
-Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Seats, Screenings, Film-` und `CinemaHall`-Objekte effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
+Die Klasse `CinemaHall` modelliert einen Kinosaal mit Sitzplätzen und Screenings. Die Äquivalenzklassen überprüfen die
+Validierung im Konstruktor sowie Methoden zur Verwaltung von Screenings und zum Zugriff auf `Seat`- und `Screening`
+-Listen.
+Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Seats, Screenings, Film-` und
+`CinemaHall`-Objekte effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
 
-| Methode                             | Testfall-ID | Testfall                             | Method parameter                    | Initial object state           | Expected result                             |
-|-------------------------------------|-------------|--------------------------------------|-------------------------------------|--------------------------------|---------------------------------------------|
-| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_01  | Invalid int parameter                | null                                | -                              | NullPointerException, state not changed     |
-| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_02  | Invalid list parameters              | Collections.emptyList()             | -                              | Checked Exception                           |
-| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_03  | Out of range int parameter           | "-10,-1,0"                          | -                              | IndexOutOfBounds, state not changed         |
-| `CinemaHall(int, int, List<Seat>)`  | TF_HALL_04  | Valid parameters                     | "5, 1, [Seat('A', 2, FREE)]"        | -                              | CinemaHall created                          |
-| `addScreening(Screening)`           | TF_HALL_05  | Invalid parameter                    | null                                | hall with empty screenings     | NullPointerException, state not changed     |
-| `addScreening(Screening)`           | TF_HALL_06  | Invalid parameter                    | screening (duplicate)               | hall with one screening        | CheckedExecption: Screening already defined |
-| `addScreening(Screening)`           | TF_HALL_07  | Valid parameter                      | mockedScreening                     | hall with empty screenings     | Add screening to CinemaHall                 |
-| `getSeats(List<Seats>)`             | TF_HALL_08  | Attempt to modify unmodifiable list  | cinemaHall.getSeats().add(...)      | cinemaHall with one seat       | UnsupportedOperationException thrown        |
-| `getScreening(Screening)`           | TF_HALL_09  | Attempt to modify unmodifiable list  | cinemaHall.getScreenings().add(...) | cinemaHall with one screening  | UnsupportedOperationException thrown        |
+| Methode                            | Testfall-ID | Testfall                            | Method parameter                    | Initial object state          | Expected result                             |
+|------------------------------------|-------------|-------------------------------------|-------------------------------------|-------------------------------|---------------------------------------------|
+| `CinemaHall(int, int, List<Seat>)` | TF_HALL_01  | Invalid int parameter               | null                                | -                             | NullPointerException, state not changed     |
+| `CinemaHall(int, int, List<Seat>)` | TF_HALL_02  | Invalid list parameters             | Collections.emptyList()             | -                             | Checked Exception                           |
+| `CinemaHall(int, int, List<Seat>)` | TF_HALL_03  | Out of range int parameter          | "-10,-1,0"                          | -                             | IndexOutOfBounds, state not changed         |
+| `CinemaHall(int, int, List<Seat>)` | TF_HALL_04  | Valid parameters                    | "5, 1, [Seat('A', 2, FREE)]"        | -                             | CinemaHall created                          |
+| `addScreening(Screening)`          | TF_HALL_05  | Invalid parameter                   | null                                | hall with empty screenings    | NullPointerException, state not changed     |
+| `addScreening(Screening)`          | TF_HALL_06  | Invalid parameter                   | screening (duplicate)               | hall with one screening       | CheckedExecption: Screening already defined |
+| `addScreening(Screening)`          | TF_HALL_07  | Valid parameter                     | mockedScreening                     | hall with empty screenings    | Add screening to CinemaHall                 |
+| `getSeats(List<Seats>)`            | TF_HALL_08  | Attempt to modify unmodifiable list | cinemaHall.getSeats().add(...)      | cinemaHall with one seat      | UnsupportedOperationException thrown        |
+| `getScreening(Screening)`          | TF_HALL_09  | Attempt to modify unmodifiable list | cinemaHall.getScreenings().add(...) | cinemaHall with one screening | UnsupportedOperationException thrown        |
 
 ### Äquivalenzklassen für die Klasse Screening
 
+Die Klasse `Screening` repräsentiert eine einzelne Filmvorführung und verwaltet Buchungen und Verfügbarkeit. Die
+Äquivalenzklassen behandeln die Initialisierung, Sitzbuchung, Sitzverfügbarkeit und zeitliche Gültigkeit eines
+Screenings.
 Bei diesen Testfällen wird um das testen zu vereinfachen die Klasse `CinemaHall` simuliert, um die Komplexität zu
 verringern.
 
-| Methode                                           | Testfall-ID | Testfall                    | Method parameter                   | Initial object state       | Expected result                                 |
-|---------------------------------------------------|-------------|-----------------------------|------------------------------------|----------------------------|-------------------------------------------------|
-| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_01  | Invalid parameter           | null                               | -                          | NullPointerException, state not changed         |
-| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_02  | Invalid DateTime parameter  | 24.10.2012                         | -                          | IllegalArgumentException, Screening not created |
-| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_03  | Valid parameter             | valid CinemaHall, Film, Start, End | any                        | Screening created                               |
-| `selectSeats(List<Seat>)`                         | TF_SCRN_04  | Valid parameter             | List with one BOOKED seat          | One seat in list is BOOKED | false, Selection not allowed                    |
-| `selectSeats(List<Seat>)`                         | TF_SCRN_05  | Valid parameter             | []                                 | -                          | false, no seats selected                        |
-| `selectSeats(List<Seat>)`                         | TF_SCRN_06  | Invalid parameter           | null                               | -                          | NullPointerException, state not changed         |
-| `selectSeats(List<Seat>)`                         | TF_SCRN_07  | Valid parameter             | List of FREE seats                 | All FREE                   | true, seats selected successfully               |
-| `bookSeats(List<Seat>)`                           | TF_SCRN_08  | Valid parameter             | List with one BOOKED seat          | Already booked seat        | Booking fails, return false                     |
-| `bookSeats(List<Seat>)`                           | TF_SCRN_09  | Valid parameter             | List of FREE seats                 | All FREE                   | Status changed to BOOKED                        |
-| `getAvailableSeats()`                             | TF_SCRN_10  | Standard getter             | -                                  | All seats have status FREE | Return full list of seats                       |
-| `getAvailableSeats()`                             | TF_SCRN_11  | Standard getter             | -                                  | Mixed seat statuses        | Return list with only FREE seats                |
-| `getAvailableSeats()`                             | TF_SCRN_12  | Standard getter             | -                                  | All seats are BOOKED       | Return empty list                               |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_13  | Valid parameter             | -                                  | A seat with status FREE    | true                                            |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_14  | Valid parameter             | -                                  | A seat with status BOOKED  | false                                           |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_15  | Invalid parameter           | -                                  | Invalid seat (null)        | NullPointerException, state not changed         |
-| `isSeatAvailable(Seat)`                           | TF_SCRN_16  | Valid parameter             | "A,1,FREE", "Z,Z,FREE"             | Seats do not exists        | Seat1 returns true, Seat2 returns false         |
-| `isScreeningInFuture()`                           | TF_SCRN_17  | Valid parameter             | -                                  | Start time > now           | true                                            |
-| `isScreeningInFuture()`                           | TF_SCRN_18  | Valid parameter             | -                                  | Start time < now           | false                                           |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_19  | Valid parameter             | List of FREE seats                 | All seats available        | true                                            |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_20  | Valid parameter             | List includes BOOKED seats         | Some seats unavailable     | false                                           |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_21  | Valid parameter             | []                                 | -                          | false                                           |
-| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_22  | Invalid parameter           | null                               | -                          | NullPointerException, state not changed         |
-
+| Methode                                           | Testfall-ID | Testfall                   | Method parameter                   | Initial object state       | Expected result                                 |
+|---------------------------------------------------|-------------|----------------------------|------------------------------------|----------------------------|-------------------------------------------------|
+| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_01  | Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
+| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_02  | Invalid DateTime parameter | 24.10.2012                         | -                          | IllegalArgumentException, Screening not created |
+| `Screening(CinemaHall, Film, DateTime, DateTime)` | TF_SCRN_03  | Valid parameter            | valid CinemaHall, Film, Start, End | any                        | Screening created                               |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_04  | Valid parameter            | List with one BOOKED seat          | One seat in list is BOOKED | false, Selection not allowed                    |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_05  | Valid parameter            | []                                 | -                          | false, no seats selected                        |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_06  | Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
+| `selectSeats(List<Seat>)`                         | TF_SCRN_07  | Valid parameter            | List of FREE seats                 | All FREE                   | true, seats selected successfully               |
+| `bookSeats(List<Seat>)`                           | TF_SCRN_08  | Valid parameter            | List with one BOOKED seat          | Already booked seat        | Booking fails, return false                     |
+| `bookSeats(List<Seat>)`                           | TF_SCRN_09  | Valid parameter            | List of FREE seats                 | All FREE                   | Status changed to BOOKED                        |
+| `getAvailableSeats()`                             | TF_SCRN_10  | Standard getter            | -                                  | All seats have status FREE | Return full list of seats                       |
+| `getAvailableSeats()`                             | TF_SCRN_11  | Standard getter            | -                                  | Mixed seat statuses        | Return list with only FREE seats                |
+| `getAvailableSeats()`                             | TF_SCRN_12  | Standard getter            | -                                  | All seats are BOOKED       | Return empty list                               |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_13  | Valid parameter            | -                                  | A seat with status FREE    | true                                            |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_14  | Valid parameter            | -                                  | A seat with status BOOKED  | false                                           |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_15  | Invalid parameter          | -                                  | Invalid seat (null)        | NullPointerException, state not changed         |
+| `isSeatAvailable(Seat)`                           | TF_SCRN_16  | Valid parameter            | "A,1,FREE", "Z,Z,FREE"             | Seats do not exists        | Seat1 returns true, Seat2 returns false         |
+| `isScreeningInFuture()`                           | TF_SCRN_17  | Valid parameter            | -                                  | Start time > now           | true                                            |
+| `isScreeningInFuture()`                           | TF_SCRN_18  | Valid parameter            | -                                  | Start time < now           | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_19  | Valid parameter            | List of FREE seats                 | All seats available        | true                                            |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_20  | Valid parameter            | List includes BOOKED seats         | Some seats unavailable     | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_21  | Valid parameter            | []                                 | -                          | false                                           |
+| `isBookingAllowed(List<Seat>)`                    | TF_SCRN_22  | Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
 
 ### Äquivalenzklassen für die Klasse BookingService
 
-Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Screening, Service` und `Seat`-Objekte effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
+Die Klasse `BookingService` übernimmt die Verwaltung der Sitzplatzbuchung durch den Benutzer. Die Äquivalenzklassen
+prüfen die Sitzselektion, das Buchen von Sitzplätzen, die Formatierung der Auswahl sowie die Fehlerbehandlung bei
+ungültigen Zuständen.
+Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Screening, Service` und `Seat`-Objekte
+effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
 
 | Methode                       | Testfall-ID | Testfall                           | Method parameter    | Initial object state          | Expected result                             |
 |-------------------------------|-------------|------------------------------------|---------------------|-------------------------------|---------------------------------------------|
@@ -157,44 +176,51 @@ Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein,
 | `getFormattedSelectedSeats()` | TF_BKS_11   | No selected seats                  | empty selectedSeats | -                             | Empty string returned                       |
 | `getFormattedSelectedSeats()` | TF_BKS_12   | Selected seats formatted correctly | selectedSeats       | Seats are selected            | Formatted string of selected seats returned |   
 
+### Äquivalenzklassen für die Klasse LandingpageService
 
-### Äquivalenzklassen für die Klasse BookingController
+Die Klasse `LandingpageService` verwaltet das Filtern und Anzeige von Screenings auf der Startseite. Die
+Äquivalenzklassen testen das Filtern nach verschiedenen Kriterien (Genre, Sprache etc.) und das Zurücksetzen der Filter.
+Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Screening` und `Cinema`-Objekte
+effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
 
-Bei den folgenden Tests wird bei der Klasse `Screening` Mocking verwendet.
+| Methode                          | Testfall-ID | Testfall                               | Method parameter                                | Initial object state                | Expected result                                       |
+|----------------------------------|-------------|----------------------------------------|-------------------------------------------------|-------------------------------------|-------------------------------------------------------|
+| `getCurrentFilteredScreenings()` | TF_LP_01    | Screenings upon object creation        | -                                               | List of screenings from all cinemas | All screenings from all cinemas are returned          |
+| `handleResetFilters()`           | TF_LP_02    | Reset filters restores screenings list | -                                               | Screenings filtered internally      | Filtered list is reset to contain all screenings      |
+| `handleApplyFilters()`           | TF_LP_03    | Apply filter by genre only             | genre = [Genre]                                 | Screenings from all cinemas         | Only screenings matching genre are returned           |
+| `handleApplyFilters()`           | TF_LP_04    | Apply all filters                      | genre, language, location, ageRestriction, date | Screenings from all cinemas         | Only screenings matching **all** filters are returned |
 
-| Methode                                        | Testfall-ID | Testfall             | Method parameter                     | Initial object state     | Expected result                                         |
-|------------------------------------------------|-------------|----------------------|--------------------------------------|--------------------------|---------------------------------------------------------|
-| `BookingController(BookingViewGUI, Screening)` | TF_BKCR_01  | 1: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
-| `BookingController(BookingViewGUI, Screening)` | TF_BKCR_02  | 2: Invalid parameter | invalid BookingViewGUI and Screening | -                        | IllegalArgumentException, BookingController not created |
-| `BookingController(BookingViewGUI, Screening)` | TF_BKCR_03  | 3: Valid parameter   | -                                    | -                        | BookingController created                               |
-| `selectSeats(List<Seat>)`                      | TF_BKCR_04  | 1: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
-| `selectSeats(List<Seat>)`                      | TF_BKCR_05  | 2: Valid parameter   | List with BOOKED seats               | Already booked seat      | false                                                   |
-| `selectSeats(List<Seat>)`                      | TF_BKCR_06  | 3: Invalid parameter | [ZZ], [AA]                           | Invalid seats            | IllegalArgumentException, BookingController not created |
-| `selectSeats(List<Seat>)`                      | TF_BKCR_07  | 4: Valid parameter   | List of FREE seats                   | All FREE                 | true                                                    |
-| `selectSeats(List<Seat>)`                      | TF_BKCR_08  | 5: Invalid parameter | null                                 | any                      | NullPointerException, state not changed                 |
-| `bookSeats(List<Seat>)`                        | TF_BKCR_09  | 1: Valid parameter   | List of FREE seats                   | All FREE                 | true, Status changed to BOOKED                          |
-| `bookSeats(List<Seat>)`                        | TF_BKCR_10  | 2: Valid parameter   | List with BOOKED seat                | Already booked seat      | Booking fails, false                                    |
-| `bookSeats(List<Seat>)`                        | TF_BKCR_11  | 3: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
-| `update(Screening)`                            | TF_BKCR_12  | 1: Valid parameter   | Screening object                     | Screening status updated | GUI gets updated                                        |   
-| `update(Screening)`                            | TF_BKCR_13  | 2: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
-| `update(Seat)`                                 | TF_BKCR_14  | 1: Valid parameter   | Seat object                          | Seat status updated      | GUI gets updated                                        |   
-| `update(Seat)`                                 | TF_BKCR_15  | 2: Invalid parameter | null                                 | -                        | NullPointerException, state not changed                 |
+### Äquivalenzklassen für die Klasse FilmDetailsService
 
-### Äquivalenzklassen für die Klasse LandingpageController
+Die Klasse `FilmDetailsService` gruppiert Kinos nach Standort und sortiert Vorführungen. Die Äquivalenzklassen prüfen
+die
+korrekte Gruppierung sowie die Sortierung von Screenings nach Datum und Uhrzeit, auch bei leeren oder fehlerhaften
+Eingaben.
+Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `CinemaHall` und `Cinema`-Objekte
+effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
 
-Bei folgenden Tests wird eine Liste von Screenings als Vereinfachung simuliert.
+| Methode                          | Testfall-ID | Testfall                           | Method parameter | Initial object state            | Expected result                                                  |
+|----------------------------------|-------------|------------------------------------|------------------|---------------------------------|------------------------------------------------------------------|
+| `groupCinemasByLocation()`       | TF_FDS_01   | Correct grouping by location       | List of cinemas  | Cinemas from multiple locations | Cinemas are grouped by their location (e.g., BERN, ZURICH, etc.) |
+| `groupCinemasByLocation()`       | TF_FDS_02   | Empty list input                   | Empty list       | -                               | Returned map is empty                                            |
+| `groupCinemasByLocation()`       | TF_FDS_03   | Null input list                    | null             | -                               | Throws `NullPointerException`                                    |
+| `getAvailableScreeningsSorted()` | TF_FDS_04   | Sorted screenings by date and time | Cinema, film     | Unsorted list of screenings     | Screenings are returned sorted by date, then by time             |
+| `getAvailableScreeningsSorted()` | TF_FDS_05   | Empty screenings list              | Cinema, film     | Empty list of screenings        | Throws `NoSuchElementException`                                  |
+| `getAvailableScreeningsSorted()` | TF_FDS_06   | Null screenings list               | Cinema, film     | null screenings list            | Throws `NullPointerException`                                    |
 
-| Methode                                                                 | Testfall-ID | Testfall             | Method parameter                   | Initial object state   | Expected result                                             |
-|-------------------------------------------------------------------------|-------------|----------------------|------------------------------------|------------------------|-------------------------------------------------------------|
-| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_01  | 1: Invalid parameter | invalid: null                      | any                    | NullPointerException, state not changed                     |
-| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_02  | 2: Invalid parameter | Invalid Cinema and LandingpageGUI  | -                      | IllegalArgumentException, LandingpageController not created |
-| `LandingpageController(Cinema, LandingpageGUI)`                         | TF_LPCR_03  | 3: Valid parameter   | valid Cinema and LandingpageGUI    | -                      | LandingpageController created                               |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_04  | 1: Valid parameter   | Location set, others null          | Screenings initialized | Return filtered by location                                 |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_05  | 2: Valid parameter   | Genre set, others null             | Screenings initialized | Return filtered by genre                                    |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_06  | 3: Valid parameter   | DateTime set, others null          | Screenings initialized | Return filtered by DateTime                                 |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_07  | 4: Valid parameter   | Agerestriction set, others null    | Screenings initialized | Return filtered by agerestriction                           |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_08  | 5: Valid parameter   | Language set, others null          | Screenings initialized | Return filtered by language                                 |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_09  | 6: Valid parameter   | ZURICH, ACTION, 26.06.2025, 16, DE | Screenings initialized | Return filtered screenings                                  |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_10  | 7: Valid parameter   | BERNE, DE, others null             | Screenings initialized | Return filtered by location and language                    |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_11  | 8: Valid parameter   | null                               | Screenings initialized | Return all screenings                                       |
-| `filterScreenings(LOCATION, GENRE, DateTime, AGERESTRICTION, LANGUAGE)` | TF_LPCR_12  | 9: Invalid parameter | 20.20.2020, others null            | Screenings initialized | IllegalArgumentException                                    |
+### Äquivalenzklassen für die Klasse DataLoader
+
+Die Klasse `DataLoader` ist verantwortlich für das Laden von Kinodaten aus JSON-Dateien. Die Äquivalenzklassen
+validieren
+das
+Verhalten bei gültigen, leeren und ungültigen Dateien sowie beim Umgang mit unvollständigen Daten.
+Hier wird kein Mocking verwendet, da es sich um eine einfache Methode handelt, die nur Daten lädt und keine komplexe
+Logik.
+
+| Methode                       | Testfall-ID | Testfall                           | Method parameter                 | Initial object state                | Expected result                                        |
+|-------------------------------|-------------|------------------------------------|----------------------------------|-------------------------------------|--------------------------------------------------------|
+| `loadCinemasWithScreenings()` | TF_DL_01    | Load from non-existent file        | Path to a non-existent file      | -                                   | Throws `IOException` with message "`<path>` not found" |
+| `loadCinemasWithScreenings()` | TF_DL_02    | Load from valid file               | Path to valid JSON file          | File contains valid cinema data     | Returns non-null, non-empty list of cinemas            |
+| `loadCinemasWithScreenings()` | TF_DL_03    | Load from empty file               | Path to empty JSON file          | Empty file                          | Throws `NullPointerException`                          |
+| `loadCinemasWithScreenings()` | TF_DL_04    | Load from file with missing values | Path to JSON with missing fields | File with partially incomplete data | Returns non-null, non-empty list of cinemas            |
+

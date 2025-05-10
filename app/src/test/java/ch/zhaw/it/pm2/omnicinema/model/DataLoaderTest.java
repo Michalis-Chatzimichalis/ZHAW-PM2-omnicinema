@@ -12,6 +12,13 @@ public class DataLoaderTest {
     private final String dataFilePath = "data/testData.json";
     private final String emptyFilePath = "data/empty.json";
 
+    private DataLoader createDataLoader() {
+        return new DataLoader();
+    }
+    /**
+     * Test case: TF_DL_01
+     * Description: Test the loading of data from a non-existent file.
+     */
     @Test
     public void testLoadFromNonexistentFile() {
         DataLoader loader = createDataLoader();
@@ -21,11 +28,10 @@ public class DataLoaderTest {
         assertEquals(nonExistentFilePath + " not found", exception.getMessage());
     }
 
-
-    private DataLoader createDataLoader() {
-        return new DataLoader();
-    }
-
+    /**
+     * Test case: TF_DL_02
+     * Description: Test the loading of data from a valid file.
+     */
     @Test
     public void testLoadFromFile() throws IOException {
         DataLoader loader = createDataLoader();
@@ -34,7 +40,10 @@ public class DataLoaderTest {
         assertFalse(cinemas.isEmpty(), "Cinemas list should not be empty when loading valid data");
     }
 
-
+    /**
+     * Test case: TF_DL_03
+     * Description: Test the loading of data from an empty file.
+     */
     @Test
     public void testLoadFromEmptyFile() throws IOException {
         DataLoader loader = createDataLoader();
@@ -44,7 +53,10 @@ public class DataLoaderTest {
         });
     }
 
-
+    /**
+     * Test case: TF_DL_04
+     * Description: Test the loading of data from a file with missing values.
+     */
     @Test
     public void testLoadFromFileWithMissingValues() throws IOException {
         DataLoader loader = createDataLoader();
