@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDate;
@@ -29,7 +30,7 @@ public class DataLoader {
 
     private JsonNode loadJsonRoot(String filePath) throws IOException {
         InputStream is = DataLoader.class.getClassLoader().getResourceAsStream(filePath);
-        if (is == null) throw new IOException("data.json not found");
+        if (is == null) throw new IOException(filePath + " not found");
         return new ObjectMapper().readTree(is);
     }
 

@@ -1,0 +1,1345 @@
+{
+  "cinemas": [
+    {
+      "name": "Cinema_BERN",
+      "location": "BERN",
+      "halls": [
+        {
+          "id": 1,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:30",
+              "endTime": "20:50"
+            },
+            {
+              "film": "Drama & Action Film",
+              "date": "2025-05-13",
+              "time": "18:15",
+              "endTime": "20:15"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "18:00",
+              "endTime": "20:00"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:45",
+              "endTime": "21:45"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "15:00",
+              "endTime": "17:20"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-13",
+              "time": "15:30",
+              "endTime": "17:50"
+            },
+            {
+              "film": "Drama & Action Film",
+              "date": "2025-05-13",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Drama & Action Film",
+              "date": "2025-05-14",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "Drama & Action Film",
+              "date": "2025-05-15",
+              "time": "16:00",
+              "endTime": "18:00"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-15",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "15:00",
+              "endTime": "18:00"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-16",
+              "time": "15:30",
+              "endTime": "18:30"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-17",
+              "time": "16:00",
+              "endTime": "19:00"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "18:00",
+              "endTime": "19:40"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:30",
+              "endTime": "20:50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cinema_ZURICH",
+      "location": "ZURICH",
+      "halls": [
+        {
+          "id": 2,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "18:15",
+              "endTime": "19:55"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "18:00",
+              "endTime": "20:00"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:45",
+              "endTime": "21:05"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "18:15",
+              "endTime": "20:15"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:00",
+              "endTime": "21:00"
+            },
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "15:00",
+              "endTime": "16:40"
+            },
+            {
+              "film": "Action Film",
+              "date": "2025-05-11",
+              "time": "15:30",
+              "endTime": "17:10"
+            },
+            {
+              "film": "Action Film",
+              "date": "2025-05-12",
+              "time": "16:00",
+              "endTime": "17:40"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-12",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "15:00",
+              "endTime": "17:20"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-13",
+              "time": "15:30",
+              "endTime": "17:50"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-14",
+              "time": "16:00",
+              "endTime": "18:20"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-15",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-16",
+              "time": "16:00",
+              "endTime": "18:00"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "15:00",
+              "endTime": "18:00"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-16",
+              "time": "15:30",
+              "endTime": "18:30"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "row": "C",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 3,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cinema_BUELACH",
+      "location": "BUELACH",
+      "halls": [
+        {
+          "id": 4,
+          "seats": [
+            {
+              "row": "D",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "18:15",
+              "endTime": "20:15"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:00",
+              "endTime": "20:20"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "18:30",
+              "endTime": "20:30"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:15",
+              "endTime": "21:15"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-12",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-13",
+              "time": "16:00",
+              "endTime": "18:00"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "15:00",
+              "endTime": "17:20"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-13",
+              "time": "15:30",
+              "endTime": "17:50"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-15",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "15:00",
+              "endTime": "18:00"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-16",
+              "time": "15:30",
+              "endTime": "18:30"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-17",
+              "time": "16:00",
+              "endTime": "19:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cinema_WETZIKON",
+      "location": "WETZIKON",
+      "halls": [
+        {
+          "id": 5,
+          "seats": [
+            {
+              "row": "E",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "18:30",
+              "endTime": "20:30"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:15",
+              "endTime": "20:35"
+            },
+            {
+              "film": "Drama & Action Film",
+              "date": "2025-05-13",
+              "time": "18:00",
+              "endTime": "20:00"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:30",
+              "endTime": "21:30"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-12",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "15:00",
+              "endTime": "17:20"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-13",
+              "time": "15:30",
+              "endTime": "17:50"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-14",
+              "time": "16:00",
+              "endTime": "18:20"
+            },
+            {
+              "film": "Drama & Action Film",
+              "date": "2025-05-13",
+              "time": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "film": "Drama & Action Film",
+              "date": "2025-05-14",
+              "time": "15:30",
+              "endTime": "17:30"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "15:00",
+              "endTime": "18:00"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-16",
+              "time": "15:30",
+              "endTime": "18:30"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "row": "G",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cineplex_BERN",
+      "location": "BERN",
+      "halls": [
+        {
+          "id": 1,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cineplex_ZURICH",
+      "location": "ZURICH",
+      "halls": [
+        {
+          "id": 2,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        },
+        {
+          "id": 3,
+          "seats": [
+            {
+              "row": "C",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 3,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cineplex_BUELACH",
+      "location": "BUELACH",
+      "halls": [
+        {
+          "id": 4,
+          "seats": [
+            {
+              "row": "D",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        }
+      ]
+    },
+    {
+      "name": "Cineplex_WETZIKON",
+      "location": "WETZIKON",
+      "halls": [
+        {
+          "id": 5,
+          "seats": [
+            {
+              "row": "E",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        },
+        {
+          "id": 6,
+          "seats": [
+            {
+              "row": "G",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 2,
+              "status": "FREE"
+            }
+          ],
+          "screenings": []
+        },
+        {
+          "id": 999,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 7,
+              "status": "BOOKED"
+            },
+            {
+              "row": "B",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 8,
+              "status": "FREE"
+            },
+            {
+              "row": "C",
+              "number": 9,
+              "status": "BOOKED"
+            },
+            {
+              "row": "C",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "D",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 9,
+              "status": "BOOKED"
+            },
+            {
+              "row": "D",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "E",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "E",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "F",
+              "number": 9,
+              "status": "FREE"
+            },
+            {
+              "row": "F",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "G",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 6,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "G",
+              "number": 8,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 5,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 7,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 8,
+              "status": "BOOKED"
+            },
+            {
+              "row": "H",
+              "number": 9,
+              "status": "FREE"
+            },
+            {
+              "row": "H",
+              "number": 10,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "I",
+              "number": 2,
+              "status": "FREE"
+            },
+            {
+              "row": "I",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "I",
+              "number": 4,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 6,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 7,
+              "status": "BOOKED"
+            },
+            {
+              "row": "I",
+              "number": 8,
+              "status": "FREE"
+            },
+            {
+              "row": "J",
+              "number": 1,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 3,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 4,
+              "status": "FREE"
+            },
+            {
+              "row": "J",
+              "number": 5,
+              "status": "BOOKED"
+            },
+            {
+              "row": "J",
+              "number": 6,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "18:15",
+              "endTime": "19:55"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "18:00",
+              "endTime": "20:00"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:45",
+              "endTime": "21:05"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "18:15",
+              "endTime": "20:15"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:00",
+              "endTime": "21:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cinedome_BERN",
+      "location": "BERN",
+      "halls": [
+        {
+          "id": 1,
+          "seats": [
+            {
+              "row": "A",
+              "number": 1,
+              "status": "FREE"
+            },
+            {
+              "row": "A",
+              "number": 2,
+              "status": "BOOKED"
+            },
+            {
+              "row": "A",
+              "number": 3,
+              "status": "FREE"
+            },
+            {
+              "row": "B",
+              "number": 1,
+              "status": "FREE"
+            }
+          ],
+          "screenings": [
+            {
+              "film": "Action Film",
+              "date": "2025-05-10",
+              "time": "18:15",
+              "endTime": "19:55"
+            },
+            {
+              "film": "Comedy Film",
+              "date": "2025-05-11",
+              "time": "18:00",
+              "endTime": "20:00"
+            },
+            {
+              "film": "Drama Film",
+              "date": "2025-05-12",
+              "time": "18:45",
+              "endTime": "21:05"
+            },
+            {
+              "film": "Horror Film",
+              "date": "2025-05-14",
+              "time": "18:15",
+              "endTime": "20:15"
+            },
+            {
+              "film": "SciFi Film",
+              "date": "2025-05-15",
+              "time": "18:00",
+              "endTime": "21:00"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "films": [
+    {
+      "title": "Action Film",
+      "language": "DE",
+      "genres": [
+        "ACTION"
+      ],
+      "ageRestriction": "SIX",
+      "description": "Ein spannender Actionfilm",
+      "duration": 100,
+      "posterImage": "inception.jpg"
+    },
+    {
+      "title": "Comedy Film",
+      "language": "EN",
+      "genres": [
+        "COMEDY"
+      ],
+      "ageRestriction": "NONE",
+      "description": "Ein spannender Comedyfilm",
+      "duration": 120,
+      "posterImage": "us.jpg"
+    },
+    {
+      "title": "Drama Film",
+      "language": "FR",
+      "genres": [
+        "DRAMA"
+      ],
+      "ageRestriction": "EIGHTEEN",
+      "description": "Ein spannender Dramafilm",
+      "duration": 140,
+      "posterImage": "batman.jpg"
+    },
+    {
+      "title": "Drama & Action Film",
+      "language": "DE",
+      "genres": [
+        "ACTION",
+        "DRAMA"
+      ],
+      "ageRestriction": "TWELVE",
+      "description": "Ein spannender Actionfilm",
+      "duration": 120,
+      "posterImage": "avatar.jpg"
+    },
+    {
+      "title": "Horror Film",
+      "language": "DE",
+      "genres": [
+        "HORROR"
+      ],
+      "ageRestriction": "EIGHTEEN",
+      "description": "Ein spannender Horrorfilm",
+      "duration": 120,
+      "posterImage": "untildawn.jpg"
+    },
+    {
+      "title": "SciFi Film",
+      "language": "IT",
+      "genres": [
+        "SCIFI"
+      ],
+      "ageRestriction": "SIXTEEN",
+      "description": "Ein spannender Scifilm",
+      "duration": 180,
+      "posterImage": "alien.jpg"
+    }
+  ]
+}

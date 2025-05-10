@@ -54,8 +54,9 @@ public class NavigationManager {
 
 
     private void navigateToFilmDetails(Film film) {
-        FilmDetailsService controller = new FilmDetailsService(film, this);
-        Scene scene = controller.showFilmDetails(allCinemas);
+        FilmDetailsController controller = new FilmDetailsController(film);
+        Scene scene = controller.viewFilmDetails(allCinemas);
+        controller.setNavigationManager(this);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
