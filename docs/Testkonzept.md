@@ -137,6 +137,27 @@ verringern.
 | `isBookingAllowed(List<Seat>)`                    | TF_SCRN_22  | 3: Valid parameter            | []                                 | -                          | false                                           |
 | `isBookingAllowed(List<Seat>)`                    | TF_SCRN_23  | 4: Invalid parameter          | null                               | -                          | NullPointerException, state not changed         |
 
+
+### Äquivalenzklassen für die Klasse BookingService
+
+Diese Testfälle setzen konsequent Mocking für alle zu prüfenden Methoden ein, um `Screening, Service` und `Seat`-Objekte effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu schaffen.
+
+| Methode                       | Testfall-ID | Testfall                           | Method parameter    | Initial object state          | Expected result                             |
+|-------------------------------|-------------|------------------------------------|---------------------|-------------------------------|---------------------------------------------|
+| `toggleSeatSelection(Seat)`   | TF_BKS_01   | Null parameter                     | null                | -                             | NullPointerException, state not changed     |
+| `toggleSeatSelection(Seat)`   | TF_BKS_02   | Valid seat                         | mockedSeat          | Seat is FREE                  | true, seat added to selectedSeats           |
+| `toggleSeatSelection(Seat)`   | TF_BKS_03   | Invalid seat                       | mockedSeat          | Seat selection failed         | false, seat not added to selectedSeats      |
+| `toggleSeatSelection(Seat)`   | TF_BKS_04   | Unavailable seat                   | mockedSeat          | Seat is BOOKED                | false, seat not added to selectedSeats      |
+| `toggleSeatSelection(Seat)`   | TF_BKS_05   | Already selected seat              | mockedSeat          | Seat already in selectedSeats | false, seat removed from selectedSeats      |
+| `bookSeats()`                 | TF_BKS_06   | Successful booking                 | selectedSeats       | All seats are FREE            | true, seats booked successfully             |
+| `bookSeats()`                 | TF_BKS_07   | Booking failure                    | selectedSeats       | Some seats are booked         | false, booking failed                       |
+| `bookSeats()`                 | TF_BKS_08   | Exception during booking           | empty selectedSeats | -                             | RuntimeException thrown                     |
+| `clearSelectedSeats()`        | TF_BKS_09   | Clear selected seats               | selectedSeats       | Seats are selected            | selectedSeats list is empty                 |
+| `getSelectedSeats() `         | TF_BKS_10   | Returns a copy of selected seats   | selectedSeats       | Seats are selected            | Copy of selectedSeats list returned         |
+| `getFormattedSelectedSeats()` | TF_BKS_11   | No selected seats                  | empty selectedSeats | -                             | Empty string returned                       |
+| `getFormattedSelectedSeats()` | TF_BKS_12   | Selected seats formatted correctly | selectedSeats       | Seats are selected            | Formatted string of selected seats returned |   
+
+
 ### Äquivalenzklassen für die Klasse BookingController
 
 Bei den folgenden Tests wird bei der Klasse `Screening` Mocking verwendet.
