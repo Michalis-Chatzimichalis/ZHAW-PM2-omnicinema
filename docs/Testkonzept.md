@@ -87,18 +87,18 @@ damit die komplette Logik
 vor allem bei Erstellung von CinemaHalls, effizienter gemacht werden kann. Bei `TF_CINE_02` wird kein Mocking verwendet,
 da die CinemaHalls Liste leer ist.
 
-| Methode                                      | Testfall-ID | Testfall                                   | Method parameter                   | Initial object state | Expected result                                   |
-|----------------------------------------------|-------------|--------------------------------------------|------------------------------------|----------------------|---------------------------------------------------|
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_01  | 1: Invalid name parameter                  | null                               | -                    | NullPointerException, state not changed           |
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_02  | 2: Invalid list parameter                  | "Cinema1, new ArrayList(), BUELACH | -                    | CheckedException, list is empty                   |
-| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_03  | 3: Valid parameters                        | "Cinema1", mocked list, BUELACH    | any                  | Cinema creation                                   |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_04  | 1: Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_05  | 2: Valid parameter                         | 30.08.2025                         |                      | Return films that have screenings on that date    |
-| `findScreeningsByDate(DateTime)`             | TF_CINE_06  | 3: Valid parameter (no Screenings at date) | 25.11.2025                         |                      | Return empty list                                 |
-| `findScreeningsByFilm(Film)`                 | TF_CINE_07  | 1: Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
-| `findScreeningsByFilm(Film)`                 | TF_CINE_08  | 2: Valid film (Screening exists)           | Valid film object                  |                      | Return list with single screening of that film    | 
-| `findScreeningsByFilm(Film)`                 | TF_CINE_09  | 3: Valid film (multiple Screenings exist)  | Valid film object                  |                      | Return list with multiple screenings of that film | 
-| `findScreeningsByFilm(Film)`                 | TF_CINE_10  | 4: Valid film (Screening doesn't exist)    | Valid film object                  |                      | Return empty list                                 | 
+| Methode                                      | Testfall-ID | Testfall                                | Method parameter                   | Initial object state | Expected result                                   |
+|----------------------------------------------|-------------|-----------------------------------------|------------------------------------|----------------------|---------------------------------------------------|
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_01  | Invalid name parameter                  | null                               | -                    | NullPointerException, state not changed           |
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_02  | Invalid list parameter                  | "Cinema1, new ArrayList(), BUELACH | -                    | CheckedException, list is empty                   |
+| `Cinema(String, List<CinemaHall>, LOCATION)` | TF_CINE_03  | Valid parameters                        | "Cinema1", mocked list, BUELACH    | any                  | Cinema creation                                   |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_04  | Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_05  | Valid parameter                         | 30.08.2025                         |                      | Return films that have screenings on that date    |
+| `findScreeningsByDate(DateTime)`             | TF_CINE_06  | Valid parameter (no Screenings at date) | 25.11.2025                         |                      | Return empty list                                 |
+| `findScreeningsByFilm(Film)`                 | TF_CINE_07  | Invalid parameter                       | null                               | -                    | NullPointerException, state not changed           |
+| `findScreeningsByFilm(Film)`                 | TF_CINE_08  | Valid film (Screening exists)           | Valid film object                  |                      | Return list with single screening of that film    | 
+| `findScreeningsByFilm(Film)`                 | TF_CINE_09  | Valid film (multiple Screenings exist)  | Valid film object                  |                      | Return list with multiple screenings of that film | 
+| `findScreeningsByFilm(Film)`                 | TF_CINE_10  | Valid film (Screening doesn't exist)    | Valid film object                  |                      | Return empty list                                 | 
 
 ### Äquivalenzklassen für die Klasse CinemaHall
 
@@ -210,7 +210,8 @@ effizient zu simulieren und somit isolierte und kontrollierte Testbedingungen zu
 
 ### Äquivalenzklassen für die Klasse DataLoader
 
-Die Klasse `DataLoader` ist verantwortlich für das Laden von Kinodaten aus JSON-Dateien. Die Äquivalenzklassen validieren
+Die Klasse `DataLoader` ist verantwortlich für das Laden von Kinodaten aus JSON-Dateien. Die Äquivalenzklassen
+validieren
 das
 Verhalten bei gültigen, leeren und ungültigen Dateien sowie beim Umgang mit unvollständigen Daten.
 Hier wird kein Mocking verwendet, da es sich um eine einfache Methode handelt, die nur Daten lädt und keine komplexe
