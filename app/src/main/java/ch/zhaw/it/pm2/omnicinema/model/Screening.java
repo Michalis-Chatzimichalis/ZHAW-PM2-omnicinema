@@ -17,8 +17,20 @@ public class Screening {
     private LocalTime endTime;
 
     public Screening(CinemaHall cinemaHall, Film film, LocalDate screeningDate, LocalTime screeningTime, LocalTime endTime) {
-        if (cinemaHall == null || film == null || screeningDate == null || screeningTime == null || endTime == null) {
-            throw new NullPointerException();
+        if (cinemaHall == null) {
+            throw new NullPointerException("CinemaHall cannot be null.");
+        }
+        if (film == null) {
+            throw new NullPointerException("Film cannot be null.");
+        }
+        if (screeningDate == null) {
+            throw new NullPointerException("Screening date cannot be null.");
+        }
+        if (screeningTime == null) {
+            throw new NullPointerException("Screening time cannot be null.");
+        }
+        if (endTime == null) {
+            throw new NullPointerException("End time cannot be null.");
         }
         this.cinemaHall = cinemaHall;
         this.film = film;
