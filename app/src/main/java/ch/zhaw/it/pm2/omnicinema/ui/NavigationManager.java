@@ -1,7 +1,6 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
 import ch.zhaw.it.pm2.omnicinema.controller.BookingService;
-import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsService;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;

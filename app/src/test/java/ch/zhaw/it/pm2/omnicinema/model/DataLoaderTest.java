@@ -1,11 +1,9 @@
 package ch.zhaw.it.pm2.omnicinema.model;
 
 import org.junit.jupiter.api.Test;
-import org.mockito.internal.matchers.Null;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 

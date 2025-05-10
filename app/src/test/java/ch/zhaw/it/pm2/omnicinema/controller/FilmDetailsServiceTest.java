@@ -1,6 +1,5 @@
-package controller;
+package ch.zhaw.it.pm2.omnicinema.controller;
 
-import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsService;
 import ch.zhaw.it.pm2.omnicinema.model.*;
 import org.junit.jupiter.api.Test;
 

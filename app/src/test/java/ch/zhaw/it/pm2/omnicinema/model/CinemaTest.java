@@ -1,7 +1,6 @@
 package ch.zhaw.it.pm2.omnicinema.model;
 
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
