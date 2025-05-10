@@ -10,38 +10,41 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 
 public class FilmDetailsServiceTest {
 
     List<Cinema> initCinemas() {
-        Cinema cinema1 = new Cinema("Cineplex", new ArrayList<>(List.of(mock(CinemaHall.class))), Location.BERN);
-        Cinema cinema2 = new Cinema("Cinedome", new ArrayList<>(List.of(mock(CinemaHall.class))), Location.BERN);
-        Cinema cinema3 = new Cinema("Abaton", new ArrayList<>(List.of(mock(CinemaHall.class))), Location.ZURICH);
-        Cinema cinema4 = new Cinema("Corso", new ArrayList<>(List.of(mock(CinemaHall.class))), Location.ZURICH);
-        Cinema cinema5 = new Cinema("RiffRaff", new ArrayList<>(List.of(mock(CinemaHall.class))), Location.WETZIKON);
+        Cinema cinema1 = mock(Cinema.class);
+        Cinema cinema2 = mock(Cinema.class);
+        Cinema cinema3 = mock(Cinema.class);
+        Cinema cinema4 = mock(Cinema.class);
+        Cinema cinema5 = mock(Cinema.class);
 
         return List.of(cinema1, cinema2, cinema3, cinema4, cinema5);
     }
 
     List<CinemaHall> initCinemaHalls() {
-        CinemaHall hall1 = new CinemaHall(1, 10, new ArrayList<>(List.of(new Seat('A', 1, SeatStatus.FREE))));
-        CinemaHall hall2 = new CinemaHall(2, 20, new ArrayList<>(List.of(new Seat('B', 1, SeatStatus.FREE))));
-        CinemaHall hall3 = new CinemaHall(3, 30, new ArrayList<>(List.of(new Seat('C', 1, SeatStatus.FREE))));
-        CinemaHall hall4 = new CinemaHall(4, 40, new ArrayList<>(List.of(new Seat('D', 1, SeatStatus.FREE))));
-        CinemaHall hall5 = new CinemaHall(5, 50, new ArrayList<>(List.of(new Seat('E', 1, SeatStatus.FREE))));
+        CinemaHall hall1 = mock(CinemaHall.class);
+        CinemaHall hall2 = mock(CinemaHall.class);
+        CinemaHall hall3 = mock(CinemaHall.class);
         return List.of(hall1, hall2, hall3);
     }
 
     List<Screening> initScreenings() {
         Film film = mock(Film.class);
-        CinemaHall hall1 = new CinemaHall(1, 10, new ArrayList<>(List.of(new Seat('A', 1, SeatStatus.FREE))));
-        CinemaHall hall2 = new CinemaHall(2, 20, new ArrayList<>(List.of(new Seat('B', 1, SeatStatus.FREE))));
+        CinemaHall hall1 = mock(CinemaHall.class);
+        CinemaHall hall2 = mock(CinemaHall.class);
         Screening screening1 = new Screening(hall1, film, LocalDate.now(), LocalTime.now(), LocalTime.now().plusHours(2));
         Screening screening2 = new Screening(hall2, film, LocalDate.now(), LocalTime.now().plusHours(3), LocalTime.now().plusHours(5));
         return List.of(screening1, screening2);
     }
 
+    /**
+     * Test case: TF_FDS_01
+     * Description: Test the grouping of cinemas by location.
+     */
     @Test
     void testCorrectGrouping() {
         FilmDetailsService service = new FilmDetailsService();
@@ -55,6 +58,10 @@ public class FilmDetailsServiceTest {
         }
     }
 
+    /**
+     * Test case: TF_FDS_02
+     * Description: Test the grouping of cinemas with an empty list.
+     */
     @Test
     void testEmptyList() {
         FilmDetailsService service = new FilmDetailsService();
@@ -63,24 +70,28 @@ public class FilmDetailsServiceTest {
         assert (grouped.isEmpty());
     }
 
+    /**
+     * Test case: TF_FDS_03
+     * Description: Test the grouping of cinemas with a null list.
+     */
     @Test
     void testNullList() {
         FilmDetailsService service = new FilmDetailsService();
         List<Cinema> cinemas = null;
-        try {
-            Map<String, List<Cinema>> grouped = service.groupCinemasByLocation(cinemas);
-        } catch (NullPointerException e) {
-            assert (true);
-        }
+        assertThrows(NullPointerException.class, () -> service.groupCinemasByLocation(cinemas));
     }
 
+    /**
+     * Test case: TF_FDS_04
+     * Description: Test the sorting of screenings by date and time.
+     */
     @Test
     void testSortedScreenings() {
         FilmDetailsService service = new FilmDetailsService();
         List<Cinema> cinemas = initCinemas();
-        Cinema cinema = cinemas.getFirst();
+        Cinema cinema = cinemas.get(0);
         List<Screening> screenings = initScreenings();
-        List<Screening> sorted = service.getAvailableScreeningsSorted(cinema, screenings.getFirst().getFilm());
+        List<Screening> sorted = service.getAvailableScreeningsSorted(cinema, screenings.get(0).getFilm());
         for (int i = 0; i < sorted.size() - 1; i++) {
             Screening screening1 = sorted.get(i);
             Screening screening2 = sorted.get(i + 1);
@@ -92,29 +103,29 @@ public class FilmDetailsServiceTest {
         }
     }
 
+    /**
+     * Test case: TF_FDS_05
+     * Description: Test the sorting of screenings with an empty list.
+     */
     @Test
     void testEmptyScreenings() {
         FilmDetailsService service = new FilmDetailsService();
         List<Cinema> cinemas = initCinemas();
-        Cinema cinema = cinemas.getFirst();
+        Cinema cinema = cinemas.get(0);
         List<Screening> screenings = new ArrayList<>();
-        try {
-            List<Screening> sorted = service.getAvailableScreeningsSorted(cinema, screenings.getFirst().getFilm());
-        } catch (NoSuchElementException e) {
-            assert (true);
-        }
+        assertThrows(NoSuchElementException.class, () -> service.getAvailableScreeningsSorted(cinema, screenings.get(0).getFilm()));
     }
 
+    /**
+     * Test case: TF_FDS_06
+     * Description: Test the sorting of screenings with a null list.
+     */
     @Test
     void testNullScreenings() {
         FilmDetailsService service = new FilmDetailsService();
         List<Cinema> cinemas = initCinemas();
-        Cinema cinema = cinemas.getFirst();
+        Cinema cinema = cinemas.get(0);
         List<Screening> screenings = null;
-        try {
-            List<Screening> sorted = service.getAvailableScreeningsSorted(cinema, screenings.getFirst().getFilm());
-        } catch (NullPointerException e) {
-            assert (true);
-        }
+        assertThrows(NullPointerException.class, () -> service.getAvailableScreeningsSorted(cinema, screenings.get(0).getFilm()));
     }
 }
