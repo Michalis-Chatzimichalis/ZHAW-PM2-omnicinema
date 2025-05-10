@@ -1,5 +1,6 @@
 package ch.zhaw.it.pm2.omnicinema.ui;
 
+import ch.zhaw.it.pm2.omnicinema.controller.FilmDetailsService;
 import ch.zhaw.it.pm2.omnicinema.model.Cinema;
 import ch.zhaw.it.pm2.omnicinema.model.Film;
 import ch.zhaw.it.pm2.omnicinema.model.Screening;
@@ -15,7 +16,10 @@ import javafx.scene.text.TextFlow;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class FilmDetailsController {
@@ -23,6 +27,7 @@ public class FilmDetailsController {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     private final Film film;
+    private final FilmDetailsService filmDetailsService;
 
     @FXML
     private HBox contentBox;
@@ -35,15 +40,9 @@ public class FilmDetailsController {
 
     public FilmDetailsController(Film film) {
         this.film = film;
+        this.filmDetailsService = new FilmDetailsService();
     }
 
-    /**
-     * This method creates the GUI for viewing film details.
-     * It includes the film's poster, details, and screenings in different cinemas.
-     *
-     * @param allCinemas List of all cinemas to display screenings
-     * @return Scene object containing the film details view
-     */
     public Scene viewFilmDetails(List<Cinema> allCinemas) {
         BorderPane root = new BorderPane();
         ImageView imageView = createPosterImageView();
@@ -112,7 +111,7 @@ public class FilmDetailsController {
         rootAccordion.setStyle("-fx-padding: 10 0 0 20;");
         rootAccordion.setPrefWidth(250);
 
-        Map<String, List<Cinema>> cinemasByLocation = groupCinemasByLocation(allCinemas);
+        Map<String, List<Cinema>> cinemasByLocation = filmDetailsService.groupCinemasByLocation(allCinemas);
 
         for (Map.Entry<String, List<Cinema>> entry : cinemasByLocation.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
@@ -124,14 +123,6 @@ public class FilmDetailsController {
         }
 
         return rootAccordion;
-    }
-
-    private Map<String, List<Cinema>> groupCinemasByLocation(List<Cinema> cinemas) {
-        Map<String, List<Cinema>> grouped = new HashMap<>();
-        for (Cinema cinema : cinemas) {
-            grouped.computeIfAbsent(cinema.getLocation(), k -> new ArrayList<>()).add(cinema);
-        }
-        return grouped;
     }
 
     private TitledPane createLocationPane(String location, List<Cinema> cinemasAtLocation) {
@@ -165,16 +156,11 @@ public class FilmDetailsController {
         return locationPane;
     }
 
-
     private TitledPane createCinemaPane(Cinema cinema) {
-        List<Screening> screenings = cinema.findScreeningsByFilm(film).stream()
-                .filter(s -> s.getNrOfAvailableSeats() > 0)
-                .sorted(Comparator.comparing(Screening::getScreeningDate)
-                        .thenComparing(Screening::getScreeningTime))
-                .collect(Collectors.toList());
+        List<Screening> screenings = filmDetailsService.getAvailableScreeningsSorted(cinema, film);
+
         VBox contentBox = new VBox(10);
         contentBox.setMaxWidth(Double.MAX_VALUE);
-
         TitledPane pane = new TitledPane(cinema.getName(), contentBox);
 
         if (screenings.isEmpty()) {
@@ -191,7 +177,6 @@ public class FilmDetailsController {
 
         return pane;
     }
-
 
     private VBox createScreeningBox(Screening screening) {
         VBox screeningEntry = new VBox(5);
@@ -240,12 +225,6 @@ public class FilmDetailsController {
         }
     }
 
-    /**
-     * Sets the NavigationManager for this GUI.
-     * This allows navigation to different views within the application.
-     *
-     * @param navManager the NavigationManager instance
-     */
     public void setNavigationManager(NavigationManager navManager) {
         this.navManager = navManager;
     }

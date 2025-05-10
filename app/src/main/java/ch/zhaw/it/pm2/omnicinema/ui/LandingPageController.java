@@ -181,7 +181,7 @@ public class LandingPageController {
     }
 
     private ImageView createImageView(Film film) {
-        Image image = null;
+        Image image;
         try {
             String resourcePath = "img/" + film.posterImage();
             URL url = getClass().getClassLoader().getResource(resourcePath);

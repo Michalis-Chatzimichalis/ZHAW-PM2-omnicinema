@@ -29,7 +29,7 @@ public class DataLoader {
 
     private JsonNode loadJsonRoot(String filePath) throws IOException {
         InputStream is = DataLoader.class.getClassLoader().getResourceAsStream(filePath);
-        if (is == null) throw new IOException("data.json not found");
+        if (is == null) throw new IOException(filePath + " not found");
         return new ObjectMapper().readTree(is);
     }
 

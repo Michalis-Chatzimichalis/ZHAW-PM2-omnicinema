@@ -10,8 +10,8 @@ class OmniCinemaApp <<Main>> {
 }
 
 class DataLoader {
-    + loadCinemasWithScreenings() : List<Cinema>
-    - loadJsonRoot() : JsonNode
+    + loadCinemasWithScreenings(filePath : String) : List<Cinema>
+    - loadJsonRoot(filePath : String) : JsonNode
     - parseFilms(filmsNode : JsonNode) : List<Film>
     - parseCinemas(cinemasNode : JsonNode, filmMap : Map<String, Film>) : List<Cinema>
     - parseCinema(cinemaNode : JsonNode, filmMap : Map<String, Film>) : Cinema
@@ -23,11 +23,17 @@ class NavigationManager {
     - allCinemas : List<Cinema>
     - landingPageScene : Scene
     ---
-    + NavigationManager(primaryStage : Stage, allCinemas : List<Cinema>)
+    + NavigationManager(primaryStage : Stage, allCinemas : List<Cinema>, landingPageScene : Scene)
     + navigateTo(target : NavigationTarget, param : Object) : void
     - navigateToLandingPage() : void
     - navigateToFilmDetails(film : Film) : void
     - navigateToBookingView(screening : Screening) : void
+}
+
+enum NavigationTarget <<enumeration>> {
+    LANDING_PAGE
+    FILM_DETAILS
+    BOOKING_VIEW
 }
 
 package Model {
@@ -39,10 +45,8 @@ class Film <<Model>>, <<Record>> {
     - description : String
     - duration : int
     - posterImage : String
-    ' - observable : FilmObservable '
     ---
     + Film(title : String, language : Language, genres : List<Genre>, ageRestriction : AgeRestriction, description : String, duration : int)
-    ' + setObservable(observable : FilmObservable) : void '
 }
 
 class CinemaHall <<Model>> {
@@ -151,44 +155,34 @@ enum AgeRestriction <<enumeration>> {
 }
 
 package Observer {
+
 interface Observable <<Observable>> {
     + addObserver(observer : Observer) : void
     + removeObserver(observer : Observer) : void
     + notifyObservers() : void
 }
 
-class SeatObservable <<Observable>> implements Observable {
-    - observers : List<Observer<List<Seat>>>
-    ---
-    + addObserver(seatObserver : Observer) : void
-    + removeObserver(seatObserver : Observer) : void
-    + notifyObservers(oldStatus : SeatStatus, newStatus : SeatStatus) : void
-}
-
-class ScreeningObservable <<Observable>> implements Observable {
-    - observers : List<Observer<List<Screening>>>
-    ---
-    + addObserver(screeningObserver : Observer) : void
-    + removeObserver(screeningObserver : Observer) : void
-    + notifyObservers(oldAvailableSeats : List<Seat>, newAvailableSeats : List<Seat>) : void
+class BaseObservable <<Observable>> {
+    + addObserver(observer : Observer) : void
+    + removeObserver(observer : Observer) : void
+    + notifyObservers() : void
 }
 
 interface Observer <<Observer>> {
     + update() : void
 }
 
-class SeatObserver <<Observer>> implements Observer {
+class SeatObserver <<Observer>> {
     + update(oldSeats : List<Seat>, newSeats : List<Seat>) : void
 }
 
-class ScreeningObserver <<Observer>> implements Observer {
+class ScreeningObserver <<Observer>> {
     + update(oldScreenings : List<Seat>, newScreenings : List<Seat>) : void
 }
 }
 
-package View{
-class LandingPageGUI <<View>> {
-    - observable : ScreeningObservable
+package View {
+class LandingPageController <<View>> {
     - genreCheckItems : List<CheckMenuItem>
     - genreMenuButton : MenuButton
     - filmGrid : GridPane
@@ -199,14 +193,16 @@ class LandingPageGUI <<View>> {
     - ageRestrictionFilter : ComboBox<AgeRestriction>
     - datePicker : DatePicker
     - navManager : NavigationManager
+    - service : LandingPageService
     ---
-    + getObservable() : ScreeningObservable
     + initialize() : void
     - initializeDatePicker() : void
+    + setLandingPageService(service : LandingPageService) : void
     - initializeGenreMultiSelect() : void
     - updateGenreMenuButtonText() : void
     + displayScreenings(screenings : List<Screening>) : void
     + addFilm(film : Film) : void
+    - createFilmBox(film : Film) : HBox
     - createImageView(film : Film) : ImageView
     - createFilmDetailsBox(film : Film) : VBox
     + showNoResultsFound() : void
@@ -220,19 +216,20 @@ class LandingPageGUI <<View>> {
     + setNavigationManager(navManager : NavigationManager) : void
 }
 
-class FilmDetailsGUI <<View>> {
+class FilmDetailsController <<View>> {
     - film : Film
+    - filmDetailsService : FilmDetailsService
     - contentBox : HBox
     - accordion : Accordion
+    - bottomBar : HBox
     - navManager : NavigationManager
     ---
-    + FilmDetailsGUI(film : Film)
+    + FilmDetailsController(film : Film)
     + viewFilmDetails(cinemas : List<Cinema>) : void
     - createPosterImageView() : ImageView
     - createFilmDetailsBox() : VBox
     - createBottomBar() : HBox
     - createScreeningsAccordion(allCinemas : List<Cinema>) : Accordion
-    - groupCinemasbyLocation(cinemas : List<Cinema>) : Map<String, List<Cinema>>
     - createCinemaPane(cinema : Cinema, location : String) : TitledPane
     - createScreeningBox(screening : Screening) : VBox
     - createBoldLabel(text : String, value : String) : TextFlow
@@ -240,7 +237,7 @@ class FilmDetailsGUI <<View>> {
     + setNavigationManager(navManager : NavigationManager) : void
 }
 
-class BookingViewGUI <<View>> {
+class BookingViewController <<View>> {
     - seatGrid : GridPane
     - selectedCountLabel : Label
     - bookSeatsButton : Button
@@ -249,94 +246,97 @@ class BookingViewGUI <<View>> {
     - seatButtonMap : Map<Button, Seat>
     - navManager : NavigationManager
     - currentScreening : Screening
+    - bookingService : BookingService
     ---
     + initialize() : void
+    + setBookingService(service : BookingService) : void
     + setNavigationManager(navManager : NavigationManager) : void
     + setScreening(screening : Screening) : void
-    + updateSelectedLabel() : void
-    + updateSeatButtonStyle(btn : Button, seat : Seat, isSelected : boolean) : void
-    + drawSeats(seats : List<Seat>) : void
+    - handleBooking() : void
+    - updateSelectedLabel(selectedSeatsCount : int) : void
+    - drawSeats(seats : List<Seat>) : void
     - createRowLabel(row : char) : Label
-    + bookSeats() : void
-    + getSeatButton(seat : Seat) : Button
-    + getSeatButtonMap() : Map<Button, Seat>
-    + showError(message : String) : void
-    + showSuccess(message : String) : void
+    - createSeatButton(seat : Seat) : Button
+    - showError(message : String) : void
+    - showSuccess(message : String) : void
     + updateAvailableSeats(seats : List<Seat>) : void
 }
 }
 
 package Controller {
-class LandingPageController <<Controller>> {
+class LandingPageService <<Controller>> {
     - cinemas : List<Cinema>
-    - view : LandingPageGUI
-    - observable : ScreeningObservable
+    - observable : Observable<List<Screening>>
     - currentFilteredScreenings : List<Screening>
     ---
-    + LandingPageController(cinema : Cinema, view : LandingPageGUI, observable : ScreeningObservable, navManager : NavigationManager) : void
+    + LandingPageService(cinemas : List<Cinema>) : void
     - getAllScreeningsFromAllCinemas() : List<Screening>
-    - handleApplyFilters() : void
-    - handleResetFilters() : void
+    - setCurrentFilteredScreenings(screenings : List<Screening>) : void
+    + handleApplyFilters() : void
+    + handleResetFilters() : void
+    + getCurrentFilteredScreenings() : List<Screening>
 }
 
-class BookingController <<Controller>> {
-    - view : BookingViewGUI
+class BookingService <<Controller>> {
     - screening : Screening
     - selectedSeats : List<Seat>
-    - seatObservable : SeatObservable
+    - observable : Observable<List<Seat>>
     ---
-    + BookingController(view : BookingViewGUI, screening : Screening, seatObservable : SeatObservable) : void
-    + setupView() : void
-    + selectSeats(seat : Seat) : void
-    + bookSeats() : void
-    - updateSeatButtonStyle(seat : Seat, isSelected : boolean) : void
-    - formatSeatList(seats : List<Seat>) : String
+    + BookingService(screening : Screening) : void
+    + toggleSeatSelection(seat : Seat) : boolean
+    + getObservable() : Observable<List<Seat>>
+    + bookSeats() : boolean
+    + getSelectedSeats() : List<Seat>
+    + clearSelectedSeats() : void
+    + getFormattedSelectedSeats() : String
 }
 
-class FilmDetailsController <<Controller>> {
-    - view : FilmDetailsGUI
-    ---
-    + FilmDetailsController(film : Film, navManager : NavigationManager) : void
-    + showFilmDetails() : void
+class FilmDetailsService <<Controller>> {
+    + groupCinemasbyLocation(cinemas : List<Cinema>) : Map<String, List<Cinema>>
+    + getAvailableScreeningsSorted(cinema : Cinema, film : Film) : List<Screening>
 }
 
-OmniCinemaApp ..> NavigationManager
-OmniCinemaApp ..> DataLoader
-OmniCinemaApp ..> LandingPageController
-NavigationManager ..> BookingController
-NavigationManager ..> FilmDetailsController
-NavigationManager ..> LandingPageController
+Cinema *-l CinemaHall
 
-FilmDetailsController --> FilmDetailsGUI
-BookingController --> BookingViewGUI
-LandingPageController --> LandingPageGUI
+CinemaHall *-- Seat
+CinemaHall *-l Screening
 
-LandingPageGUI ..> Screening
-LandingPageController ..> NavigationManager
-FilmDetailsGUI ..> Film
-BookingViewGUI ..> Screening
-BookingViewGUI ..> Seat
-DataLoader .> Cinema
-DataLoader .> Film
-DataLoader .> CinemaHall
+Screening *-l Film
 
-Screening --> Film
-Screening --> CinemaHall
-Cinema --> CinemaHall
-Cinema --> Location
-CinemaHall --> Seat
-CinemaHall --> Screening
 Film --> Genre
-Film --> AgeRestriction
 Film --> Language
+Film --> AgeRestriction
 Seat --> SeatStatus
+Cinema --> Location
 
-SeatObserver ..> Seat
-ScreeningObserver ..> Screening
+BookingService --> Screening
+LandingPageService <-- LandingPageController
 
-BookingController ..> SeatObservable
-BookingController ..> ScreeningObservable
-LandingPageController ..> ScreeningObservable
-BookingViewGUI ..> SeatObserver
+LandingPageController --> NavigationManager
+FilmDetailsController --> Film
+FilmDetailsService <-- FilmDetailsController
+
+BookingService <-- BookingViewController
+
+FilmDetailsController --> NavigationManager
+OmniCinemaApp --r> NavigationManager
+OmniCinemaApp --> DataLoader
+OmniCinemaApp ..> LandingPageController
+OmniCinemaApp --> LandingPageService
+BookingViewController -> NavigationManager
+
+NavigationManager --> Cinema
+
+Observer.BaseObservable .|> Observer.Observable
+Observer.SeatObserver .|> Observer.Observer
+
+Observer.ScreeningObserver .l|> Observer.Observer
+
+NavigationTarget <- NavigationManager
+
+BookingService --> Observer.Observable
+Observer.Observable <-- LandingPageService
+
+Observer.Observable --> Observer.Observer
 
 @enduml
